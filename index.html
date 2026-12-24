@@ -1186,6 +1186,27 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 </div>
 <div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">A LITTLE SURPRISE FOR خاله روزینا</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله منصوره عزیز، این هدیه کوچک نشانی از قدردانی بزرگ من است. ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید و با حرف‌های دلگرم‌کننده‌تان به من انگیزه دادید. مهربانی و دلگرمی شما همیشه در خاطر می‌ماند. این هدیه کوچک فقط برای گفتن یک تشکر صمیمانه است؛ خاله منصوره عزیز، حضورتان برای خانواده ارزشمند و دوست‌داشتنی است. همیشه لبخندتان برقرار باشد.</p><div class="gift-sign">با مهر فراوان، از طرف آراد 🌷</div><div class="gift-message-actions"><button class="btn" id="giftCopy" type="button">کپی پیام یادگاری</button><button class="btn gold" id="giftAgain" type="button">باز کردن دوباره هدیه</button></div></div></div></div>
 <button class="backtop" id="backTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="birthday-gift-modal" id="birthdayGiftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="birthdayGiftTitle">
+ <div class="birthday-gift-backdrop" data-birthday-close></div>
+ <article class="birthday-gift-dialog">
+  <button class="birthday-gift-close" type="button" aria-label="بستن" data-birthday-close>×</button>
+  <div class="birthday-gift-eyebrow">A BIRTHDAY GIFT · FROM ARAD</div>
+  <h2 id="birthdayGiftTitle">برای خاله منصوره جان</h2>
+  <div class="birthday-gift-recipient">خواهر عزیز خاله روزینا</div>
+  <div class="birthday-box-wrap" id="birthdayBoxWrap">
+   <button class="birthday-box" id="birthdayBox" type="button" aria-label="باز کردن جعبه هدیه تولد">
+    <span class="birthday-box-lid"></span><span class="birthday-box-bow">✿</span><span class="birthday-box-ribbon"></span><span class="birthday-box-body"></span>
+   </button>
+   <div class="birthday-gift-instruction" id="birthdayGiftInstruction">روی جعبه بزنید تا هدیه‌ی تولدتان باز شود ✨</div>
+  </div>
+  <div class="birthday-gift-note" id="birthdayGiftNote">
+   <div class="note-flower">🌷 ✨ 🌷</div>
+   <h3>تولدت مبارک، خاله منصوره جان</h3>
+   <p>امیدوارم در دفتر تازه‌ی زندگی‌تان، هر صفحه با سلامتی، آرامش، محبت و خبرهای خوش نوشته شود. لبخند از لبانتان دور نشود و همیشه در کنار خانواده، دلتان شاد و خانه‌تان پر از برکت باشد. این هدیه‌ی کوچک، نشانه‌ای از مهر و احترام من به شماست.</p>
+   <div class="note-sign">با مهر فراوان، آراد ❤️</div>
+  </div>
+ </article>
+</div>
 <script>
 (()=>{'use strict';
 const seedCanvas=document.getElementById('seedCanvas');
@@ -1523,25 +1544,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&birthdayGiftModal.c
 
 })();
 </script>
-<div class="birthday-gift-modal" id="birthdayGiftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="birthdayGiftTitle">
- <div class="birthday-gift-backdrop" data-birthday-close></div>
- <article class="birthday-gift-dialog">
-  <button class="birthday-gift-close" type="button" aria-label="بستن" data-birthday-close>×</button>
-  <div class="birthday-gift-eyebrow">A BIRTHDAY GIFT · FROM ARAD</div>
-  <h2 id="birthdayGiftTitle">برای خاله منصوره جان</h2>
-  <div class="birthday-gift-recipient">خواهر عزیز خاله روزینا</div>
-  <div class="birthday-box-wrap" id="birthdayBoxWrap">
-   <button class="birthday-box" id="birthdayBox" type="button" aria-label="باز کردن جعبه هدیه تولد">
-    <span class="birthday-box-lid"></span><span class="birthday-box-bow">✿</span><span class="birthday-box-ribbon"></span><span class="birthday-box-body"></span>
-   </button>
-   <div class="birthday-gift-instruction" id="birthdayGiftInstruction">روی جعبه بزنید تا هدیه‌ی تولدتان باز شود ✨</div>
-  </div>
-  <div class="birthday-gift-note" id="birthdayGiftNote">
-   <div class="note-flower">🌷 ✨ 🌷</div>
-   <h3>تولدت مبارک، خاله منصوره جان</h3>
-   <p>امیدوارم در دفتر تازه‌ی زندگی‌تان، هر صفحه با سلامتی، آرامش، محبت و خبرهای خوش نوشته شود. لبخند از لبانتان دور نشود و همیشه در کنار خانواده، دلتان شاد و خانه‌تان پر از برکت باشد. این هدیه‌ی کوچک، نشانه‌ای از مهر و احترام من به شماست.</p>
-   <div class="note-sign">با مهر فراوان، آراد ❤️</div>
-  </div>
- </article>
-</div>
+
 </body></html>
