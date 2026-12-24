@@ -1,0 +1,58 @@
+name: Add licensed Yalda MP3
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/fetch-yalda-music.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the selected Pixabay track
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, pathlib
+          page = "https://pixabay.com/music/modern-jazz-traditional-persian-instrumental-music-608641/"
+          req = urllib.request.Request(page, headers={"User-Agent":"Mozilla/5.0"})
+          with urllib.request.urlopen(req, timeout=40) as r:
+              html = r.read().decode("utf-8", "replace")
+          urls = []
+          for raw in re.findall(r'<script[^>]+type=["\\']application/ld\\+json["\\'][^>]*>(.*?)</script>', html, re.I | re.S):
+              try:
+                  data = json.loads(raw)
+              except Exception:
+                  continue
+              stack = data if isinstance(data, list) else [data]
+              while stack:
+                  obj = stack.pop()
+                  if isinstance(obj, dict):
+                      u = obj.get("contentUrl")
+                      if isinstance(u, str) and u.startswith("https://cdn.pixabay.com/audio/"):
+                          urls.append(u)
+                      stack.extend(obj.values())
+                  elif isinstance(obj, list):
+                      stack.extend(obj)
+          if not urls:
+              raise SystemExit("Pixabay MP3 contentUrl was not found; refusing to publish an empty audio file.")
+          audio_url = urls[0]
+          req = urllib.request.Request(audio_url, headers={"User-Agent":"Mozilla/5.0","Referer":page})
+          with urllib.request.urlopen(req, timeout=90) as r:
+              audio = r.read()
+          if len(audio) < 100000 or not (audio[:3] == b"ID3" or audio[:2] in (b"\\xff\\xfb", b"\\xff\\xf3", b"\\xff\\xf2") or audio[4:8] == b"ftyp"):
+              raise SystemExit(f"Downloaded file does not look like a valid audio file ({len(audio)} bytes).")
+          out = pathlib.Path("assets/yalda.mp3")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_bytes(audio)
+          print(f"Saved {out}: {len(audio)} bytes")
+          PY
+      - name: Commit the MP3
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/yalda.mp3
+          git commit -m "Add licensed Persian Yalda music"
+          git push

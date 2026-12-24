@@ -560,10 +560,12 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 /* Lightweight first-load Yalda music player */
 .official-music-panel{position:fixed;z-index:10001;left:12px;bottom:14px;width:min(310px,calc(100vw - 24px));padding:9px;border:1px solid #e8c99a77;border-radius:16px;background:#21131ef5;box-shadow:0 12px 36px #0009}
 .official-music-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 3px 7px;color:#f1d6a8;font-size:12px}
-.official-music-panel iframe{display:block;width:100%;height:174px;border:0;border-radius:10px;background:#100b10}
+.official-music-panel audio{display:block;width:100%;height:42px;border-radius:10px;accent-color:#c5677e}
 .official-music-panel p{margin:7px 2px 2px;color:#e5d1d2;font-size:10px;line-height:1.7}
+.official-music-panel .yalda-credit{display:block;margin:4px 2px 1px;color:#c9aeb7;font-size:9px;text-decoration:none}
+.official-music-panel .yalda-credit:hover{color:#f1d6a8}
 .seed-canvas{display:none!important}
-@media(max-width:760px){.official-music-panel{left:9px;bottom:9px;width:min(270px,calc(100vw - 18px))}.official-music-panel iframe{height:152px}}
+@media(max-width:760px){.official-music-panel{left:9px;bottom:9px;width:min(270px,calc(100vw - 18px))}.official-music-panel audio{height:42px}}
 </style>
 
 
@@ -1656,20 +1658,26 @@ $('giftCopy').addEventListener('click',()=>copyText($('giftMessage').querySelect
 $('giftAgain').addEventListener('click',()=>{giftModal.classList.remove('epic-launching','epic-unveiled');giftMessage.hidden=true;giftBoxWrap.hidden=false;giftBox.classList.remove('opened');giftBox.dataset.opened='0';giftBoxWrap.classList.remove('launching');epicSeedBurst(innerWidth*.5,innerHeight*.48,180);giftBox.focus();scheduleEpicReveal(650)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&giftModal.classList.contains('open'))closeGift()});
 
-// پخش خودکار موسیقی شب یلدا از لحظه‌ی ورود به صفحه
+// موسیقی ایرانی یلدا؛ فایل MP3 محلی سایت، بدون ویدئوی خارجی
 let musicPanel=null;
 function startYaldaMusic(){
  if(musicPanel&&musicPanel.isConnected)return;
  musicPanel=document.createElement('section');
  musicPanel.className='official-music-panel';
  musicPanel.setAttribute('aria-label','موسیقی شب یلدا');
- musicPanel.innerHTML='<div class="official-music-head"><strong>♫ موسیقی شب یلدا · شکیلا</strong></div><iframe title="موزیک ویدیوی شب یلدا از شکیلا" src="https://www.youtube.com/embed/vUs7iGXWOPU?autoplay=1&playsinline=1&controls=1&rel=0&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>پخش از ابتدای ورود فعال شد. اگر مرورگر صدای خودکار را مسدود کرد، یک‌بار پخش را لمس کنید.</p>';
+ musicPanel.innerHTML='<div class="official-music-head"><strong>♫ موسیقی ایرانی برای شب یلدا</strong><span>۳:۳۸</span></div><audio id="yaldaAudio" controls autoplay loop preload="auto" playsinline><source src="./assets/yalda.mp3" type="audio/mpeg"></audio><p id="yaldaMusicHint">در حال شروع موسیقی…</p><a class="yalda-credit" href="https://pixabay.com/music/modern-jazz-traditional-persian-instrumental-music-608641/" target="_blank" rel="noopener">Traditional Persian Instrumental Music · Pixabay</a>';
  document.body.append(musicPanel);
+ const audio=musicPanel.querySelector('#yaldaAudio'),hint=musicPanel.querySelector('#yaldaMusicHint');
+ const attempt=()=>audio.play().then(()=>{hint.textContent='موسیقی در حال پخش است ♫'}).catch(()=>{hint.textContent='برای شروع موسیقی، دکمهٔ پخش را لمس کنید.'});
+ attempt();
+ audio.addEventListener('play',()=>{hint.textContent='موسیقی در حال پخش است ♫'});
+ audio.addEventListener('error',()=>{hint.textContent='بارگذاری موسیقی ناموفق بود؛ اتصال اینترنت را بررسی کنید.'});
+ const resume=()=>{if(audio.paused)attempt();document.removeEventListener('pointerdown',resume)};
+ document.addEventListener('pointerdown',resume,{once:true});
 }
 function stopYaldaMusic(){
- if(musicPanel){musicPanel.remove();musicPanel=null}
+ if(musicPanel){const a=musicPanel.querySelector('audio');a?.pause();musicPanel.remove();musicPanel=null}
 }
-// تلاش برای شروع پخش بلافاصله پس از آماده‌شدن سند؛ مستقل از بازکردن هدیه
 if(document.readyState==='loading'){
  document.addEventListener('DOMContentLoaded',startYaldaMusic,{once:true});
 }else{
