@@ -90,9 +90,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 body.modal-open{overflow:hidden}
 @media(max-width:760px){.hero-art{min-height:275px;grid-row:1}.celebration-stage{width:min(350px,100%)}.cake-caption{margin-top:-12px}.hero-art .floating.one{top:3%;left:0}.hero-art .floating.two{bottom:8%;right:0}.gift-dialog{padding:32px 20px 24px}.gift-box-wrap{padding:34px 0 15px}}
 @media(prefers-reduced-motion:reduce){.cake-scene,.flame,.flame-core{animation:none}}
+
+/* Living Yalda atmosphere: drifting pomegranate jewels and gift sparks */
+.seed-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78;mix-blend-mode:screen}
+.wrap{position:relative;z-index:1}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 4% 92%,#a9254820,transparent 25%),radial-gradient(ellipse at 96% 8%,#d9a34b12,transparent 24%)}
+.hero:before{animation:heroGlow 9s ease-in-out infinite alternate}
+@keyframes heroGlow{from{filter:hue-rotate(-5deg);box-shadow:0 35px 90px #0005,0 0 35px #a92d4b10}to{filter:hue-rotate(8deg);box-shadow:0 35px 90px #0005,0 0 65px #d5a45a1c}}
+@media(prefers-reduced-motion:reduce){.hero:before{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="seedCanvas" class="seed-canvas" aria-hidden="true"></canvas>
 <div class="progress"><span id="progressFill"></span></div>
 <div class="wrap">
 <header class="navbar">
@@ -140,6 +149,30 @@ body.modal-open{overflow:hidden}
 <button class="backtop" id="backTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
+const seedCanvas=document.getElementById('seedCanvas');
+if(seedCanvas){
+ const ctx=seedCanvas.getContext('2d');
+ if(ctx){
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,dpr=1,raf=0,last=0,burstClock=0;
+  const seeds=[];
+  const palette=['#e95d78','#b72d4b','#f2bd78','#f7d8a5','#d94b67'];
+  function resizeSeeds(){dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;seedCanvas.width=Math.round(w*dpr);seedCanvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function makeSeed(x,y,vx,vy,size,color,life=1){return{x,y,vx,vy,size,color,life,spin:Math.random()*6.28,turn:(Math.random()-.5)*.045,twinkle:Math.random()*6.28}}
+  function seedBurst(x,y,count){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s= .35+Math.random()*1.7;seeds.push(makeSeed(x,y,Math.cos(a)*s,Math.sin(a)*s-0.25,2+Math.random()*4,palette[Math.floor(Math.random()*palette.length)],.8+Math.random()*.7))}}
+  function drawSeed(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.spin);ctx.globalAlpha=Math.min(1,p.life)*(.72+.28*Math.sin(p.twinkle));ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.fillStyle=p.color;ctx.beginPath();ctx.moveTo(0,-p.size*1.35);ctx.bezierCurveTo(p.size*1.1,-p.size*.55,p.size*.95,p.size*.65,0,p.size);ctx.bezierCurveTo(-p.size*.95,p.size*.65,-p.size*1.1,-p.size*.55,0,-p.size*1.35);ctx.fill();ctx.fillStyle='#ffe2c4';ctx.globalAlpha*=.55;ctx.beginPath();ctx.ellipse(-p.size*.22,-p.size*.25,p.size*.18,p.size*.42,-.45,0,Math.PI*2);ctx.fill();ctx.restore()}
+  function frame(t){if(document.hidden){raf=0;return}const dt=Math.min((t-last)/16.67||1,2);last=t;ctx.clearRect(0,0,w,h);burstClock+=dt;
+   if(seeds.length<46&&Math.random()<.12)seeds.push(makeSeed(Math.random()*w,h+12, (Math.random()-.5)*.35,-(.25+Math.random()*.7),2+Math.random()*3,palette[Math.floor(Math.random()*palette.length)],1.2));
+   if(burstClock>210){burstClock=0;seedBurst(Math.random()<.5?18:w-18,h*(.2+Math.random()*.55),8)}
+   for(let i=seeds.length-1;i>=0;i--){const p=seeds[i];p.x+=p.vx*dt+Math.sin(t*.0006+p.twinkle)*.12*dt;p.y+=p.vy*dt;p.spin+=p.turn*dt;p.life-=.0009*dt;if(p.life<=0||p.y<-30||p.x<-30||p.x>w+30){seeds.splice(i,1);continue}drawSeed(p)}
+   if(!reduceMotion)raf=requestAnimationFrame(frame);
+  }
+  resizeSeeds();seedBurst(w*.08,h*.78,12);seedBurst(w*.92,h*.22,10);frame(0);
+  addEventListener('resize',resizeSeeds,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else if(!reduceMotion&&!raf){last=0;raf=requestAnimationFrame(frame)}});
+  if(!reduceMotion&&!raf)raf=requestAnimationFrame(frame);
+ }
+}
 const $=id=>document.getElementById(id);let toastTimer,audioCtx=null,musicTimer=null,noteIndex=0,lastSurprise='';
 const fortunes=['امیدوارم به‌زودی خبری خوش، دلتان را روشن کند. 🌸','گاهی قشنگ‌ترین اتفاق‌ها از یک روز معمولی شروع می‌شوند. ✨','برای شما روزهایی پر از آرامش، سلامتی و لبخند آرزو می‌کنم. 💗','یک لبخند کوچک می‌تواند آغاز یک روز فوق‌العاده باشد. 🌷','امیدتان همیشه زنده و دلتان از شادی لبریز باشد. 🌟','بهترین اتفاق‌ها گاهی آرام و بی‌خبر از راه می‌رسند. 🍀'];
 const surprises=['امروز فقط می‌خواستم یادآوری کنم که مهربانی شما ارزشمند است و اثرش در دل آدم‌ها می‌ماند. 💗','امیدوارم هر خوبی‌ای که به دیگران هدیه می‌دهید، چند برابر به زندگی خودتان برگردد. 🌷','برای شما یک دنیا آرامش، دل خوش و خبرهای شیرین آرزو می‌کنم. ✨','گاهی لازم نیست مناسبت خاصی باشد؛ همین که کسی را خوشحال کنیم خودش یک بهانه قشنگ است. 🌹','لبخندتان از آن لبخندهایی باشد که حتی روزهای سخت را روشن می‌کند. 🍀'];
