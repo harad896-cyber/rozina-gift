@@ -697,7 +697,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 .gift-modal.epic-unveiled .gift-dialog{overflow-y:auto!important;justify-content:flex-start!important;padding-top:max(62px,8vh)!important;padding-bottom:38px!important}
 .gift-modal.epic-unveiled .gift-message{margin:auto!important}
 .gift-modal.epic-unveiled .gift-box-wrap{display:none!important}
-.epic-seed-particle{position:fixed;z-index:1200;left:0;top:0;width:var(--seed-w);height:calc(var(--seed-w)*1.52);border-radius:72% 22% 70% 24%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 22%,#fff1d2 0 7%,#ffb2a1 10%,#ed355c 33%,#9e082e 75%,#4d061e 100%);box-shadow:0 0 10px #ff456b,0 0 28px #c30b3b88;transform:translate(-50%,-50%) scale(.12);animation:epicSeedFlight var(--seed-time) cubic-bezier(.12,.75,.22,1) var(--seed-delay) forwards}
+.epic-seed-particle{position:fixed;z-index:1200;left:0;top:0;width:var(--seed-w);height:var(--seed-h);border-radius:72% 22% 70% 24%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 30% 22%,#fff1d2 0 7%,#ffb2a1 10%,#ed355c 33%,#9e082e 75%,#4d061e 100%);box-shadow:0 0 10px #ff456b,0 0 28px #c30b3b88;transform:translate(-50%,-50%) scale(.12);animation:epicSeedFlight var(--seed-time) cubic-bezier(.12,.75,.22,1) var(--seed-delay) forwards}
 .epic-seed-particle:after{content:"";position:absolute;left:20%;top:13%;width:18%;height:48%;border-radius:50%;background:#fff8dfaa;filter:blur(1px);transform:rotate(-25deg)}
 .epic-seed-particle.spark{border-radius:50%;height:var(--seed-w);background:radial-gradient(circle,#fff 0 8%,#ffe8ae 25%,#ef9b55 52%,#cf3155 100%);box-shadow:0 0 18px #ffe2a5,0 0 44px #ef5c75}
 .epic-screen-flash{position:fixed;z-index:1190;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 48%,#fff4d9dd 0%,#ff8b7c88 17%,#db164a33 48%,transparent 72%);animation:epicFlash .95s ease-out forwards}
@@ -963,7 +963,7 @@ function epicSeedBurst(x,y,count){
  for(let i=0;i<count;i++){
   const p=document.createElement('i'),a=(Math.PI*2*i/count)+(Math.random()-.5)*.24,d=Math.min(Math.max(w,h)*.72,210+Math.random()*Math.min(w,h)*.64),size=9+Math.random()*25;
   p.className='epic-seed-particle'+(i%7===0?' spark':'');p.style.left=x+'px';p.style.top=y+'px';
-  p.style.setProperty('--seed-w',size+'px');p.style.setProperty('--seed-x',(Math.cos(a)*d+(Math.random()-.5)*100)+'px');p.style.setProperty('--seed-y',(Math.sin(a)*d+(Math.random()-.5)*100)+'px');
+  p.style.setProperty('--seed-w',size+'px');p.style.setProperty('--seed-h',(size*1.52)+'px');p.style.setProperty('--seed-x',(Math.cos(a)*d+(Math.random()-.5)*100)+'px');p.style.setProperty('--seed-y',(Math.sin(a)*d+(Math.random()-.5)*100)+'px');
   p.style.setProperty('--seed-rot',(Math.random()*1300-650)+'deg');p.style.setProperty('--seed-time',(2.25+Math.random()*1.35)+'s');p.style.setProperty('--seed-delay',(Math.random()*.22)+'s');
   frag.append(p);setTimeout(()=>p.remove(),4100);
  }
