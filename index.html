@@ -1577,6 +1577,7 @@ function scheduleEpicReveal(delay){
  epicAutoRevealTimer=setTimeout(()=>{if(giftModal.classList.contains('open')&&giftBox.dataset.opened!=='1')giftBox.click()},delay);
 }
 function openGift(){
+ startYaldaMusic();
  const dialog=giftModal.querySelector('.gift-dialog');
  if(!dialog.querySelector('.epic-pomegranate-art'))dialog.prepend(buildEpicPomegranate());
  clearTimeout(epicAutoRevealTimer);
@@ -1589,6 +1590,7 @@ function openGift(){
 }
 function closeGift(){
  clearTimeout(epicAutoRevealTimer);
+ stopYaldaMusic();
  giftModal.classList.remove('open','epic-open','epic-launching','epic-unveiled');
  giftModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');
  document.querySelectorAll('.epic-seed-particle,.epic-screen-flash').forEach(el=>el.remove());
@@ -1692,6 +1694,7 @@ const birthdayGiftNote=$('birthdayGiftNote');
 const birthdayGiftInstruction=$('birthdayGiftInstruction');
 let birthdayGiftOpened=false;
 function openBirthdayGift(){
+ startYaldaMusic();
  birthdayGiftOpened=false;
  birthdayBox.classList.remove('opened');
  birthdayGiftNote.classList.remove('show');
@@ -1704,6 +1707,7 @@ function openBirthdayGift(){
 }
 function closeBirthdayGift(){
  birthdayGiftModal.classList.remove('open');
+ stopYaldaMusic();
  birthdayGiftModal.setAttribute('aria-hidden','true');
  document.body.classList.remove('modal-open');
 }
