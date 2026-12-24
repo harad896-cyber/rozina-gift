@@ -593,6 +593,60 @@ body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
 @media(max-width:600px){.hero-art{min-height:390px}.celebration-stage{scale:.92}.welcome-emblem{width:180px!important}.welcome-stars{font-size:34px!important}.hero:after{right:-24%;top:3%}}
 @media(prefers-reduced-motion:reduce){body:before,.hero:after,.celebration-stage,.cake-scene,.pomegranate-orbit,.orbit-seed,.floating,.welcome-emblem,.welcome-veil,.welcome-enter,.gift-frame-section,.gift-frame-icon,.gift-box{animation:none!important}}
 
+
+/* CINEMATIC MOTION PASS 2 — oversized, unmistakable movement */
+:root{--cinema-gold:#f5d69c;--cinema-red:#e34f70}
+.wrap{position:relative;z-index:2}
+.seed-canvas{z-index:1!important;opacity:.92!important}
+.navbar,.hero,.panel,.memory-journey,.birthday-panel,.gift-frame-section,.endnote{position:relative;z-index:2}
+.hero{min-height:min(790px,calc(100svh - 30px));display:flex;align-items:center}
+.hero-art{min-height:clamp(470px,64vw,700px)!important;position:relative;isolation:isolate}
+.hero-art:before,.hero-art:after{content:"";position:absolute;z-index:-1;left:50%;top:48%;width:min(88%,510px);aspect-ratio:1;border:1px solid #f4d39b55;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 18px #f4d39b0c,0 0 0 42px #f4d39b08,0 0 70px #df4d6c22;animation:orbitGrand 18s linear infinite}
+.hero-art:after{width:min(68%,390px);border-style:dashed;border-color:#e85b7866;animation:orbitGrand 12s linear infinite reverse}
+.celebration-stage{width:min(100%,620px);animation:stageCinematic 1.8s cubic-bezier(.16,1,.3,1) both,stageLevitate 5s 1.8s ease-in-out infinite!important}
+.cake-scene{animation:cakeHeroMotion 5s ease-in-out infinite!important;transform-origin:50% 80%}
+.candles .flame{animation:flameDance .55s ease-in-out infinite alternate;transform-origin:50% 100%;filter:drop-shadow(0 0 9px #ffcf65) drop-shadow(0 0 25px #ff7b32)}
+.orbit-seed{animation:seedPulseBig 2.2s ease-in-out infinite alternate!important}
+.floating{animation:floatGrand 4s ease-in-out infinite!important}
+.welcome-content{animation:welcomeCinematic 1.45s cubic-bezier(.16,1,.3,1) both!important}
+.welcome-emblem{width:clamp(185px,36vw,260px)!important}
+.welcome-emblem svg{animation:pomCinematic 4.5s ease-in-out infinite!important}
+.welcome-ring{animation:ringCinematic 9s linear infinite!important}
+.welcome-ring:before,.welcome-ring:after{animation:starTwinkle 1.3s ease-in-out infinite alternate!important}
+.welcome-enter{min-height:58px;animation:buttonGrand 1.8s ease-in-out infinite!important}
+.welcome-veil:before,.welcome-veil:after{animation:veilOrbit 22s linear infinite}
+.gift-frame-section{overflow:hidden;isolation:isolate}
+.gift-frame-section:before{animation:frameGrand 3s ease-in-out infinite alternate!important}
+.gift-frame-section:after{animation:frameSweep 6s linear infinite!important}
+.gift-frame-icon{animation:giftIconGrand 2.6s ease-in-out infinite!important}
+.gift-box{animation:giftBoxGrand 1.8s ease-in-out infinite!important}
+.gift-box-wrap{perspective:900px}
+.gift-modal.open .gift-dialog{animation:giftDialogGrand .85s cubic-bezier(.16,1,.3,1) both!important}
+.gift-box.opened{animation:giftBoxLaunch 1s cubic-bezier(.16,1,.3,1)!important}
+.reveal{transform:translate3d(0,125px,0) scale(.84) rotateX(14deg)!important;filter:blur(16px)!important;transition:opacity .9s ease,transform 1.35s cubic-bezier(.16,1,.3,1),filter 1s ease!important}
+.reveal.in{transform:translate3d(0,0,0) scale(1) rotateX(0)!important;filter:blur(0)!important}
+.journey-card,.panel{transform-style:preserve-3d}
+@keyframes orbitGrand{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes stageCinematic{0%{opacity:0;transform:translateY(120px) scale(.48) rotate(-13deg);filter:blur(22px)}65%{opacity:1;transform:translateY(-15px) scale(1.05) rotate(2deg);filter:blur(0)}100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes stageLevitate{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -25px;rotate:1deg}}
+@keyframes cakeHeroMotion{0%,100%{transform:translateY(0) rotate(-1.3deg) scale(1)}25%{transform:translateY(-13px) rotate(1deg) scale(1.025)}50%{transform:translateY(-25px) rotate(-.5deg) scale(1.055)}75%{transform:translateY(-9px) rotate(1.2deg) scale(1.02)}}
+@keyframes flameDance{from{transform:rotate(-8deg) scale(.86)}to{transform:rotate(8deg) scale(1.18)}}
+@keyframes seedPulseBig{from{transform:scale(.7) rotate(-20deg);filter:brightness(.85) drop-shadow(0 0 4px #f5d69c)}to{transform:scale(1.85) rotate(22deg);filter:brightness(1.65) drop-shadow(0 0 22px #f5d69c)}}
+@keyframes floatGrand{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -26px;rotate:5deg}}
+@keyframes welcomeCinematic{0%{opacity:0;transform:translateY(90px) scale(.82);filter:blur(20px)}70%{opacity:1;transform:translateY(-9px) scale(1.025);filter:blur(0)}100%{transform:none}}
+@keyframes pomCinematic{0%,100%{transform:translateY(0) rotate(-5deg) scale(1)}50%{transform:translateY(-24px) rotate(6deg) scale(1.12)}}
+@keyframes ringCinematic{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes buttonGrand{0%,100%{transform:scale(1);box-shadow:0 12px 35px #d45a7144}50%{transform:scale(1.055);box-shadow:0 0 0 14px #f0c77b18,0 18px 65px #e85b7899}}
+@keyframes veilOrbit{to{transform:rotate(360deg) scale(1.04)}}
+@keyframes frameGrand{to{opacity:1;filter:brightness(1.4);transform:scale(1.018)}}
+@keyframes frameSweep{0%{transform:translateX(-120%) rotate(18deg)}55%,100%{transform:translateX(220%) rotate(18deg)}}
+@keyframes giftIconGrand{0%,100%{transform:translateY(0) rotate(-7deg) scale(1)}50%{transform:translateY(-18px) rotate(8deg) scale(1.13)}}
+@keyframes giftBoxGrand{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}50%{transform:translateY(-23px) rotate(4deg) scale(1.09)}}
+@keyframes giftDialogGrand{0%{opacity:0;transform:translateY(100px) scale(.72) rotateX(18deg);filter:blur(20px)}70%{opacity:1;transform:translateY(-10px) scale(1.025);filter:blur(0)}100%{transform:none}}
+@keyframes giftBoxLaunch{0%{transform:scale(1) rotate(0)}35%{transform:translateY(-42px) scale(1.25) rotate(-12deg)}65%{transform:translateY(8px) scale(.88) rotate(8deg)}100%{transform:none}}
+@media(max-width:680px){.hero{min-height:auto;display:block;padding-top:24px}.hero-art{min-height:460px!important}.celebration-stage{width:100%;scale:.98}.hero-art:before{width:94%}.hero-art:after{width:72%}.welcome-emblem{width:190px!important}.welcome-enter{min-height:60px}}
+@media(prefers-reduced-motion:reduce){.hero-art:before,.hero-art:after,.celebration-stage,.cake-scene,.candles .flame,.orbit-seed,.floating,.welcome-content,.welcome-emblem svg,.welcome-ring,.welcome-enter,.welcome-veil:before,.welcome-veil:after,.gift-frame-section:before,.gift-frame-section:after,.gift-frame-icon,.gift-box,.gift-modal.open .gift-dialog{animation:none!important}}
+
 </style></noscript>
 <canvas id="seedCanvas" class="seed-canvas" aria-hidden="true"></canvas>
 <div class="progress"><span id="progressFill"></span></div>
