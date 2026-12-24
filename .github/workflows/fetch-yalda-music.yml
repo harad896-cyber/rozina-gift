@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/fetch-yalda-music.yml"
+      - "index.html"
   workflow_dispatch:
 permissions:
   contents: write
