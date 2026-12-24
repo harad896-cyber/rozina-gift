@@ -557,15 +557,23 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 @media(prefers-reduced-motion:reduce){.welcome-veil,.welcome-stars,.welcome-content,.lockscreen-clock,.lockscreen-notice,.welcome-emblem,.welcome-emblem svg,.welcome-ring,.welcome-ring:before,.welcome-ring:after,.welcome-enter,.welcome-enter:before,.welcome-enter:after,.welcome-experience.leaving,.welcome-experience.leaving .lockscreen-content,.hero:before,.hero-copy,.celebration-stage,.cake-scene,.candles .flame,.pomegranate-orbit,.orbit-seed,.floating,.journey-icon,.journey-card:after,.gift-frame-section:before,.gift-frame-section:after,.gift-frame-icon,.gift-frame-button,.gift-modal.open .gift-backdrop,.gift-modal.open .gift-dialog,.gift-box,.gift-box.opened,.gift-message:not([hidden]),.gift-heart,.end-flower{animation:none!important}.reveal{opacity:1;transform:none;filter:none;transition:none}.panel,.gift-frame-section,.journey-card,.birthday-stage{transition:none!important}}
 
 
-/* Lightweight first-load Yalda music player */
-.official-music-panel{position:fixed;z-index:10001;left:12px;bottom:14px;width:min(310px,calc(100vw - 24px));padding:9px;border:1px solid #e8c99a77;border-radius:16px;background:#21131ef5;box-shadow:0 12px 36px #0009}
-.official-music-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 3px 7px;color:#f1d6a8;font-size:12px}
-.official-music-panel{border-color:#e8c99a99;background:linear-gradient(145deg,#2c1826f7,#170e18f8);box-shadow:0 14px 42px #000b,0 0 24px #d75c7820;overflow:hidden}.official-music-panel:before{content:'';display:block;height:2px;margin:-9px -9px 8px;background:linear-gradient(90deg,#9e344f,#f0d39a,#9e344f);background-size:200% 100%;animation:musicShimmer 4s linear infinite}.official-music-panel audio{display:block;width:100%;height:42px;border-radius:10px;accent-color:#c5677e}.official-music-panel .music-status{display:flex;justify-content:space-between;gap:8px;margin:6px 2px 1px;color:#e5d1d2;font-size:10px}.official-music-panel .music-live{display:flex;align-items:center;gap:3px;height:17px}.official-music-panel .music-live i{width:3px;height:5px;border-radius:4px;background:#e8c99a}.official-music-panel.is-playing .music-live i{animation:musicBars .65s ease-in-out infinite alternate}.official-music-panel.is-playing .music-live i:nth-child(2){animation-delay:-.4s}.official-music-panel.is-playing .music-live i:nth-child(3){animation-delay:-.2s}.official-music-panel.is-playing .music-live i:nth-child(4){animation-delay:-.5s}@keyframes musicBars{to{height:16px}}@keyframes musicShimmer{to{background-position:-200% 0}}
-.official-music-panel p{margin:7px 2px 2px;color:#e5d1d2;font-size:10px;line-height:1.7}
-.official-music-panel .yalda-credit{display:block;margin:4px 2px 1px;color:#c9aeb7;font-size:9px;text-decoration:none}
-.official-music-panel .yalda-credit:hover{color:#f1d6a8}
+/* Compact sticky music dock: stays in the page flow and never covers controls */
+.official-music-panel{position:sticky;top:6px;z-index:90;width:max-content;max-width:calc(100% - 12px);margin:7px auto 12px;padding:7px 10px;border:1px solid #e8c99a88;border-radius:14px;background:#21131ef5;box-shadow:0 8px 24px #0007;backdrop-filter:blur(16px);pointer-events:auto}
+.official-music-head{display:flex;align-items:center;justify-content:center;gap:10px;color:#f1d6a8;font-size:11px}
+.official-music-toggle{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:inherit;padding:2px 4px;cursor:pointer;touch-action:manipulation}
+.official-music-toggle:focus-visible{outline:2px solid #f1d6a8;outline-offset:3px;border-radius:8px}
+.official-music-panel .music-live{display:flex;align-items:center;gap:3px;height:15px}
+.official-music-panel .music-live i{width:3px;height:5px;border-radius:4px;background:#e8c99a}
+.official-music-panel.is-playing .music-live i{animation:musicBars .65s ease-in-out infinite alternate}
+.official-music-panel.is-playing .music-live i:nth-child(2){animation-delay:-.4s}.official-music-panel.is-playing .music-live i:nth-child(3){animation-delay:-.2s}.official-music-panel.is-playing .music-live i:nth-child(4){animation-delay:-.5s}
+@keyframes musicBars{to{height:14px}}
+.official-music-body{display:none;width:min(310px,calc(100vw - 42px));padding:8px 2px 1px}
+.official-music-panel.is-expanded .official-music-body{display:block}
+.official-music-panel audio{display:block;width:100%;height:40px;border-radius:9px;accent-color:#c5677e}
+.official-music-panel .music-status{display:flex;justify-content:space-between;gap:8px;margin:5px 2px 1px;color:#e5d1d2;font-size:10px}
+.official-music-panel .music-error{color:#ffc0c8}
+.official-music-panel button,.official-music-panel audio{pointer-events:auto}
 .seed-canvas{display:none!important}
-@media(max-width:760px){.official-music-panel{left:9px;bottom:9px;width:min(270px,calc(100vw - 18px))}.official-music-panel audio{height:42px}}
 </style>
 
 
@@ -1658,34 +1666,33 @@ $('giftCopy').addEventListener('click',()=>copyText($('giftMessage').querySelect
 $('giftAgain').addEventListener('click',()=>{giftModal.classList.remove('epic-launching','epic-unveiled');giftMessage.hidden=true;giftBoxWrap.hidden=false;giftBox.classList.remove('opened');giftBox.dataset.opened='0';giftBoxWrap.classList.remove('launching');epicSeedBurst(innerWidth*.5,innerHeight*.48,180);giftBox.focus();scheduleEpicReveal(650)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&giftModal.classList.contains('open'))closeGift()});
 
-// موسیقی ایرانی یلدا؛ فایل MP3 محلی سایت، بدون ویدئوی خارجی
+// پخش‌کنندهٔ جمع‌شوندهٔ موسیقی؛ در جریان صفحه قرار می‌گیرد و روی گزینه‌ها نمی‌افتد
 let musicPanel=null;
 function startYaldaMusic(){
  if(musicPanel&&musicPanel.isConnected)return;
  musicPanel=document.createElement('section');
  musicPanel.className='official-music-panel';
  musicPanel.setAttribute('aria-label','موسیقی شب یلدا');
- musicPanel.innerHTML='<div class="official-music-head"><strong>♫ موسیقی ایرانی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div><audio id="yaldaAudio" controls autoplay preload="auto" playsinline><source src="./assets/yalda.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">در حال آماده‌سازی موسیقی…</span><span id="yaldaMusicTime">۰:۰۰</span></div><a class="yalda-credit" href="https://pixabay.com/music/modern-jazz-traditional-persian-instrumental-music-608641/" target="_blank" rel="noopener">قطعهٔ بی‌کلام ایرانی · Pixabay</a>';
- document.body.append(musicPanel);
- const audio=musicPanel.querySelector('#yaldaAudio'),hint=musicPanel.querySelector('#yaldaMusicHint');
- const attempt=()=>audio.play().then(()=>{hint.textContent='موسیقی در حال پخش است ♫'}).catch(()=>{hint.textContent='برای شروع موسیقی، دکمهٔ پخش را لمس کنید.'});
- attempt();
+ musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="./assets/yalda.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">برای پخش، دکمهٔ پخش را لمس کنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>موسیقی بی‌کلام ایرانی · استفاده با مجوز Pixabay</p></div>';
+ const siteWrap=document.querySelector('.wrap');
+ (siteWrap||document.body).prepend(musicPanel);
+ const audio=musicPanel.querySelector('#yaldaAudio');
+ const hint=musicPanel.querySelector('#yaldaMusicHint');
+ const toggle=musicPanel.querySelector('.official-music-toggle');
+ toggle.addEventListener('click',()=>{
+  const expanded=musicPanel.classList.toggle('is-expanded');
+  toggle.setAttribute('aria-expanded',String(expanded));
+  musicPanel.querySelector('.music-chevron').textContent=expanded?'⌃':'⌄';
+ });
  audio.addEventListener('play',()=>{hint.textContent='موسیقی در حال پخش است ♫';musicPanel.classList.add('is-playing')});
  audio.addEventListener('pause',()=>musicPanel.classList.remove('is-playing'));
- audio.addEventListener('loadedmetadata',()=>{const t=musicPanel.querySelector('#yaldaMusicTime');if(Number.isFinite(audio.duration)){const m=Math.floor(audio.duration/60),s=Math.floor(audio.duration%60);t.textContent=m+':'+String(s).padStart(2,'0')}});
- audio.addEventListener('timeupdate',()=>{const t=musicPanel.querySelector('#yaldaMusicTime');if(Number.isFinite(audio.currentTime)){const m=Math.floor(audio.currentTime/60),s=Math.floor(audio.currentTime%60);t.textContent=m+':'+String(s).padStart(2,'0')}});
- audio.addEventListener('error',()=>{hint.textContent='بارگذاری موسیقی ناموفق بود؛ اتصال اینترنت را بررسی کنید.'});
- const resume=()=>{if(audio.paused)attempt();document.removeEventListener('pointerdown',resume)};
- document.addEventListener('pointerdown',resume,{once:true});
+ audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration)){const m=Math.floor(audio.duration/60),sec=Math.floor(audio.duration%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
+ audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.currentTime)){const m=Math.floor(audio.currentTime/60),sec=Math.floor(audio.currentTime%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
+ audio.addEventListener('canplay',()=>{hint.textContent='آمادهٔ پخش است؛ دکمهٔ پخش را بزنید.'});
+ audio.addEventListener('error',()=>{hint.textContent='فایل موسیقی هنوز دریافت نشده است.';hint.classList.add('music-error')});
 }
-function stopYaldaMusic(){
- if(musicPanel){const a=musicPanel.querySelector('audio');a?.pause();musicPanel.remove();musicPanel=null}
-}
-if(document.readyState==='loading'){
- document.addEventListener('DOMContentLoaded',startYaldaMusic,{once:true});
-}else{
- startYaldaMusic();
-}
+function stopYaldaMusic(){if(musicPanel){musicPanel.querySelector('audio')?.pause();musicPanel.remove();musicPanel=null}}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',startYaldaMusic,{once:true})}else{startYaldaMusic()}
 const progress=$('progressFill'),back=$('backTop');function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';back.classList.toggle('visible',scrollY>420)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const links=[...document.querySelectorAll('.navlinks a')],sections=links.map(a=>$(a.getAttribute('href').slice(1))).filter(Boolean);if('IntersectionObserver'in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(a=>{if(a.getAttribute('href')==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}),{rootMargin:'-25% 0px -62% 0px'});sections.forEach(s=>navObserver.observe(s));const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');revealObserver.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 
