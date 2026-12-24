@@ -557,26 +557,13 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 @media(prefers-reduced-motion:reduce){.welcome-veil,.welcome-stars,.welcome-content,.lockscreen-clock,.lockscreen-notice,.welcome-emblem,.welcome-emblem svg,.welcome-ring,.welcome-ring:before,.welcome-ring:after,.welcome-enter,.welcome-enter:before,.welcome-enter:after,.welcome-experience.leaving,.welcome-experience.leaving .lockscreen-content,.hero:before,.hero-copy,.celebration-stage,.cake-scene,.candles .flame,.pomegranate-orbit,.orbit-seed,.floating,.journey-icon,.journey-card:after,.gift-frame-section:before,.gift-frame-section:after,.gift-frame-icon,.gift-frame-button,.gift-modal.open .gift-backdrop,.gift-modal.open .gift-dialog,.gift-box,.gift-box.opened,.gift-message:not([hidden]),.gift-heart,.end-flower{animation:none!important}.reveal{opacity:1;transform:none;filter:none;transition:none}.panel,.gift-frame-section,.journey-card,.birthday-stage{transition:none!important}}
 
 
-/* Music player and lightweight mobile rendering */
-.official-music-panel{position:fixed!important;z-index:10001!important;isolation:isolate;left:14px;bottom:76px;width:min(340px,calc(100vw - 28px));padding:10px;border:1px solid #e8c99a77;border-radius:18px;background:#21131ef5;box-shadow:0 16px 48px #000b}
-.official-music-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px 9px;color:#f1d6a8;font-size:12px}
-.official-music-close{width:30px;height:30px;border-radius:50%;border:1px solid #ffffff35;background:#ffffff10;color:#fff;font-size:20px}
-.official-music-panel iframe{position:relative;z-index:1;display:block;width:100%;height:200px;border:0;border-radius:11px;background:#100b10}
-.official-music-panel p{margin:8px 2px 3px;color:#d4c1c5;font-size:10px;line-height:1.8}
-.official-music-panel>a{display:inline-block;margin:2px;color:#f0d19a;font-size:10px}
+/* Lightweight first-load Yalda music player */
+.official-music-panel{position:fixed;z-index:10001;left:12px;bottom:14px;width:min(310px,calc(100vw - 24px));padding:9px;border:1px solid #e8c99a77;border-radius:16px;background:#21131ef5;box-shadow:0 12px 36px #0009}
+.official-music-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 3px 7px;color:#f1d6a8;font-size:12px}
+.official-music-panel iframe{display:block;width:100%;height:174px;border:0;border-radius:10px;background:#100b10}
+.official-music-panel p{margin:7px 2px 2px;color:#e5d1d2;font-size:10px;line-height:1.7}
 .seed-canvas{display:none!important}
-@media(max-width:760px){
- .official-music-panel{left:10px;bottom:62px;width:min(300px,calc(100vw - 20px))}
- .hero:before,.hero:after,.body:before{animation:none!important}
- .floating,.pomegranate-orbit,.orbit-seed,.journey-icon,.gift-frame-icon,.gift-frame-quote,.gift-frame-button,.end-flower{animation:none!important}
- .gift-backdrop,.navbar{backdrop-filter:none!important}
- .panel,.gift-frame-section,.journey-card,.birthday-stage{transition:none!important}
- .reveal{filter:none!important;transition:opacity .28s ease,transform .28s ease!important}
- .gift-dialog{filter:none!important}
-}
-@media(prefers-reduced-motion:reduce){
- .official-music-panel *{animation:none!important}
-}
+@media(max-width:760px){.official-music-panel{left:9px;bottom:9px;width:min(270px,calc(100vw - 18px))}.official-music-panel iframe{height:152px}}
 </style>
 
 
@@ -1156,7 +1143,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <header class="navbar">
  <div class="brand"><span class="brand-icon"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="pomSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b9b"/><stop offset=".45" stop-color="#d92750"/><stop offset="1" stop-color="#74112f"/></linearGradient></defs><path d="M29 15 24 4l10 7 8-9 1 14 10-4-7 13" fill="#66864a" stroke="#b8c98a" stroke-width="2" stroke-linejoin="round"/><path d="M13 25Q8 17 20 17q8-5 13 1 9-7 17 0 10 0 5 12 9 23-10 34-13 9-26 0Q-1 48 13 25Z" fill="url(#pomSkin)" stroke="#ffb5a3" stroke-width="2"/><path d="M19 36q13-12 27 0v19q-13 13-27 0Z" fill="#ffe0bd" stroke="#a51c40" stroke-width="2"/><g fill="#c51f48"><ellipse cx="25" cy="39" rx="3.5" ry="5"/><ellipse cx="35" cy="36" rx="3.5" ry="5"/><ellipse cx="43" cy="42" rx="3.5" ry="5"/><ellipse cx="28" cy="51" rx="3.5" ry="5"/><ellipse cx="39" cy="53" rx="3.5" ry="5"/></g></svg></span><span class="brand-name">یادگاری برای خاله روزینا<small>WITH LOVE · YALDA</small></span></div>
  <div class="navlinks" aria-hidden="true"></div>
- <div class="nav-tools"><button class="iconbtn" id="music" type="button" aria-pressed="false" aria-label="پخش موسیقی گرم یلدا">♫ موسیقی یلدا</button></div>
+ <div class="nav-tools" aria-hidden="true"></div>
 </header>
 <section class="hero">
  <div class="hero-copy">
@@ -1645,7 +1632,6 @@ function scheduleEpicReveal(delay){
  epicAutoRevealTimer=setTimeout(()=>{if(giftModal.classList.contains('open')&&giftBox.dataset.opened!=='1')giftBox.click()},delay);
 }
 function openGift(){
- startYaldaMusic();
  const dialog=giftModal.querySelector('.gift-dialog');
  if(!dialog.querySelector('.epic-pomegranate-art'))dialog.prepend(buildEpicPomegranate());
  clearTimeout(epicAutoRevealTimer);
@@ -1658,7 +1644,6 @@ function openGift(){
 }
 function closeGift(){
  clearTimeout(epicAutoRevealTimer);
- stopYaldaMusic();
  giftModal.classList.remove('open','epic-open','epic-launching','epic-unveiled');
  giftModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');
  document.querySelectorAll('.epic-seed-particle,.epic-screen-flash').forEach(el=>el.remove());
@@ -1671,30 +1656,25 @@ $('giftCopy').addEventListener('click',()=>copyText($('giftMessage').querySelect
 $('giftAgain').addEventListener('click',()=>{giftModal.classList.remove('epic-launching','epic-unveiled');giftMessage.hidden=true;giftBoxWrap.hidden=false;giftBox.classList.remove('opened');giftBox.dataset.opened='0';giftBoxWrap.classList.remove('launching');epicSeedBurst(innerWidth*.5,innerHeight*.48,180);giftBox.focus();scheduleEpicReveal(650)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&giftModal.classList.contains('open'))closeGift()});
 
-// پخش قطعه‌ی رسمی «شب یلدا» از شکیلا؛ بدون تولید صدای مصنوعی
+// پخش خودکار موسیقی شب یلدا از لحظه‌ی ورود به صفحه
 let musicPanel=null;
-function setMusicButton(playing){
- const btn=$('music');if(!btn)return;
- btn.textContent=playing?'♫ توقف موسیقی':'♫ پخش موسیقی یلدا';
- btn.setAttribute('aria-pressed',playing?'true':'false');
- btn.setAttribute('aria-label',playing?'توقف موسیقی یلدا':'پخش موسیقی یلدا');
-}
 function startYaldaMusic(){
  if(musicPanel&&musicPanel.isConnected)return;
  musicPanel=document.createElement('section');
  musicPanel.className='official-music-panel';
  musicPanel.setAttribute('aria-label','موسیقی شب یلدا');
- musicPanel.innerHTML='<div class="official-music-head"><strong>♫ شب یلدا · شکیلا</strong><button type="button" class="official-music-close" aria-label="بستن پخش‌کننده">×</button></div><iframe title="موزیک ویدیوی رسمی شب یلدا از شکیلا" src="https://www.youtube.com/embed/vUs7iGXWOPU?autoplay=1&playsinline=1&controls=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>اگر پخش خودکار انجام نشد، دکمهٔ پخش را در ویدئو لمس کنید.</p><a href="https://www.youtube.com/watch?v=vUs7iGXWOPU" target="_blank" rel="noopener">باز کردن موزیک ویدئو در یوتیوب</a>';
+ musicPanel.innerHTML='<div class="official-music-head"><strong>♫ موسیقی شب یلدا · شکیلا</strong></div><iframe title="موزیک ویدیوی شب یلدا از شکیلا" src="https://www.youtube.com/embed/vUs7iGXWOPU?autoplay=1&playsinline=1&controls=1&rel=0&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>پخش از ابتدای ورود فعال شد. اگر مرورگر صدای خودکار را مسدود کرد، یک‌بار پخش را لمس کنید.</p>';
  document.body.append(musicPanel);
- musicPanel.querySelector('.official-music-close').addEventListener('click',stopYaldaMusic);
- setMusicButton(true);
 }
 function stopYaldaMusic(){
  if(musicPanel){musicPanel.remove();musicPanel=null}
- setMusicButton(false);
 }
-$('music')?.addEventListener('click',()=>musicPanel&&musicPanel.isConnected?stopYaldaMusic():startYaldaMusic());
-window.addEventListener('pagehide',stopYaldaMusic);
+// تلاش برای شروع پخش بلافاصله پس از آماده‌شدن سند؛ مستقل از بازکردن هدیه
+if(document.readyState==='loading'){
+ document.addEventListener('DOMContentLoaded',startYaldaMusic,{once:true});
+}else{
+ startYaldaMusic();
+}
 const progress=$('progressFill'),back=$('backTop');function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';back.classList.toggle('visible',scrollY>420)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const links=[...document.querySelectorAll('.navlinks a')],sections=links.map(a=>$(a.getAttribute('href').slice(1))).filter(Boolean);if('IntersectionObserver'in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(a=>{if(a.getAttribute('href')==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}),{rootMargin:'-25% 0px -62% 0px'});sections.forEach(s=>navObserver.observe(s));const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');revealObserver.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 
@@ -1746,7 +1726,6 @@ const birthdayGiftNote=$('birthdayGiftNote');
 const birthdayGiftInstruction=$('birthdayGiftInstruction');
 let birthdayGiftOpened=false;
 function openBirthdayGift(){
- startYaldaMusic();
  birthdayGiftOpened=false;
  birthdayBox.classList.remove('opened');
  birthdayGiftNote.classList.remove('show');
@@ -1759,7 +1738,6 @@ function openBirthdayGift(){
 }
 function closeBirthdayGift(){
  birthdayGiftModal.classList.remove('open');
- stopYaldaMusic();
  birthdayGiftModal.setAttribute('aria-hidden','true');
  document.body.classList.remove('modal-open');
 }
