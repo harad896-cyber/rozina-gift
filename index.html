@@ -648,6 +648,76 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 @media(max-width:600px){.personal-gift-ribbon{margin:4px 4px 16px;padding:11px 9px;font-size:10px}.keepsake-nav-grid a{min-height:64px}}
 @media(prefers-reduced-motion:reduce){.keepsake-nav-grid a,.journey-card,.family-person,.panel,.gift-frame-inner{transition:none!important}}
 </style>
+
+<style id="premium-keepsake-finish">
+/* A cohesive, calmer luxury finish across every keepsake section */
+:root{scroll-behavior:smooth;scroll-padding-top:92px}
+::selection{background:#d9a85d55;color:#fff8e9}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #f1cf91!important;outline-offset:4px!important}
+.panel,.family-yalda,.memory-journey,.gift-frame-section,.keepsake-letter,.birthday-panel,.hafez-panel,.hazaragi-panel{
+ position:relative;isolation:isolate
+}
+.panel:before,.birthday-panel:before,.hafez-panel:before,.hazaragi-panel:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(132deg,#fff1,transparent 28%,transparent 72%,#e8c99a08);
+ opacity:.55;z-index:-1
+}
+.keepsake-nav-grid a{
+ position:relative;overflow:hidden;border:1px solid #e8c99a30!important;
+ border-radius:17px!important;color:#f8e9d1!important;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04 58%),#2b1a26!important;
+}
+.keepsake-nav-grid a:before{
+ content:"";position:absolute;inset:0;transform:translateX(110%);
+ background:linear-gradient(105deg,transparent 25%,#fff2 48%,transparent 70%);
+ transition:transform .65s ease;pointer-events:none
+}
+.keepsake-nav-grid a:hover:before{transform:translateX(-110%)}
+.keepsake-nav-grid a span{font-weight:700}
+.journey-card{
+ border:1px solid #e8c99a35!important;
+ background:radial-gradient(circle at 85% 0%,#d8a85c18,transparent 45%),linear-gradient(145deg,#382533,#251722)!important;
+ box-shadow:0 16px 36px #08040a40,inset 0 1px #fff1!important
+}
+.journey-card .journey-icon{filter:drop-shadow(0 0 12px #e7bd7844)}
+.family-person{
+ border-color:#e8c99a45!important;
+ background:radial-gradient(ellipse at 85% 0%,#e3bd8018,transparent 55%),linear-gradient(150deg,#352332,#241722)!important
+}
+.family-person h3{color:#fff0d9!important}
+.family-message-open,.family-double-greeting-copy,.gift-frame-button{
+ transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important
+}
+.family-message-open:hover,.family-double-greeting-copy:hover,.gift-frame-button:hover{
+ transform:translateY(-2px);filter:brightness(1.09)
+}
+.gift-dialog,.birthday-gift-dialog,.keepsake-dialog{
+ backdrop-filter:blur(18px) saturate(1.15)!important
+}
+.gift-modal.open .gift-dialog,.birthday-gift-modal.open .birthday-gift-dialog,.keepsake-modal.open .keepsake-dialog{
+ animation:keepsakeDialogIn .48s cubic-bezier(.16,1,.3,1) both
+}
+@keyframes keepsakeDialogIn{from{opacity:0;transform:translateY(22px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+.personal-gift-ribbon{backdrop-filter:blur(12px)}
+#music:disabled{opacity:.72;cursor:default;filter:saturate(.7)}
+@media(max-width:700px){
+ .keepsake-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .keepsake-nav-grid a{min-height:60px!important;padding:10px!important}
+ .journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .family-yalda-grid{grid-template-columns:1fr!important}
+ .panel,.family-yalda,.memory-journey{border-radius:22px}
+}
+@media(max-width:390px){
+ .journey-grid{grid-template-columns:1fr!important}
+ .welcome-enter{max-width:calc(100vw - 34px);white-space:normal;line-height:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+
 </head>
 <body class="welcome-locked">
 <div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -1577,7 +1647,6 @@ function scheduleEpicReveal(delay){
  epicAutoRevealTimer=setTimeout(()=>{if(giftModal.classList.contains('open')&&giftBox.dataset.opened!=='1')giftBox.click()},delay);
 }
 function openGift(){
- startYaldaMusic();
  const dialog=giftModal.querySelector('.gift-dialog');
  if(!dialog.querySelector('.epic-pomegranate-art'))dialog.prepend(buildEpicPomegranate());
  clearTimeout(epicAutoRevealTimer);
@@ -1641,7 +1710,7 @@ async function stopYaldaMusic(){
  if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx&&audioCtx.state==='running')await audioCtx.suspend();
  const btn=$('music');if(btn){btn.textContent='♫ موسیقی یلدا';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','پخش موسیقی گرم یلدا')}
 }
-$('music').addEventListener('click',()=>musicTimer?stopYaldaMusic():startYaldaMusic());
+const musicControl=$('music');if(musicControl){musicControl.disabled=true;musicControl.textContent='♫ موسیقی در حال آماده‌سازی';musicControl.setAttribute('aria-label','موسیقی یلدایی در حال آماده‌سازی است');musicControl.title='نسخه‌ی قبلی موسیقی حذف شده؛ قطعه‌ی تازه پس از آماده‌شدن اضافه می‌شود';}
 window.addEventListener('pagehide',()=>{if(musicTimer)clearInterval(musicTimer);if(audioCtx)audioCtx.close()});
 const progress=$('progressFill'),back=$('backTop');function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';back.classList.toggle('visible',scrollY>420)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const links=[...document.querySelectorAll('.navlinks a')],sections=links.map(a=>$(a.getAttribute('href').slice(1))).filter(Boolean);if('IntersectionObserver'in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(a=>{if(a.getAttribute('href')==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}),{rootMargin:'-25% 0px -62% 0px'});sections.forEach(s=>navObserver.observe(s));const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');revealObserver.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
@@ -1694,7 +1763,6 @@ const birthdayGiftNote=$('birthdayGiftNote');
 const birthdayGiftInstruction=$('birthdayGiftInstruction');
 let birthdayGiftOpened=false;
 function openBirthdayGift(){
- startYaldaMusic();
  birthdayGiftOpened=false;
  birthdayBox.classList.remove('opened');
  birthdayGiftNote.classList.remove('show');
