@@ -798,6 +798,25 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 @media(max-width:700px){.hafez-gallery{grid-template-columns:1fr 1fr;grid-template-rows:190px 132px 132px;gap:8px}.hafez-photo-main{grid-column:span 2;grid-row:auto}.hafez-photo figcaption{padding:25px 10px 10px}.hafez-photo figcaption strong{font-size:12px}.hafez-photo figcaption span{font-size:9px}.hafez-intention{padding:11px 12px}.hafez-intention-spark{font-size:11px}.hafez-paper{padding:26px 18px!important}}
 @media(prefers-reduced-motion:reduce){.journey-spark,.hafez-intention-spark,.hafez-photo img{animation:none!important;transition:none!important}}
 
+
+/* unmistakable first-screen fruit feature */
+.hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:radial-gradient(ellipse at 82% 45%,#b51c432c,transparent 46%),linear-gradient(125deg,#32111f,#1d101a 70%)!important;border:1px solid #e8c99a55!important;box-shadow:0 28px 80px #0008,inset 0 1px #fff2!important}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(110deg,transparent 30%,#e6a25d0c 50%,transparent 72%);background-size:220% 100%;animation:heroGoldSweep 6s ease-in-out infinite}
+.hero-copy,.hero-art,.hero-foot{position:relative;z-index:2}
+.hero-real-fruit{position:absolute!important;z-index:8!important;left:1.5%!important;bottom:2%!important;width:clamp(210px,32vw,365px)!important;height:clamp(180px,26vw,285px)!important;margin:0!important;overflow:hidden!important;border-radius:26px!important;border:2px solid #f3c77a!important;background:#210b14!important;box-shadow:0 18px 55px #000b,0 0 0 7px #e9b86f18,0 0 44px #e52a5266!important;transform:rotate(-5deg)!important;animation:fruitCardFloat 5s ease-in-out infinite!important}
+.hero-real-fruit img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;filter:saturate(1.2) contrast(1.08)!important}
+.hero-real-fruit:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 48%,#180811df 100%)}
+.hero-real-fruit figcaption{position:absolute;z-index:2;inset:auto 0 0;padding:24px 17px 14px;display:flex;flex-direction:column;gap:3px;color:#fff0d9}
+.hero-real-fruit figcaption b{font-size:14px;color:#ffe1a4}.hero-real-fruit figcaption span{font-size:11px;color:#f0cbd0}
+.hero-copy .eyebrow{display:inline-flex!important;padding:8px 15px!important;border:1px solid #e8c99a88!important;border-radius:99px!important;background:#9c1d3b44!important;box-shadow:0 0 28px #d9345733!important}
+.hero-copy h1{font-size:clamp(38px,6vw,76px)!important;text-shadow:0 8px 30px #0008!important}
+.hero-actions .btn.gold{box-shadow:0 0 0 5px #f4c57b15,0 12px 35px #d5285055!important;animation:giftCtaPulse 2.4s ease-in-out infinite!important}
+.journey-spark{min-height:62px!important;min-width:min(100%,320px)!important;font-size:clamp(16px,2.4vw,20px)!important;border-radius:18px!important}
+@keyframes heroGoldSweep{0%,100%{background-position:100% 0}50%{background-position:-120% 0}}
+@keyframes fruitCardFloat{0%,100%{transform:translateY(0) rotate(-5deg) scale(1)}50%{transform:translateY(-13px) rotate(-2deg) scale(1.035)}}
+@keyframes giftCtaPulse{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-3px);filter:brightness(1.2)}}
+@media(max-width:680px){.hero{padding-bottom:230px!important}.hero-real-fruit{left:50%!important;bottom:12px!important;transform:translateX(-50%) rotate(-3deg)!important;width:min(78vw,310px)!important;height:205px!important}.hero-art{min-height:clamp(440px,125vw,570px)!important}.hero-real-fruit figcaption b{font-size:13px}}
+
 </style>
 <canvas id="seedCanvas" class="seed-canvas" aria-hidden="true"></canvas>
 <div class="progress"><span id="progressFill"></span></div>
@@ -825,7 +844,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <ellipse cx="280" cy="205" rx="157" ry="39" fill="#fff0d9" stroke="#e8c99a" stroke-width="4"/><path d="M123 205v65c0 22 70 42 157 42s157-20 157-42v-65c0 22-70 40-157 40s-157-18-157-40Z" fill="url(#berry)" stroke="#f4d8b5" stroke-width="3"/><path d="M123 205c0 22 70 40 157 40s157-18 157-40" fill="none" stroke="#fff2d8" stroke-width="8"/><ellipse cx="280" cy="300" rx="173" ry="35" fill="#f4d8b8" stroke="#c18d6b" stroke-width="3"/><path d="M107 300v49c0 24 77 43 173 43s173-19 173-43v-49c0 22-77 40-173 40s-173-18-173-40Z" fill="url(#cream)" stroke="#f4d8b8" stroke-width="3"/><path d="M108 321c28 17 91 27 172 27s145-10 172-27" fill="none" stroke="#a95767" stroke-width="7" stroke-linecap="round"/>
 <g fill="#a62b49"><circle cx="150" cy="291" r="7"/><circle cx="190" cy="307" r="6"/><circle cx="235" cy="316" r="6"/><circle cx="280" cy="320" r="7"/><circle cx="325" cy="316" r="6"/><circle cx="370" cy="307" r="6"/><circle cx="410" cy="291" r="7"/></g>
 <g transform="translate(70 247) rotate(-17)"><path d="M-42 5C-45-37-18-60 12-51C34-69 53-48 49-20C63 17 39 61 2 64C-38 64-58 37-42 5Z" fill="url(#berry)" stroke="#f1b18e" stroke-width="3"/><path d="M-5-50l-5-22 18 15 13-21 2 27" fill="#8f1837" stroke="#f1b18e" stroke-width="3"/><path d="M-30 3C-18-19 12-24 34-4C48 12 36 42 9 49C-17 52-41 30-30 3Z" fill="#f4c9a5" stroke="#8f1837" stroke-width="5"/><g fill="url(#ruby)"><ellipse cx="-15" cy="3" rx="6" ry="9"/><ellipse cx="2" cy="-4" rx="6" ry="9"/><ellipse cx="19" cy="4" rx="6" ry="9"/><ellipse cx="-14" cy="23" rx="6" ry="9"/><ellipse cx="5" cy="21" rx="6" ry="9"/><ellipse cx="23" cy="23" rx="6" ry="9"/></g></g>
-</svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک آرزو کنید… شمع‌ها روشن‌اند ✨</strong></div></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
+</svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک آرزو کنید… شمع‌ها روشن‌اند ✨</strong></div></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div><figure class="hero-real-fruit"><img src="https://www.yarifarm.com/images/products/pomegranates.jpg" alt="انار طبیعیِ برش‌خورده با دانه‌های قرمز و براق" loading="eager" fetchpriority="high"><figcaption><b>دانه‌های یاقوتی انار</b><span>طعم و رنگِ واقعی یلدا</span></figcaption></figure></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
 </section>
 <div class="section-label"><span>01</span> چند کلمه از دل</div>
 <section class="memory-journey reveal" id="memoryJourney" aria-label="مسیر یادگاری">
