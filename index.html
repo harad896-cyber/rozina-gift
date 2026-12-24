@@ -547,11 +547,28 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 </style>
 </head>
 <body class="welcome-locked">
-<div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-veil"></div><div class="welcome-grain"></div><div class="welcome-stars" aria-hidden="true">✦　✧　✦　✧　✦</div><div class="welcome-content lockscreen-content">
-<div class="lockscreen-status"><span class="lockscreen-signal">● ● ●</span><span>شبِ یلدا · یک یادگاری ویژه</span><span class="lockscreen-battery">▰</span></div>
-<div class="lockscreen-clock"><div class="lockscreen-time" id="lockTime">۲۰:۲۴</div><div class="lockscreen-date" id="lockDate">یک شب پر از مهر</div></div>
-<div class="lockscreen-notice"><span class="notice-icon">♥</span><span><small>یادآوریِ یک لحظهٔ قشنگ</small><strong>برای خاله روزینای عزیز</strong><em>یک سورپرایز از طرف آرات منتظر شماست…</em></span><b>اکنون</b></div>
-<div class="welcome-overline">A LITTLE MOMENT OF LOVE</div><div class="welcome-emblem"><div class="welcome-ring"></div><svg viewBox="0 0 180 190"><defs><linearGradient id="welcomePom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5a2"/><stop offset=".42" stop-color="#df3659"/><stop offset="1" stop-color="#74122f"/></linearGradient></defs><path d="M75 40 61 12l27 17 20-24 3 35 29-13-19 35" fill="#758d55" stroke="#e8c99a" stroke-width="4"/><path d="M39 69Q18 47 43 39q23-13 47 3 23-17 48-2 29 7 15 38 19 65-42 96-47 20-82-9Q-1 119 39 69Z" fill="url(#welcomePom)" stroke="#f4c18e" stroke-width="4"/><path d="M48 85q42-31 85 0v42q-43 39-85 0Z" fill="#ffe9cf" stroke="#a51c40" stroke-width="3"/><g fill="#c51f48"><ellipse cx="65" cy="91" rx="8" ry="12"/><ellipse cx="91" cy="83" rx="8" ry="12"/><ellipse cx="116" cy="94" rx="8" ry="12"/><ellipse cx="72" cy="119" rx="8" ry="12"/><ellipse cx="99" cy="117" rx="8" ry="12"/><ellipse cx="123" cy="120" rx="7" ry="10"/></g></svg><span class="welcome-orbit-dot d1"></span><span class="welcome-orbit-dot d2"></span></div><div class="welcome-eyebrow">برای یک آدم دوست‌داشتنی</div><h1 id="welcomeTitle">یک شب معمولی نیست…<em>یک سورپرایز از ته دل است</em></h1><p>خاله روزینای عزیز، این چند لحظه را با لبخند شروع کنید؛ یک یادگاری کوچک پر از مهر، خاطره و آرزوهای قشنگ برای شما آماده کرده‌ام.</p><div class="welcome-divider">❦</div><button class="welcome-enter" id="welcomeEnter" type="button">✦　پردهٔ سورپرایز را کنار بزنید　←</button><button class="welcome-skip" id="welcomeSkip" type="button">ورود آرام به یادگاری</button><div class="lockscreen-bottom"><span class="lockscreen-hint">برای باز شدن یادگاری، اینجا را لمس کنید</span><span class="lockscreen-swipe" aria-hidden="true">⌃</span><strong>با مهر، از طرف آرات</strong><small>یک یادگاری کوچک، با کلی عشق ♥</small></div><div class="welcome-foot">MADE WITH LOVE · FOR ROZINA</div></div></div><noscript><style>.welcome-experience{display:none!important}body{overflow:auto!important}</style></noscript><style>
+<div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+ <div class="welcome-veil"></div>
+ <div class="welcome-cinema-glow" aria-hidden="true"></div>
+ <figure class="welcome-fruit-photo" id="welcomeFruitPhoto">
+  <img src="https://images.pexels.com/photos/5755586/pexels-photo-5755586.jpeg?auto=compress&amp;dpr=1&amp;h=750&amp;w=1260" alt="انار سرخِ شکافته با دانه‌های یاقوتی" fetchpriority="high" decoding="async">
+  <figcaption>دانه‌های انار؛ هر کدام یک آرزوی قشنگ</figcaption>
+ </figure>
+ <canvas id="welcomeFruitCanvas" aria-hidden="true"></canvas>
+ <div class="welcome-cinematic-content">
+  <div class="welcome-cinema-top"><span class="welcome-cinema-mark">❦</span><span>یک یادگاری ویژه برای خاله روزینا</span><span class="welcome-cinema-mark">✦</span></div>
+  <div class="welcome-cinema-copy">
+   <div class="welcome-cinema-kicker">YALDA · A MOMENT MADE WITH LOVE</div>
+   <h1 id="welcomeTitle">از دلِ یک انار سرخ…<em>یک دنیا مهر برای روزینا</em></h1>
+   <p>امشب دانه‌های شادی را با هم می‌پاشیم؛ هر دانه، یک لبخند و هر هدیه، نشانی از قدردانی من.</p>
+  </div>
+  <div class="welcome-cinema-actions">
+   <button class="welcome-enter" id="welcomeEnter" type="button">✦　شروع سورپرایز و پاشیدن شادی　✦</button>
+   <button class="welcome-skip" id="welcomeSkip" type="button">ورود آرام به یادگاری</button>
+   <div class="welcome-cinema-sign">با مهر، از طرف آرات <span>♥</span></div>
+  </div>
+ </div>
+</div><noscript><style>.welcome-experience{display:none!important}body{overflow:auto!important}</style></noscript><style>
 /* ULTRA VISIBLE MOTION — deliberate, large-scale movement */
 body{position:relative;isolation:isolate}
 body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 28%,#d94c6d22 0 8%,transparent 23%),radial-gradient(circle at 82% 68%,#f0c77b20 0 7%,transparent 22%),radial-gradient(circle at 55% 8%,#a52b4c20 0 10%,transparent 26%);animation:ultraAtmosphere 12s ease-in-out infinite alternate}
@@ -817,6 +834,79 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 @keyframes giftCtaPulse{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-3px);filter:brightness(1.2)}}
 @media(max-width:680px){.hero{padding-bottom:230px!important}.hero-real-fruit{left:50%!important;bottom:12px!important;transform:translateX(-50%) rotate(-3deg)!important;width:min(78vw,310px)!important;height:205px!important}.hero-art{min-height:clamp(440px,125vw,570px)!important}.hero-real-fruit figcaption b{font-size:13px}}
 
+
+
+/* CINEMATIC YALDA OPENING — real fruit, visible arils, and a clear reveal */
+.welcome-experience{
+ position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;
+ padding:clamp(16px,3vw,34px);background:#09050a;color:#fff4e8;
+ isolation:isolate;opacity:1;visibility:visible;transition:opacity .95s ease,visibility .95s ease;
+}
+.welcome-experience.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-experience .welcome-veil{
+ position:absolute;inset:-18%;z-index:0;
+ background:radial-gradient(ellipse at 50% 46%,#941d3f66 0%,transparent 42%),radial-gradient(ellipse at 12% 90%,#b77a392c,transparent 34%),linear-gradient(145deg,#09050a,#24101c 52%,#09060b);
+ animation:cinemaAtmosphere 11s ease-in-out infinite alternate;
+}
+@keyframes cinemaAtmosphere{to{transform:scale(1.08);filter:hue-rotate(9deg)}}
+.welcome-cinema-glow{position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 16%,#05020744 74%,#050207d9 100%)}
+.welcome-fruit-photo{
+ position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);
+ width:min(94vw,690px);height:min(75vh,780px);margin:0;overflow:hidden;
+ border-radius:48% 48% 42% 42%;opacity:.94;filter:drop-shadow(0 26px 65px #000b);
+ animation:cinemaFruitFloat 8s ease-in-out infinite;
+ -webkit-mask-image:radial-gradient(ellipse at 50% 48%,#000 46%,#000c 65%,transparent 83%);
+ mask-image:radial-gradient(ellipse at 50% 48%,#000 46%,#000c 65%,transparent 83%);
+}
+.welcome-fruit-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%;filter:saturate(1.24) contrast(1.08) brightness(.82);transform:scale(1.06);mix-blend-mode:screen}
+.welcome-fruit-photo figcaption{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#ffe3b6;font-size:12px;letter-spacing:.3px;text-shadow:0 2px 14px #000;opacity:.9}
+@keyframes cinemaFruitFloat{0%,100%{transform:translate(-50%,-49%) scale(1)}50%{transform:translate(-50%,-51.5%) scale(1.035)}}
+#welcomeFruitCanvas{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.welcome-cinematic-content{
+ position:relative;z-index:5;width:min(760px,100%);height:min(92dvh,900px);
+ display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;
+ padding:clamp(8px,2vh,22px) 8px;pointer-events:none;
+}
+.welcome-cinematic-content button{pointer-events:auto}
+.welcome-cinema-top{width:100%;display:flex;align-items:center;justify-content:center;gap:14px;color:#f6d69d;font-size:11px;letter-spacing:.5px;text-shadow:0 2px 13px #000}
+.welcome-cinema-mark{font-size:23px;color:#edbd77;text-shadow:0 0 17px #e6a650}
+.welcome-cinema-copy{width:100%;padding:14px 12px 18px;text-shadow:0 4px 28px #000}
+.welcome-cinema-kicker{font:10px Georgia,serif;letter-spacing:2.5px;color:#f0c77e;margin-bottom:12px}
+.welcome-cinema-copy h1{font-size:clamp(28px,5.2vw,53px);line-height:1.55;margin:0 auto 10px;font-weight:900;letter-spacing:-.7px;color:#fff3e5}
+.welcome-cinema-copy h1 em{display:block;font-style:normal;color:#ffd29a;text-shadow:0 0 32px #c34a5b88}
+.welcome-cinema-copy p{max-width:510px;margin:10px auto 0;color:#f4dfe0;font-size:clamp(12px,2vw,15px);line-height:2.25}
+.welcome-cinema-actions{width:min(390px,100%);display:grid;justify-items:center;gap:7px;padding-bottom:max(4px,env(safe-area-inset-bottom))}
+.welcome-cinematic-content .welcome-enter{
+ width:100%;min-height:58px;margin:0;border:1px solid #ffe0aa;border-radius:20px;
+ padding:14px 16px;background:linear-gradient(110deg,#e14b68,#8e1c40 58%,#5f1736);
+ color:#fff9ed;font-size:14px;font-weight:900;box-shadow:0 12px 42px #cf355d66,0 0 0 5px #f6c98416,inset 0 1px #fff8;
+ animation:cinemaButtonPulse 2.3s ease-in-out infinite;cursor:pointer;
+}
+.welcome-cinematic-content .welcome-enter:active{transform:scale(.97)}
+.welcome-cinematic-content .welcome-skip{margin:0;padding:7px 12px;color:#f4d9ce;font-size:11px}
+.welcome-cinema-sign{font-size:10px;color:#d9bdc0;letter-spacing:.6px}
+.welcome-cinema-sign span{color:#ff9eae}
+@keyframes cinemaButtonPulse{0%,100%{box-shadow:0 12px 42px #cf355d55,0 0 0 0 #f6c98422,inset 0 1px #fff8}50%{box-shadow:0 18px 54px #cf355d88,0 0 0 10px #f6c98400,inset 0 1px #fff8}}
+.welcome-experience.leaving .welcome-fruit-photo{animation:cinemaFruitExit .85s ease-in both}
+@keyframes cinemaFruitExit{to{transform:translate(-50%,-50%) scale(1.32);filter:blur(15px);opacity:0}}
+@media(max-width:600px){
+ .welcome-experience{padding:10px}
+ .welcome-fruit-photo{top:43%;width:115vw;height:66vh;opacity:.88}
+ .welcome-fruit-photo img{object-position:center 45%}
+ .welcome-cinematic-content{height:94dvh;padding:env(safe-area-inset-top,8px) 5px max(5px,env(safe-area-inset-bottom))}
+ .welcome-cinema-top{font-size:10px;gap:10px}
+ .welcome-cinema-copy{padding:9px 5px 12px}
+ .welcome-cinema-copy h1{font-size:clamp(26px,8vw,38px);line-height:1.65}
+ .welcome-cinema-copy p{font-size:12px;max-width:340px}
+ .welcome-cinematic-content .welcome-enter{min-height:55px;font-size:13px;border-radius:17px}
+ .welcome-fruit-photo figcaption{bottom:9%;font-size:10px}
+ .hero{padding-bottom:58px!important}
+ .hero-real-fruit{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-veil,.welcome-fruit-photo,.welcome-cinematic-content .welcome-enter{animation:none!important}
+ .welcome-experience{transition:none!important}
+}
 </style>
 <canvas id="seedCanvas" class="seed-canvas" aria-hidden="true"></canvas>
 <div class="progress"><span id="progressFill"></span></div>
@@ -844,7 +934,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <ellipse cx="280" cy="205" rx="157" ry="39" fill="#fff0d9" stroke="#e8c99a" stroke-width="4"/><path d="M123 205v65c0 22 70 42 157 42s157-20 157-42v-65c0 22-70 40-157 40s-157-18-157-40Z" fill="url(#berry)" stroke="#f4d8b5" stroke-width="3"/><path d="M123 205c0 22 70 40 157 40s157-18 157-40" fill="none" stroke="#fff2d8" stroke-width="8"/><ellipse cx="280" cy="300" rx="173" ry="35" fill="#f4d8b8" stroke="#c18d6b" stroke-width="3"/><path d="M107 300v49c0 24 77 43 173 43s173-19 173-43v-49c0 22-77 40-173 40s-173-18-173-40Z" fill="url(#cream)" stroke="#f4d8b8" stroke-width="3"/><path d="M108 321c28 17 91 27 172 27s145-10 172-27" fill="none" stroke="#a95767" stroke-width="7" stroke-linecap="round"/>
 <g fill="#a62b49"><circle cx="150" cy="291" r="7"/><circle cx="190" cy="307" r="6"/><circle cx="235" cy="316" r="6"/><circle cx="280" cy="320" r="7"/><circle cx="325" cy="316" r="6"/><circle cx="370" cy="307" r="6"/><circle cx="410" cy="291" r="7"/></g>
 <g transform="translate(70 247) rotate(-17)"><path d="M-42 5C-45-37-18-60 12-51C34-69 53-48 49-20C63 17 39 61 2 64C-38 64-58 37-42 5Z" fill="url(#berry)" stroke="#f1b18e" stroke-width="3"/><path d="M-5-50l-5-22 18 15 13-21 2 27" fill="#8f1837" stroke="#f1b18e" stroke-width="3"/><path d="M-30 3C-18-19 12-24 34-4C48 12 36 42 9 49C-17 52-41 30-30 3Z" fill="#f4c9a5" stroke="#8f1837" stroke-width="5"/><g fill="url(#ruby)"><ellipse cx="-15" cy="3" rx="6" ry="9"/><ellipse cx="2" cy="-4" rx="6" ry="9"/><ellipse cx="19" cy="4" rx="6" ry="9"/><ellipse cx="-14" cy="23" rx="6" ry="9"/><ellipse cx="5" cy="21" rx="6" ry="9"/><ellipse cx="23" cy="23" rx="6" ry="9"/></g></g>
-</svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک آرزو کنید… شمع‌ها روشن‌اند ✨</strong></div></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div><figure class="hero-real-fruit"><img src="https://www.yarifarm.com/images/products/pomegranates.jpg" alt="انار طبیعیِ برش‌خورده با دانه‌های قرمز و براق" loading="eager" fetchpriority="high"><figcaption><b>دانه‌های یاقوتی انار</b><span>طعم و رنگِ واقعی یلدا</span></figcaption></figure></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
+</svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک آرزو کنید… شمع‌ها روشن‌اند ✨</strong></div></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
 </section>
 <div class="section-label"><span>01</span> چند کلمه از دل</div>
 <section class="memory-journey reveal" id="memoryJourney" aria-label="مسیر یادگاری">
@@ -919,6 +1009,49 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <script>
 (()=>{'use strict';
 const seedCanvas=document.getElementById('seedCanvas');
+const welcomeFruitCanvas=document.getElementById('welcomeFruitCanvas');
+if(welcomeFruitCanvas){
+ const wctx=welcomeFruitCanvas.getContext('2d');
+ if(wctx){
+  const reducedIntro=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let iw=0,ih=0,idpr=1, introRaf=0, introLast=0;
+  const floatingArils=[];
+  function fitIntroCanvas(){
+   idpr=Math.min(window.devicePixelRatio||1,1.35);iw=innerWidth;ih=innerHeight;
+   welcomeFruitCanvas.width=Math.round(iw*idpr);welcomeFruitCanvas.height=Math.round(ih*idpr);
+   wctx.setTransform(idpr,0,0,idpr,0,0);
+   if(!floatingArils.length){
+    for(let i=0;i<58;i++)floatingArils.push({
+     x:Math.random()*iw,y:Math.random()*ih,vx:(Math.random()-.5)*.34,vy:.12+Math.random()*.62,
+     size:3+Math.random()*7,rot:Math.random()*6.28,turn:(Math.random()-.5)*.012,
+     phase:Math.random()*6.28,alpha:.35+Math.random()*.52,color:['#e11d48','#a90832','#f04c64','#ff8790'][i%4]
+    });
+   }
+  }
+  function paintAril(p){
+   wctx.save();wctx.translate(p.x,p.y);wctx.rotate(p.rot);wctx.globalAlpha=p.alpha;
+   const rw=p.size*.72,rh=p.size*1.35,g=wctx.createLinearGradient(-rw,-rh,rw,rh);
+   g.addColorStop(0,'#fff2dc');g.addColorStop(.16,'#ffb3af');g.addColorStop(.43,p.color);g.addColorStop(.83,'#850b2b');g.addColorStop(1,'#340013');
+   wctx.fillStyle=g;wctx.shadowColor=p.color;wctx.shadowBlur=p.size*1.7;
+   wctx.beginPath();wctx.moveTo(0,-rh);wctx.bezierCurveTo(rw*1.15,-rh*.75,rw*1.08,rh*.52,0,rh);wctx.bezierCurveTo(-rw*1.08,rh*.52,-rw*1.15,-rh*.75,0,-rh);wctx.fill();
+   wctx.fillStyle='#fff7e7';wctx.globalAlpha*=.7;wctx.beginPath();wctx.ellipse(-rw*.25,-rh*.38,rw*.16,rh*.22,-.45,0,Math.PI*2);wctx.fill();wctx.restore();
+  }
+  function floatIntroSeeds(now){
+   const dt=Math.min((now-introLast)/16.67||1,2);introLast=now;wctx.clearRect(0,0,iw,ih);
+   for(const p of floatingArils){
+    p.x+=p.vx*dt+Math.sin(now*.00045+p.phase)*.18*dt;p.y+=p.vy*dt;p.rot+=p.turn*dt;
+    if(p.y>ih+18){p.y=-18;p.x=Math.random()*iw}
+    if(p.x<-20)p.x=iw+15;if(p.x>iw+20)p.x=-15;
+    paintAril(p);
+   }
+   if(!document.hidden&&!reducedIntro)introRaf=requestAnimationFrame(floatIntroSeeds);
+  }
+  fitIntroCanvas();if(!reducedIntro)introRaf=requestAnimationFrame(floatIntroSeeds);
+  addEventListener('resize',()=>{fitIntroCanvas()},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(introRaf);introRaf=0}else if(!reducedIntro&&!introRaf){introLast=0;introRaf=requestAnimationFrame(floatIntroSeeds)}});
+ }
+}
+
 if(seedCanvas){
  const ctx=seedCanvas.getContext('2d');
  if(ctx){
@@ -949,7 +1082,7 @@ const welcome=$('welcomeExperience');
 function updateLockClock(){const now=new Date();const time=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',hour12:false}).format(now);const date=new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(now);const t=$('lockTime'),d=$('lockDate');if(t)t.textContent=time;if(d)d.textContent=date+' · شبِ پر از مهر';}
 updateLockClock();setInterval(updateLockClock,15000);
 
-function enterWelcome(withBurst){if(!welcome||welcome.classList.contains('leaving'))return;document.body.classList.remove('welcome-locked');document.body.classList.add('welcome-open');welcome.classList.add('leaving');setTimeout(()=>welcome.remove(),950);if(withBurst){confetti();launchYaldaCelebration('welcome');}}
+function enterWelcome(withBurst){if(!welcome||welcome.classList.contains('leaving'))return;if(withBurst){launchYaldaCelebration('welcome');confetti();}document.body.classList.remove('welcome-locked');document.body.classList.add('welcome-open');welcome.classList.add('leaving');setTimeout(()=>welcome.remove(),950);}
 $('welcomeEnter')?.addEventListener('click',()=>enterWelcome(true));
 $('welcomeSkip')?.addEventListener('click',()=>enterWelcome(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&welcome&&!welcome.classList.contains('leaving'))enterWelcome(false)});
@@ -1041,11 +1174,11 @@ function launchYaldaCelebration(mode='burst'){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const palette=['#b90032','#e20d42','#f34561','#ff8190','#ffd17c','#fff0d6','#6e0928'];
  const particles=[],centers=mode==='shower'?[{x:w*.2,y:h*.76},{x:w*.5,y:h*.72},{x:w*.8,y:h*.76}]:mode==='welcome'?[{x:w*.5,y:h*.44},{x:w*.22,y:h*.58},{x:w*.78,y:h*.58}]:[{x:w*.5,y:h*(mode==='reveal'?.32:.48)}];
- const total=reduced?48:(mode==='gift'?340:mode==='shower'?420:mode==='welcome'?300:mode==='reveal'?260:180);
+ const total=reduced?48:(mode==='gift'?360:mode==='shower'?500:mode==='welcome'?470:mode==='reveal'?280:180);
  for(let i=0;i<total;i++){
   const c=centers[i%centers.length],a=mode==='shower'?(-Math.PI*.98+Math.random()*Math.PI*.96):Math.random()*Math.PI*2;
-  const speed=(mode==='shower'?7:5.5)+Math.random()*(mode==='gift'?13:10),kind=Math.random()<.58?'seed':Math.random()<.72?'petal':'gold';
-  particles.push({x:c.x+(Math.random()-.5)*36,y:c.y+(Math.random()-.5)*28,vx:Math.cos(a)*speed+(Math.random()-.5)*2.5,vy:Math.sin(a)*speed-(mode==='shower'?4:0),g:kind==='seed'?.13:.19,drag:.985,rot:Math.random()*6.28,spin:(Math.random()-.5)*.24,size:kind==='seed'?10+Math.random()*17:8+Math.random()*19,color:palette[Math.floor(Math.random()*palette.length)],kind,life:1,decay:.004+Math.random()*.003});
+  const speed=(mode==='shower'?7.5:6)+Math.random()*(mode==='gift'?14:11),pick=Math.random(),kind=mode==='welcome'&&pick<.14?'gift':pick<.68?'seed':pick<.9?'petal':'gold';
+  particles.push({x:c.x+(Math.random()-.5)*36,y:c.y+(Math.random()-.5)*28,vx:Math.cos(a)*speed+(Math.random()-.5)*2.5,vy:Math.sin(a)*speed-(mode==='shower'?4:0),g:kind==='seed'?.13:.19,drag:.985,rot:Math.random()*6.28,spin:(Math.random()-.5)*.24,size:kind==='seed'?13+Math.random()*19:kind==='gift'?16+Math.random()*12:8+Math.random()*19,color:palette[Math.floor(Math.random()*palette.length)],kind,life:1,decay:.004+Math.random()*.003});
  }
  const start=performance.now();let raf=0;
  function draw(now){
@@ -1061,6 +1194,11 @@ function launchYaldaCelebration(mode='burst'){
    }else if(p.kind==='petal'){
     ctx.fillStyle=p.color;ctx.beginPath();ctx.moveTo(0,-p.size*.75);ctx.bezierCurveTo(p.size*.82,-p.size*.45,p.size*.63,p.size*.62,0,p.size*.72);ctx.bezierCurveTo(-p.size*.62,p.size*.55,-p.size*.82,-p.size*.45,0,-p.size*.75);ctx.fill();
     ctx.strokeStyle='#fff0d4aa';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-p.size*.48);ctx.quadraticCurveTo(1,0,0,p.size*.52);ctx.stroke();
+   }else if(p.kind==='gift'){
+    ctx.fillStyle='#9f1640';ctx.strokeStyle='#ffe0a6';ctx.lineWidth=1.5;
+    ctx.fillRect(-p.size*.46,-p.size*.32,p.size*.92,p.size*.78);ctx.strokeRect(-p.size*.46,-p.size*.32,p.size*.92,p.size*.78);
+    ctx.fillStyle='#f5cb82';ctx.fillRect(-p.size*.09,-p.size*.32,p.size*.18,p.size*.78);ctx.fillRect(-p.size*.46,-p.size*.02,p.size*.92,p.size*.14);
+    ctx.beginPath();ctx.ellipse(-p.size*.13,-p.size*.4,p.size*.15,p.size*.11,-.5,0,Math.PI*2);ctx.ellipse(p.size*.13,-p.size*.4,p.size*.15,p.size*.11,.5,0,Math.PI*2);ctx.fill();
    }else{
     ctx.fillStyle=p.color;ctx.fillRect(-p.size*.45,-p.size*.2,p.size*.9,p.size*.4);ctx.fillStyle='#fff2ca';ctx.fillRect(-1,-p.size*.42,2,p.size*.84);
    }
