@@ -944,8 +944,8 @@ function visualBurst(x,y,count=34){
 }
 const particleStyle=document.createElement('style');particleStyle.textContent='@keyframes cinemaParticle{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(.05) rotate(240deg)}}';document.head.append(particleStyle);
 $('welcomeEnter')?.addEventListener('click',()=>visualBurst(innerWidth/2,innerHeight*.58,70),{once:true});
-document.querySelectorAll('[data-gift-open]').forEach(el=>el.addEventListener('click',()=>visualBurst(innerWidth/2,innerHeight*.52,42)));
-giftBox?.addEventListener('click',()=>visualBurst(innerWidth/2,innerHeight*.46,85));
+
+
 $('journeySpark')?.addEventListener('click',()=>visualBurst(innerWidth/2,innerHeight*.55,55));
 document.querySelectorAll('.panel,.gift-frame-section,.journey-card').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms'});
 
@@ -966,11 +966,11 @@ const grandStyle=document.createElement('style');
 grandStyle.textContent='.grand-burst-particle{position:fixed;z-index:140;pointer-events:none;border-radius:2px;box-shadow:0 0 12px #f8dca8;animation:grandParticleFly 1.35s cubic-bezier(.12,.75,.22,1) forwards}@keyframes grandParticleFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.05) rotate(var(--rot))}}';
 document.head.append(grandStyle);
 $('welcomeEnter')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.54,110));
-$('giftBox')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.46,125));
-document.querySelectorAll('[data-gift-open]').forEach(el=>el.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.55,65)));
+
+
 $('blowCandles')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.5,90));
 $('journeySpark')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.5,85));
-$('openSurprise')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.56,60));
+
 
 })();
 </script>
