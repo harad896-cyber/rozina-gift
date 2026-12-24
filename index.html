@@ -923,29 +923,29 @@ function buildEpicPomegranate(){
  const ruby=['#b9062d','#d9163f','#a4072b','#e51f48','#83051f'];
  for(let chamber=0;chamber<5;chamber++){
   const base=-Math.PI/2+chamber*(Math.PI*2/5);
-  for(let row=0;row<8;row++){
-   const radius=24+row*16.8,count=7+(row%3===1?1:0);
-   for(let k=0;k<count;k++){
-    const lane=(k-(count-1)/2)*.12;
-    const jitterA=Math.sin((seedNo+3)*12.9898)*.047+Math.cos((seedNo+11)*5.731)*.018;
-    const jitterR=Math.sin((seedNo+7)*7.233)*6.5+Math.cos((seedNo+19)*3.91)*3.4;
-    const angle=base+lane+jitterA,x=260+Math.cos(angle)*(radius+jitterR),y=265+Math.sin(angle)*(radius+jitterR);
-    const rx=6.4+(seedNo%7)*.52,ry=9.5+(seedNo%5)*1.12;
-    const path='M '+x.toFixed(1)+' '+(y-ry*.72).toFixed(1)+
-     ' C '+(x+rx*.22).toFixed(1)+' '+(y-ry*1.12).toFixed(1)+' '+(x+rx*.78).toFixed(1)+' '+(y-ry*.93).toFixed(1)+' '+(x+rx*.98).toFixed(1)+' '+(y-ry*.26).toFixed(1)+
-     ' C '+(x+rx*1.19).toFixed(1)+' '+(y+ry*.38).toFixed(1)+' '+(x+rx*.52).toFixed(1)+' '+(y+ry*.96).toFixed(1)+' '+(x+rx*.05).toFixed(1)+' '+(y+ry).toFixed(1)+
-     ' C '+(x-rx*.48).toFixed(1)+' '+(y+ry*1.02).toFixed(1)+' '+(x-rx*1.1).toFixed(1)+' '+(y+ry*.4).toFixed(1)+' '+(x-rx*.92).toFixed(1)+' '+(y-ry*.22).toFixed(1)+
-     ' C '+(x-rx*.75).toFixed(1)+' '+(y-ry*.92).toFixed(1)+' '+(x-rx*.2).toFixed(1)+' '+(y-ry*1.08).toFixed(1)+' '+x.toFixed(1)+' '+(y-ry*.72).toFixed(1)+' Z';
-    const rot=(Math.sin(seedNo*4.77)*44).toFixed(1),fill=ruby[seedNo%ruby.length],gid='ruby'+(seedNo%5);
-    arils+='<g transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')"><path d="'+path+'" fill="url(#'+gid+')" stroke="#650019" stroke-opacity=".38" stroke-width=".85"/><path d="M '+(x-rx*.28).toFixed(1)+' '+(y-ry*.45).toFixed(1)+' Q '+(x-rx*.05).toFixed(1)+' '+(y-ry*.84).toFixed(1)+' '+(x+rx*.23).toFixed(1)+' '+(y-ry*.68).toFixed(1)+'" fill="none" stroke="#fff4e8" stroke-opacity=".52" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="'+(x-rx*.27).toFixed(1)+'" cy="'+(y-ry*.25).toFixed(1)+'" rx="1.15" ry="2.1" fill="#fff9e9" opacity=".55"/></g>';
-    seedNo++;
-   }
+  for(let k=0;k<62;k++){
+   const randA=((Math.sin((seedNo+3)*127.1)*43758.5453)%1+1)%1;
+   const randB=((Math.sin((seedNo+19)*269.5)*24634.6345)%1+1)%1;
+   const radius=Math.sqrt(24*24+randA*(140*140-24*24));
+   const angle=base+(randB-.5)*1.04;
+   const x=260+Math.cos(angle)*radius+Math.sin(seedNo*6.37)*2.8;
+   const y=265+Math.sin(angle)*radius+Math.cos(seedNo*4.29)*2.8;
+   const rx=6.7+((Math.sin(seedNo*8.27)+1)/2)*1.9;
+   const ry=9.7+((Math.cos(seedNo*5.91)+1)/2)*2.8;
+   const path='M '+x.toFixed(1)+' '+(y-ry*.72).toFixed(1)+
+    ' C '+(x+rx*.22).toFixed(1)+' '+(y-ry*1.12).toFixed(1)+' '+(x+rx*.78).toFixed(1)+' '+(y-ry*.93).toFixed(1)+' '+(x+rx*.98).toFixed(1)+' '+(y-ry*.26).toFixed(1)+
+    ' C '+(x+rx*1.19).toFixed(1)+' '+(y+ry*.38).toFixed(1)+' '+(x+rx*.52).toFixed(1)+' '+(y+ry*.96).toFixed(1)+' '+(x+rx*.05).toFixed(1)+' '+(y+ry).toFixed(1)+
+    ' C '+(x-rx*.48).toFixed(1)+' '+(y+ry*1.02).toFixed(1)+' '+(x-rx*1.1).toFixed(1)+' '+(y+ry*.4).toFixed(1)+' '+(x-rx*.92).toFixed(1)+' '+(y-ry*.22).toFixed(1)+
+    ' C '+(x-rx*.75).toFixed(1)+' '+(y-ry*.92).toFixed(1)+' '+(x-rx*.2).toFixed(1)+' '+(y-ry*1.08).toFixed(1)+' '+x.toFixed(1)+' '+(y-ry*.72).toFixed(1)+' Z';
+   const rot=((Math.sin(seedNo*4.77)+1)/2)*58-29,gid='ruby'+(seedNo%5);
+   arils+='<g transform="rotate('+rot.toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"><path d="'+path+'" fill="url(#'+gid+')" stroke="#650019" stroke-opacity=".35" stroke-width=".8"/><path d="M '+(x-rx*.28).toFixed(1)+' '+(y-ry*.45).toFixed(1)+' Q '+(x-rx*.05).toFixed(1)+' '+(y-ry*.84).toFixed(1)+' '+(x+rx*.23).toFixed(1)+' '+(y-ry*.68).toFixed(1)+'" fill="none" stroke="#fff4e8" stroke-opacity=".52" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="'+(x-rx*.27).toFixed(1)+'" cy="'+(y-ry*.25).toFixed(1)+'" rx="1.15" ry="2.1" fill="#fff9e9" opacity=".55"/></g>';
+   seedNo++;
   }
  }
  const shell='<path d="M260 76 C300 58 327 68 350 91 C404 97 438 151 444 209 C464 281 435 363 385 407 C344 451 294 468 260 454 C214 471 158 447 124 408 C73 352 55 278 77 207 C83 145 125 100 177 91 C204 68 230 58 260 76Z" fill="url(#skin)" stroke="#e98a83" stroke-width="10"/><path d="M260 94 C306 81 334 98 352 117 C403 128 422 177 424 220 C439 285 409 352 367 388 C331 423 291 437 260 424 C218 440 174 415 143 386 C99 342 83 277 99 218 C101 173 132 131 176 117 C203 96 233 83 260 94Z" fill="url(#flesh)" stroke="#f8d3b1" stroke-width="8"/>';
- const crown='<path d="M226 99 C213 73 195 42 195 26 C220 36 238 54 253 66 C254 39 262 14 279 4 C291 34 294 56 290 76 C316 53 340 42 358 43 C345 72 326 92 299 111" fill="url(#leaf)" stroke="#c5a36d" stroke-width="5" stroke-linejoin="round"/><path d="M228 96 Q260 119 298 106" fill="none" stroke="#f8dca7" stroke-width="8" stroke-linecap="round"/>';
- const membranes='<g fill="none" stroke="#fff2df" stroke-linecap="round" stroke-linejoin="round" opacity=".88"><path d="M260 262 C228 225 190 190 139 168" stroke-width="5.5"/><path d="M260 262 C292 224 327 184 381 167" stroke-width="5.5"/><path d="M260 262 C214 276 170 309 124 351" stroke-width="5.5"/><path d="M260 262 C306 277 352 312 395 350" stroke-width="5.5"/><path d="M260 262 C265 310 267 357 260 414" stroke-width="6.5"/></g><path d="M260 246 L271 254 276 266 269 278 256 281 246 272 248 258Z" fill="#fff0d8" stroke="#e1b78e" stroke-width="2"/>';
- let speckles='';for(let i=0;i<260;i++){const a=i*2.39996323,rr=174+(i*17%25),x=260+Math.cos(a)*rr,y=265+Math.sin(a)*rr;if(x>82&&x<438&&y>88&&y<442)speckles+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.5+(i%4)*.26).toFixed(1)+'" fill="#ffe6ba" opacity="'+(.07+(i%5)*.022).toFixed(2)+'"/>'}
+ const crown='<path d="M226 99 C213 73 195 42 195 26 C220 36 238 54 253 66 C254 39 262 14 279 4 C291 34 294 56 290 76 C316 53 340 42 358 43 C345 72 326 92 299 111" fill="url(#leaf)" stroke="#c5a36d" stroke-width="5" stroke-linejoin="round"/>';
+ const membranes='<g fill="none" stroke="#fff1dc" stroke-linecap="round" stroke-linejoin="round" opacity=".83"><path d="M260 265 C275 220 310 176 344 149" stroke-width="6"/><path d="M260 265 C309 268 358 289 400 309" stroke-width="6"/><path d="M260 265 C273 316 271 363 260 414" stroke-width="7"/><path d="M260 265 C211 277 162 290 120 309" stroke-width="6"/><path d="M260 265 C245 218 210 176 176 149" stroke-width="6"/></g><path d="M260 246 L270 253 275 265 269 277 257 281 246 272 248 258Z" fill="#fff0d8" stroke="#e1b78e" stroke-width="2"/>';
+ let speckles='';for(let i=0;i<400;i++){const a=i*2.39996323,rr=174+(i*17%25),x=260+Math.cos(a)*rr,y=265+Math.sin(a)*rr;if(x>82&&x<438&&y>88&&y<442)speckles+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(.45+(i%4)*.26).toFixed(1)+'" fill="#ffe6ba" opacity="'+(.07+(i%5)*.02).toFixed(2)+'"/>'}
  const gradients='<radialGradient id="skin" cx="28%" cy="18%" r="85%"><stop stop-color="#ff9e87"/><stop offset=".2" stop-color="#e94b60"/><stop offset=".57" stop-color="#ad1036"/><stop offset="1" stop-color="#4b061f"/></radialGradient><radialGradient id="flesh" cx="44%" cy="35%" r="78%"><stop stop-color="#fff0d8"/><stop offset=".55" stop-color="#f3d0b1"/><stop offset="1" stop-color="#c77c79"/></radialGradient><linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#879350"/><stop offset=".45" stop-color="#526b38"/><stop offset="1" stop-color="#42202b"/></linearGradient>'+ruby.map((c,i)=>'<radialGradient id="ruby'+i+'" cx="28%" cy="18%" r="90%"><stop stop-color="#ffb5a8"/><stop offset=".13" stop-color="#ff6f80"/><stop offset=".4" stop-color="'+c+'"/><stop offset=".8" stop-color="#78001f"/><stop offset="1" stop-color="#360013"/></radialGradient>').join('');
  const svg='<svg viewBox="0 0 520 520" role="presentation" xmlns="http://www.w3.org/2000/svg"><defs>'+gradients+'</defs>'+shell+speckles+arils+membranes+crown+'<path d="M127 159 Q170 109 217 109" fill="none" stroke="#fff5e3" stroke-opacity=".38" stroke-width="7" stroke-linecap="round"/></svg>';
  art.innerHTML=svg;return art;
