@@ -1673,7 +1673,7 @@ function startYaldaMusic(){
  musicPanel=document.createElement('section');
  musicPanel.className='official-music-panel';
  musicPanel.setAttribute('aria-label','موسیقی شب یلدا');
- musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="./assets/yalda.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">برای پخش، دکمهٔ پخش را لمس کنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>موسیقی بی‌کلام ایرانی · استفاده با مجوز Pixabay</p></div>';
+ musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="./assets/yalda.ogg" type="audio/ogg"></audio><div class="music-status"><span id="yaldaMusicHint">برای پخش، دکمهٔ پخش را لمس کنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>قطعهٔ سنتور ایرانی · حسین دهلوی و فرامرز پایور</p></div>';
  const siteWrap=document.querySelector('.wrap');
  (siteWrap||document.body).prepend(musicPanel);
  const audio=musicPanel.querySelector('#yaldaAudio');
@@ -1689,6 +1689,9 @@ function startYaldaMusic(){
  audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration)){const m=Math.floor(audio.duration/60),sec=Math.floor(audio.duration%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
  audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.currentTime)){const m=Math.floor(audio.currentTime/60),sec=Math.floor(audio.currentTime%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
  audio.addEventListener('canplay',()=>{hint.textContent='آمادهٔ پخش است؛ دکمهٔ پخش را بزنید.'});
+ const tryPlay=()=>audio.play().catch(()=>{hint.textContent='برای شروع، یک‌بار صفحه یا دکمهٔ پخش را لمس کنید.'});
+ tryPlay();
+ document.addEventListener('pointerdown',function firstTouch(){if(audio.paused)tryPlay()},{once:true,passive:true});
  audio.addEventListener('error',()=>{hint.textContent='فایل موسیقی هنوز دریافت نشده است.';hint.classList.add('music-error')});
 }
 function stopYaldaMusic(){if(musicPanel){musicPanel.querySelector('audio')?.pause();musicPanel.remove();musicPanel=null}}
