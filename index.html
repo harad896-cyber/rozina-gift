@@ -559,13 +559,13 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
   <div class="welcome-cinema-top"><span class="welcome-cinema-mark">❦</span><span>یک یادگاری ویژه برای خاله روزینا</span><span class="welcome-cinema-mark">✦</span></div>
   <div class="welcome-cinema-copy">
    <div class="welcome-cinema-kicker">YALDA · A MOMENT MADE WITH LOVE</div>
-   <h1 id="welcomeTitle">از دلِ یک انار سرخ…<em>یک دنیا مهر برای روزینا</em></h1>
+   <h1 id="welcomeTitle">از دلِ یک انار سرخ…<em>با مهر و قدردانی برای خاله روزینا</em></h1>
    <p>امشب دانه‌های شادی را با هم می‌پاشیم؛ هر دانه، یک لبخند و هر هدیه، نشانی از قدردانی من.</p>
   </div>
   <div class="welcome-cinema-actions">
    <button class="welcome-enter" id="welcomeEnter" type="button">✦　شروع سورپرایز و پاشیدن شادی　✦</button>
    <button class="welcome-skip" id="welcomeSkip" type="button">ورود آرام به یادگاری</button>
-   <div class="welcome-cinema-sign">با مهر، از طرف آرات <span>♥</span></div>
+   <div class="welcome-cinema-sign">با مهر، از طرف آراد <span>♥</span></div>
   </div>
  </div>
 </div><noscript><style>.welcome-experience{display:none!important}body{overflow:auto!important}</style></noscript><style>
@@ -907,13 +907,61 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
  .welcome-veil,.welcome-fruit-photo,.welcome-cinematic-content .welcome-enter{animation:none!important}
  .welcome-experience{transition:none!important}
 }
+
+/* Clean cake-first layout and natural ruby pomegranate */
+.navbar .navlinks{display:none!important}
+.navbar{justify-content:space-between}
+.hero-art{position:relative;min-height:clamp(470px,58vw,670px);padding-bottom:18px}
+.celebration-stage{width:min(510px,100%);position:relative;z-index:2}
+.hero-natural-pomegranate{position:absolute;z-index:3;left:clamp(0px,2vw,24px);bottom:3%;width:clamp(128px,19vw,210px);height:clamp(145px,22vw,230px);margin:0;overflow:hidden;border:1px solid #f4c18eaa;border-radius:48% 48% 44% 44%;background:#2b101c;box-shadow:0 18px 48px #0009,0 0 35px #d9275044;transform:rotate(-8deg);animation:naturalPomFloat 5s ease-in-out infinite}
+.hero-natural-pomegranate:after{content:"";position:absolute;inset:5px;border:1px solid #ffd5a566;border-radius:inherit;pointer-events:none}
+.hero-natural-pomegranate img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.35) contrast(1.1) brightness(.92)}
+.hero-natural-pomegranate figcaption{position:absolute;bottom:0;left:0;right:0;padding:24px 6px 12px;text-align:center;background:linear-gradient(transparent,#1a0714eF);font-size:10px;font-weight:800;color:#ffe5bd}
+.hero-natural-pomegranate figcaption span{color:#ffd27e;margin-right:5px}
+@keyframes naturalPomFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(-4deg)}}
+.keepsake-navigation{position:relative;margin:4px 0 34px;padding:20px;border:1px solid #e8c99a40;border-radius:23px;background:linear-gradient(130deg,#382031,#21131f 70%);box-shadow:0 18px 48px #0005}
+.keepsake-nav-heading{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 15px;text-align:center;color:#e8c99a}
+.keepsake-nav-heading>span{font-size:20px}
+.keepsake-nav-heading div{display:grid;gap:4px}
+.keepsake-nav-heading strong{font-size:14px;color:#fff0df}
+.keepsake-nav-heading small{font-size:10px;color:#cdb5be}
+.keepsake-nav-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.keepsake-nav-grid a{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid #e8c99a35;border-radius:15px;background:#ffffff08;text-decoration:none;color:#f5d7b1;font-size:19px;transition:transform .25s,border-color .25s,background .25s}
+.keepsake-nav-grid a span{font-size:10px;color:#f4e5e2}
+.keepsake-nav-grid a:hover{transform:translateY(-4px);border-color:#e8c99a99;background:#e8c99a14}
+.hafez-photo{cursor:pointer}
+.hafez-image-open{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.hafez-photo img{pointer-events:none}
+.hafez-photo figcaption{z-index:2;pointer-events:none}
+.hafez-reading-modal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .28s,visibility .28s}
+.hafez-reading-modal.open{visibility:visible;opacity:1}
+.hafez-reading-backdrop{position:absolute;inset:0;background:#08030beF;backdrop-filter:blur(14px)}
+.hafez-reading-dialog{position:relative;width:min(510px,100%);max-height:91dvh;overflow:auto;text-align:center;padding:27px 24px 24px;border:1px solid #e8c99a99;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#a9445b35,transparent 55%),linear-gradient(145deg,#3b2734,#21131f);box-shadow:0 30px 100px #000c;animation:hafezModalRise .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes hafezModalRise{from{transform:translateY(40px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.hafez-reading-close{position:absolute;top:10px;left:12px;width:36px;height:36px;border:1px solid #ffffff30;border-radius:50%;background:#ffffff0b;color:#fff;font-size:23px}
+.hafez-reading-kicker{font:11px Georgia,serif;letter-spacing:1.5px;color:#f0d09a;margin:0 28px 14px}
+.hafez-reading-image{display:block;width:100%;height:clamp(130px,24vh,210px);object-fit:cover;border:1px solid #f0d09a77;border-radius:17px;margin:0 auto 17px;box-shadow:0 12px 30px #0007}
+.hafez-reading-dialog h2{margin:0 0 12px;font-size:20px;color:#ffe6bd}
+.hafez-reading-verse{padding:18px 12px;border:1px solid #e9c78e88;border-radius:16px;background:linear-gradient(145deg,#f3e4c8,#d6bd99);color:#54263a;font-family:Georgia,'Vazirmatn',serif;font-size:19px;font-weight:800;line-height:2.1}
+.hafez-reading-meaning{margin:14px 0;color:#ead8d6;font-size:13px;line-height:2.35}
+.hafez-reading-seal{margin:12px 0 17px;color:#d9b77b;font-size:11px}
+.hafez-reading-dialog .btn{min-width:190px}
+@media(max-width:760px){
+ .hero-art{min-height:420px;padding-bottom:8px}
+ .hero-natural-pomegranate{width:116px;height:135px;left:0;bottom:1%}
+ .celebration-stage{width:100%}
+ .keepsake-navigation{padding:14px;margin-top:0}
+ .keepsake-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .keepsake-nav-grid a{min-height:57px}
+}
+@media(max-width:390px){.hero-natural-pomegranate{width:96px;height:112px}.hero-art{min-height:385px}.hafez-reading-dialog{padding:24px 15px 18px}}
 </style>
 <canvas id="seedCanvas" class="seed-canvas" aria-hidden="true"></canvas>
 <div class="progress"><span id="progressFill"></span></div>
 <div class="wrap">
 <header class="navbar">
  <div class="brand"><span class="brand-icon"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="pomSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b9b"/><stop offset=".45" stop-color="#d92750"/><stop offset="1" stop-color="#74112f"/></linearGradient></defs><path d="M29 15 24 4l10 7 8-9 1 14 10-4-7 13" fill="#66864a" stroke="#b8c98a" stroke-width="2" stroke-linejoin="round"/><path d="M13 25Q8 17 20 17q8-5 13 1 9-7 17 0 10 0 5 12 9 23-10 34-13 9-26 0Q-1 48 13 25Z" fill="url(#pomSkin)" stroke="#ffb5a3" stroke-width="2"/><path d="M19 36q13-12 27 0v19q-13 13-27 0Z" fill="#ffe0bd" stroke="#a51c40" stroke-width="2"/><g fill="#c51f48"><ellipse cx="25" cy="39" rx="3.5" ry="5"/><ellipse cx="35" cy="36" rx="3.5" ry="5"/><ellipse cx="43" cy="42" rx="3.5" ry="5"/><ellipse cx="28" cy="51" rx="3.5" ry="5"/><ellipse cx="39" cy="53" rx="3.5" ry="5"/></g></svg></span><span class="brand-name">یادگاری روزینا<small>WITH LOVE · YALDA</small></span></div>
- <nav class="navlinks" aria-label="بخش‌های صفحه"><a href="#thanks">قدردانی</a><a href="#hafez">فال حافظ</a><a href="#hazaragi">شعر هزارگی</a><a href="#wish">آرزو</a><a href="#yalda">یلدا</a><a href="#birthday">تولد</a><a href="#letter">نامه</a><a href="#giftframe" data-gift-open>قاب هدیه</a></nav>
+ <div class="navlinks" aria-hidden="true"></div>
  <div class="nav-tools"><button class="iconbtn" id="music" type="button" aria-pressed="false">♫ ملودی</button></div>
 </header>
 <section class="hero">
@@ -934,7 +982,13 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <ellipse cx="280" cy="205" rx="157" ry="39" fill="#fff0d9" stroke="#e8c99a" stroke-width="4"/><path d="M123 205v65c0 22 70 42 157 42s157-20 157-42v-65c0 22-70 40-157 40s-157-18-157-40Z" fill="url(#berry)" stroke="#f4d8b5" stroke-width="3"/><path d="M123 205c0 22 70 40 157 40s157-18 157-40" fill="none" stroke="#fff2d8" stroke-width="8"/><ellipse cx="280" cy="300" rx="173" ry="35" fill="#f4d8b8" stroke="#c18d6b" stroke-width="3"/><path d="M107 300v49c0 24 77 43 173 43s173-19 173-43v-49c0 22-77 40-173 40s-173-18-173-40Z" fill="url(#cream)" stroke="#f4d8b8" stroke-width="3"/><path d="M108 321c28 17 91 27 172 27s145-10 172-27" fill="none" stroke="#a95767" stroke-width="7" stroke-linecap="round"/>
 <g fill="#a62b49"><circle cx="150" cy="291" r="7"/><circle cx="190" cy="307" r="6"/><circle cx="235" cy="316" r="6"/><circle cx="280" cy="320" r="7"/><circle cx="325" cy="316" r="6"/><circle cx="370" cy="307" r="6"/><circle cx="410" cy="291" r="7"/></g>
 <g transform="translate(70 247) rotate(-17)"><path d="M-42 5C-45-37-18-60 12-51C34-69 53-48 49-20C63 17 39 61 2 64C-38 64-58 37-42 5Z" fill="url(#berry)" stroke="#f1b18e" stroke-width="3"/><path d="M-5-50l-5-22 18 15 13-21 2 27" fill="#8f1837" stroke="#f1b18e" stroke-width="3"/><path d="M-30 3C-18-19 12-24 34-4C48 12 36 42 9 49C-17 52-41 30-30 3Z" fill="#f4c9a5" stroke="#8f1837" stroke-width="5"/><g fill="url(#ruby)"><ellipse cx="-15" cy="3" rx="6" ry="9"/><ellipse cx="2" cy="-4" rx="6" ry="9"/><ellipse cx="19" cy="4" rx="6" ry="9"/><ellipse cx="-14" cy="23" rx="6" ry="9"/><ellipse cx="5" cy="21" rx="6" ry="9"/><ellipse cx="23" cy="23" rx="6" ry="9"/></g></g>
-</svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک آرزو کنید… شمع‌ها روشن‌اند ✨</strong></div></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
+</svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک شمع‌ها روشن‌اند؛ این لحظه برای شماست ✨</strong></div></div><figure class="hero-natural-pomegranate"><img src="https://images.pexels.com/photos/5945755/pexels-photo-5945755.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="انار طبیعی سرخ و دانه‌های یاقوتی" loading="eager"><figcaption>انارِ سرخِ شب یلدا <span>✦</span></figcaption></figure></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
+</section>
+<section class="keepsake-navigation" aria-label="بخش‌های یادگاری">
+ <div class="keepsake-nav-heading"><span>✦</span><div><strong>کدام بخش را می‌خواهید ببینید؟</strong><small>همه‌چیز از اینجا در دسترس شماست</small></div><span>✦</span></div>
+ <div class="keepsake-nav-grid">
+  <a href="#thanks">💗 <span>قدردانی</span></a><a href="#hafez">📜 <span>فال حافظ</span></a><a href="#hazaragi">💌 <span>شعر هزارگی</span></a><a href="#yalda">🍉 <span>شب یلدا</span></a><a href="#birthday">🎂 <span>تولد</span></a><a href="#letter">✉️ <span>نامه</span></a><a href="#giftframe">🎁 <span>قاب هدیه</span></a>
+ </div>
 </section>
 <div class="section-label"><span>01</span> چند کلمه از دل</div>
 <section class="memory-journey reveal" id="memoryJourney" aria-label="مسیر یادگاری">
@@ -955,22 +1009,20 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <section class="panel reveal hafez-panel" id="hafez"><div class="panel-head"><span class="panel-symbol">📜</span><div><small>تفألی به دیوان حافظ</small><h2>شب شعر و فال حافظ</h2></div></div>
 <p>چند لحظه نیت کنید؛ درِ دیوان را باز کنید و یک فال همراه با تعبیر برای دل روشن‌تان بخوانید.</p>
 <div class="hafez-gallery" aria-label="نگاره‌ها و مکان‌های مرتبط با حافظ">
- <figure class="hafez-photo hafez-photo-main"><a href="https://commons.wikimedia.org/wiki/File:Hafez_Tomb_1.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Hafez_Tomb_1.jpg" alt="آرامگاه حافظ در حافظیه شیراز، میان باغ و درختان سرو" loading="lazy"></a><figcaption><strong>حافظیهٔ شیراز</strong><span>آرامگاه شاعر؛ زیر سایهٔ سروها</span></figcaption></figure>
- <figure class="hafez-photo"><a href="https://commons.wikimedia.org/wiki/File:A_miniature_from_a_manuscript_of_the_Divan_of_Hafez%2C_depicting_the_sama.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/A_miniature_from_a_manuscript_of_the_Divan_of_Hafez%2C_depicting_the_sama.jpg" alt="نگارهٔ سماع در نسخهٔ خطی دیوان حافظ، سال ۱۴۷۰" loading="lazy"></a><figcaption><strong>نگارهٔ سماع</strong><span>نسخهٔ دیوان، ۱۴۷۰ میلادی</span></figcaption></figure>
- <figure class="hafez-photo"><a href="https://commons.wikimedia.org/wiki/File:Divan_von_Hafiz.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Divan_von_Hafiz.jpg" alt="صفحهٔ مصور از نسخهٔ دیوان حافظ، ۱۵۸۵" loading="lazy"></a><figcaption><strong>دیوان مصور</strong><span>نگاره‌ای از نسخهٔ سال ۱۵۸۵</span></figcaption></figure>
- <figure class="hafez-photo"><a href="https://commons.wikimedia.org/wiki/File:Mohammad_Shams_al-Din_Hafez.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/7/71/Mohammad_Shams_al-Din_Hafez.jpg" alt="نگارهٔ منسوب به حافظ در نسخهٔ مصور دیوان، سدهٔ هجدهم" loading="lazy"></a><figcaption><strong>نگارهٔ حافظ</strong><span>از نسخهٔ مصور دیوان، سدهٔ هجدهم</span></figcaption></figure>
+ <figure class="hafez-photo hafez-photo-main"><button class="hafez-image-open" type="button" aria-label="گشودن فال حافظ از این نگاره"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Hafez_Tomb_1.jpg" alt="آرامگاه حافظ در حافظیه شیراز، میان باغ و درختان سرو" loading="lazy"></button><figcaption><strong>حافظیهٔ شیراز</strong><span>آرامگاه شاعر؛ زیر سایهٔ سروها</span></figcaption></figure>
+ <figure class="hafez-photo"><button class="hafez-image-open" type="button" aria-label="گشودن فال حافظ از این نگاره"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/A_miniature_from_a_manuscript_of_the_Divan_of_Hafez%2C_depicting_the_sama.jpg" alt="نگارهٔ سماع در نسخهٔ خطی دیوان حافظ، سال ۱۴۷۰" loading="lazy"></button><figcaption><strong>نگارهٔ سماع</strong><span>نسخهٔ دیوان، ۱۴۷۰ میلادی</span></figcaption></figure>
+ <figure class="hafez-photo"><button class="hafez-image-open" type="button" aria-label="گشودن فال حافظ از این نگاره"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d4/Divan_von_Hafiz.jpg" alt="صفحهٔ مصور از نسخهٔ دیوان حافظ، ۱۵۸۵" loading="lazy"></button><figcaption><strong>دیوان مصور</strong><span>نگاره‌ای از نسخهٔ سال ۱۵۸۵</span></figcaption></figure>
+ <figure class="hafez-photo"><button class="hafez-image-open" type="button" aria-label="گشودن فال حافظ از این نگاره"><img src="https://upload.wikimedia.org/wikipedia/commons/7/71/Mohammad_Shams_al-Din_Hafez.jpg" alt="نگارهٔ منسوب به حافظ در نسخهٔ مصور دیوان، سدهٔ هجدهم" loading="lazy"></button><figcaption><strong>نگارهٔ حافظ</strong><span>از نسخهٔ مصور دیوان، سدهٔ هجدهم</span></figcaption></figure>
 </div>
 <div class="hafez-intention"><span class="hafez-seal">۞</span><div><strong>نیت کنید…</strong><small>به نیت آرامش، شادی و خبرهای خوش</small></div><span class="hafez-intention-spark">✦ ✧ ✦</span></div>
 <div class="hafez-paper" id="hafezPaper"><div class="hafez-label">فال امشب شما · دیوان حافظ</div><div class="hafez-verse" id="hafezVerse">یوسف گمگشته بازآید به کنعان، غم مخور<br>کلبهٔ احزان شود روزی گلستان، غم مخور</div><div class="hafez-meaning" id="hafezMeaning">تعبیر: اگرچه گاهی دوری و سختی دل را خسته می‌کند، امید را از دست ندهید؛ روزهای روشن و دیدارهای شیرین می‌توانند از راه برسند.</div><div class="hafez-paper-seal">حافظِ شیراز · به مهر و نیت نیک</div></div>
-<div class="controls hafez-controls"><button class="btn gold" id="hafezBtn" type="button">🍃 نیت کردم؛ دیوان را بگشا</button><button class="btn" data-action="copy" data-target="hafezVerse">کپی شعر</button></div><p class="fine">این فال برای دلگرمی و سرگرمی است؛ تعبیر آن پیش‌بینی قطعی آینده نیست. تصاویر تاریخی از ویکی‌مدیا کامنز هستند؛ برای دیدن منبع هر تصویر، روی آن بزنید.</p></section>
+<div class="controls hafez-controls"><button class="btn gold" id="hafezBtn" type="button">🍃 نیت کردم؛ دیوان را بگشا</button><button class="btn" data-action="copy" data-target="hafezVerse">کپی شعر</button></div><p class="fine">این فال برای دلگرمی و سرگرمی است؛ تعبیر آن پیش‌بینی قطعی آینده نیست. تصاویر تاریخی از ویکی‌مدیا کامنز هستند؛ با لمس هر نگاره، فال حافظ در همین صفحه برایتان گشوده می‌شود.</p></section>
 <div class="section-label"><span>04</span> از دلِ دور، به زبان هزارگی</div>
 <section class="panel reveal hazaragi-panel" id="hazaragi"><div class="panel-head"><span class="panel-symbol">💌</span><div><small>یک پیام از راه دور</small><h2>اگرچه دور استم، دلم پیش شُموست</h2></div></div>
 <p>خاله جان، امشو که پیش شُمو نیستم، دلم می‌خواست ای چند خط ره به زبان خودتان برتان بگویم. فاصله فقط راه ره دور می‌سازه، نه مهر و یاد ره.</p>
 <div class="hazaragi-poem">مه دور استم، ولی دل پیش شُمو مانده<br>چراغِ مهرِ تان در خانهٔ جان مانده<br><br>اگرچه راه ما از هم جدا افتاده<br>دعای خیرِ تان هم‌قدمِ مه مانده<br><br>شب یلدا اگر دراز و سرد بگذره<br>یادِ خنده‌های شُمو گرمیِ جان مانده</div>
 <div class="distance-note">از این‌جا، از دوردست‌ها، با تمام دلم در شادی امشب‌تان شریک استم. کاش می‌بودم و کنار شُمو انار می‌شکستیم، کیک می‌بریدیم و تولد را یک‌جا جشن می‌گرفتیم. خاله جان، جای مه ره خالی حساب کنین. ❤️</div>
 <div class="controls"><button class="btn primary" data-action="copy" data-target="hazaragi">کپی پیام هزارگی</button></div></section>
-<div class="section-label"><span>05</span> آرزوهای قشنگ</div>
-<section class="panel reveal" id="wish"><div class="panel-head"><span class="panel-symbol">🌹</span><div><small>از ته قلب</small><h2>آرزوی من برای شما</h2></div></div><p>امیدوارم دلتان آرام، لبخندتان ماندگار و مسیر زندگی‌تان پر از اتفاق‌های خوب و آدم‌های مهربان باشد.</p><input class="form-control" id="wishName" maxlength="45" placeholder="نام دلخواه (اختیاری)"><textarea class="form-control" id="wishText" maxlength="240" placeholder="اگر دوست دارید، آرزوی خودتان را هم بنویسید..."></textarea><div class="controls"><button class="btn primary" id="makeWish">ساختن پیام آرزو</button></div><div class="result" id="wishResult" aria-live="polite"></div><div class="controls"><button class="btn" id="copyWish" hidden>کپی آرزو</button></div></section>
 <div class="section-label"><span>04</span> بهانه‌ای برای شادی</div>
 <section class="panel reveal" id="yalda"><div class="panel-head"><span class="panel-symbol"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><linearGradient id="pomSkin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9b9b"/><stop offset=".45" stop-color="#d92750"/><stop offset="1" stop-color="#74112f"/></linearGradient></defs><path d="M29 15 24 4l10 7 8-9 1 14 10-4-7 13" fill="#66864a" stroke="#b8c98a" stroke-width="2" stroke-linejoin="round"/><path d="M13 25Q8 17 20 17q8-5 13 1 9-7 17 0 10 0 5 12 9 23-10 34-13 9-26 0Q-1 48 13 25Z" fill="url(#pomSkin)" stroke="#ffb5a3" stroke-width="2"/><path d="M19 36q13-12 27 0v19q-13 13-27 0Z" fill="#ffe0bd" stroke="#a51c40" stroke-width="2"/><g fill="#c51f48"><ellipse cx="25" cy="39" rx="3.5" ry="5"/><ellipse cx="35" cy="36" rx="3.5" ry="5"/><ellipse cx="43" cy="42" rx="3.5" ry="5"/><ellipse cx="28" cy="51" rx="3.5" ry="5"/><ellipse cx="39" cy="53" rx="3.5" ry="5"/></g></svg></span><div><small>بلندترین شب سال</small><h2>شب یلداتون مبارک</h2></div></div><div class="message" id="yaldaText">یلداتون مبارک! امیدوارم بلندترین شب سال براتون پر از آرامش، لبخند و لحظه‌های شیرین باشه. دلتون همیشه گرم و لبتون خندون.</div><div class="controls"><button class="btn primary" data-action="copy" data-target="yaldaText">کپی تبریک یلدا</button></div></section>
 <div class="section-label"><span>05</span> یک جشن شیرین دیگر</div>
@@ -1002,9 +1054,22 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <div class="section-label"><span>07</span> آخرین سورپرایز</div>
 <section class="panel reveal" id="surprise"><div class="panel-head"><span class="panel-symbol">🎁</span><div><small>یک یادگاری پنهان</small><h2>یک غافلگیری کوچک</h2></div></div><div class="surprise" id="surpriseBox"><span class="gift">🎀</span><p>یک پیام قشنگ اینجا منتظر شماست. برای باز کردن هدیه، دکمه را بزنید.</p></div><div class="controls"><button class="btn primary" id="openSurprise">باز کردن هدیه من</button><button class="btn" id="copySurprise" hidden>کپی پیام</button></div></section>
 </main>
-<footer class="endnote"><span class="end-flower">🌹</span><strong>با آرزوی سلامتی، آرامش و روزهایی پر از لبخند برای شما</strong><br>این یادگاری کوچک با مهر، از طرف من ساخته شده است 💗</footer>
+<footer class="endnote"><span class="end-flower">🌹</span><strong>با آرزوی سلامتی، آرامش و روزهایی پر از لبخند برای شما</strong><br>این یادگاری کوچک با مهر، از طرف آراد ساخته شده است 💗</footer>
 </div>
-<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">A LITTLE SURPRISE FOR YOU</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله روزینا عزیز، این هدیه کوچک نشانی از قدردانی بزرگ من است. ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید و با حرف‌های دلگرم‌کننده‌تان به من انگیزه دادید. آرزو می‌کنم هر روزتان با خبرهای خوب آغاز شود، دلتان از نگرانی دور بماند، خانه‌تان پر از خنده باشد و هر محبتی که به دیگران می‌بخشید، چند برابر به زندگی خودتان برگردد. همیشه سلامت، سربلند و خوشحال باشید.</p><div class="gift-sign">با مهر فراوان، از طرف من 🌷</div><div class="gift-message-actions"><button class="btn" id="giftCopy" type="button">کپی پیام یادگاری</button><button class="btn gold" id="giftAgain" type="button">باز کردن دوباره هدیه</button></div></div></div></div>
+<div class="hafez-reading-modal" id="hafezReadingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="hafezReadingTitle">
+ <div class="hafez-reading-backdrop" data-hafez-close></div>
+ <article class="hafez-reading-dialog">
+  <button class="hafez-reading-close" type="button" aria-label="بستن" data-hafez-close>×</button>
+  <div class="hafez-reading-kicker">۞ دیوان حافظ · فال شما ۞</div>
+  <img class="hafez-reading-image" id="hafezReadingImage" alt="نگاره‌ای از حافظ">
+  <h2 id="hafezReadingTitle">پیامی از دیوان حافظ</h2>
+  <div class="hafez-reading-verse" id="hafezReadingVerse"></div>
+  <p class="hafez-reading-meaning" id="hafezReadingMeaning"></p>
+  <div class="hafez-reading-seal">حافظِ شیراز · برای خاله روزینا</div>
+  <button class="btn gold" id="hafezReadingAgain" type="button">گشودن فال دیگر</button>
+ </article>
+</div>
+<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">A LITTLE SURPRISE FOR خاله روزینا</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله روزینا عزیز، این هدیه کوچک نشانی از قدردانی بزرگ من است. ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید و با حرف‌های دلگرم‌کننده‌تان به من انگیزه دادید. مهربانی و دلگرمی شما همیشه در خاطر می‌ماند. این هدیه کوچک فقط برای گفتن یک تشکر صمیمانه است؛ خاله روزینا عزیز، حضورتان برای خانواده ارزشمند و دوست‌داشتنی است. همیشه لبخندتان برقرار باشد.</p><div class="gift-sign">با مهر فراوان، از طرف آراد 🌷</div><div class="gift-message-actions"><button class="btn" id="giftCopy" type="button">کپی پیام یادگاری</button><button class="btn gold" id="giftAgain" type="button">باز کردن دوباره هدیه</button></div></div></div></div>
 <button class="backtop" id="backTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -1096,6 +1161,26 @@ const hafezReadings=[
 {v:'بر سر آنم که گر ز دست برآید<br>دست به کاری زنم که غصه سرآید',m:'تعبیر: با امید و اراده قدم بردارید. برای بهتر شدن روزهایتان کاری هرچند کوچک انجام دهید و از ناامیدی فاصله بگیرید.'}
 ];
 $('hafezBtn').addEventListener('click',()=>{const f=hafezReadings[Math.floor(Math.random()*hafezReadings.length)],paper=$('hafezPaper');$('hafezVerse').innerHTML=f.v;$('hafezMeaning').textContent=f.m;paper.classList.remove('hafez-reading');void paper.offsetWidth;paper.classList.add('hafez-reading');launchYaldaCelebration('hafez');notify('فال شما از دیوان حافظ گشوده شد ✨');setTimeout(()=>paper.classList.remove('hafez-reading'),1700);});
+const hafezReadingModal=$('hafezReadingModal');
+const hafezReadingImages=[...document.querySelectorAll('.hafez-photo img')];
+let activeHafezReading=0;
+function openHafezReading(index){
+ activeHafezReading=index%hafezReadingImages.length;
+ const img=hafezReadingImages[activeHafezReading];
+ const f=hafezReadings[Math.floor(Math.random()*hafezReadings.length)];
+ $('hafezReadingImage').src=img.src;
+ $('hafezReadingImage').alt=img.alt;
+ $('hafezReadingVerse').innerHTML=f.v;
+ $('hafezReadingMeaning').textContent=f.m;
+ hafezReadingModal.classList.add('open');hafezReadingModal.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';launchYaldaCelebration('hafez');
+}
+function closeHafezReading(){hafezReadingModal.classList.remove('open');hafezReadingModal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.querySelectorAll('.hafez-photo').forEach((photo,index)=>photo.addEventListener('click',()=>openHafezReading(index)));
+hafezReadingModal.addEventListener('click',e=>{if(e.target.closest('[data-hafez-close]'))closeHafezReading()});
+$('hafezReadingAgain').addEventListener('click',()=>openHafezReading(activeHafezReading));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hafezReadingModal.classList.contains('open'))closeHafezReading()});
+
 const fortunes=['امیدوارم به‌زودی خبری خوش، دلتان را روشن کند. 🌸','گاهی قشنگ‌ترین اتفاق‌ها از یک روز معمولی شروع می‌شوند. ✨','برای شما روزهایی پر از آرامش، سلامتی و لبخند آرزو می‌کنم. 💗','یک لبخند کوچک می‌تواند آغاز یک روز فوق‌العاده باشد. 🌷','امیدتان همیشه زنده و دلتان از شادی لبریز باشد. 🌟','بهترین اتفاق‌ها گاهی آرام و بی‌خبر از راه می‌رسند. 🍀'];
 const surprises=['امروز فقط می‌خواستم یادآوری کنم که مهربانی شما ارزشمند است و اثرش در دل آدم‌ها می‌ماند. 💗','امیدوارم هر خوبی‌ای که به دیگران هدیه می‌دهید، چند برابر به زندگی خودتان برگردد. 🌷','برای شما یک دنیا آرامش، دل خوش و خبرهای شیرین آرزو می‌کنم. ✨','گاهی لازم نیست مناسبت خاصی باشد؛ همین که کسی را خوشحال کنیم خودش یک بهانه قشنگ است. 🌹','لبخندتان از آن لبخندهایی باشد که حتی روزهای سخت را روشن می‌کند. 🍀'];
 function notify(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
@@ -1103,8 +1188,7 @@ async function copyText(s){try{if(navigator.clipboard&&window.isSecureContext)aw
 async function share(){try{if(navigator.share)await navigator.share({title:'یلدا و تولد؛ دو بهانه برای شادی 🌹',text:'یک یادگاری کوچک برای خاله روزینا و تبریک تولد خواهرتون',url:location.href});else await copyText(location.href)}catch(e){if(e.name!=='AbortError')notify('اشتراک‌گذاری انجام نشد')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action="copy"]');if(b){const el=$(b.dataset.target);if(el)copyText(el.innerText||el.textContent);return}if(e.target.closest('[data-action="share"]'))share()});
 $('fortuneBtn').addEventListener('click',()=>{const el=$('fortuneResult');el.textContent=fortunes[Math.floor(Math.random()*fortunes.length)];el.classList.remove('show');void el.offsetWidth;el.classList.add('show')});
-$('makeWish').addEventListener('click',()=>{const name=$('wishName').value.trim(),wish=$('wishText').value.trim()||'امیدوارم دلتان همیشه شاد و روزگارتان پر از آرامش و اتفاق‌های خوب باشد.';const el=$('wishResult');el.textContent=(name?name+' عزیز، ':'')+wish;el.classList.add('show');$('copyWish').hidden=false});
-$('copyWish').addEventListener('click',()=>$('wishResult').textContent&&copyText($('wishResult').textContent));
+
 $('openSurprise').addEventListener('click',()=>{lastSurprise=surprises[Math.floor(Math.random()*surprises.length)];const box=$('surpriseBox');box.replaceChildren();const icon=document.createElement('span');icon.className='gift';icon.textContent='💝';const p=document.createElement('p');p.textContent=lastSurprise;box.append(icon,p);$('copySurprise').hidden=false;const oldLine=giftMessage.querySelector('.epic-surprise-line');if(oldLine)oldLine.remove();const line=document.createElement('div');line.className='epic-surprise-line';line.textContent=lastSurprise;giftMessage.prepend(line);openGift()});
 $('copySurprise').addEventListener('click',()=>lastSurprise&&copyText(lastSurprise));
 
