@@ -179,6 +179,27 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 @media(max-width:600px){.gift-frame-section{padding:13px;border-radius:22px}.gift-frame-section:before{inset:7px}.gift-frame-section:after{inset:13px}.gift-frame-inner{padding:22px 10px}.gift-frame-icon{width:88px;height:88px}.gift-frame-icon span{font-size:44px}.gift-frame-wishes{gap:7px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.gift-frame-icon{animation:none}}
 
+
+/* Refined heirloom frame details and gift actions */
+.gift-frame-icon{border-color:#f0d39a99;background:radial-gradient(circle at 50% 45%,#e8c99a24,#e8c99a03 70%);box-shadow:0 0 0 8px #e8c99a09,0 0 42px #d74b6838}
+.gift-frame-icon svg{width:67px;height:76px;filter:drop-shadow(0 8px 9px #16071099);animation:framePomFloat 5s ease-in-out infinite}
+.gift-frame-icon:before,.gift-frame-icon:after{content:"";position:absolute;width:7px;height:11px;border-radius:80% 15% 80% 15%;background:linear-gradient(145deg,#ffe2ae,#c92b50);box-shadow:0 0 13px #e45b79;animation:frameSeedFloat 3.2s ease-in-out infinite}
+.gift-frame-icon:before{top:3px;left:8px;rotate:-25deg}.gift-frame-icon:after{right:7px;bottom:8px;rotate:35deg;animation-delay:-1.5s}
+.gift-frame-section{background-image:radial-gradient(ellipse at 50% 12%,#b84b642b,transparent 48%),linear-gradient(145deg,#21131f,#3c2433 48%,#21131f)}
+.gift-frame-section .gift-frame-inner{background:linear-gradient(90deg,transparent,#ffffff03 50%,transparent);border-radius:18px}
+.gift-frame-section .gift-frame-copy{max-width:530px}
+.gift-frame-wishes span{padding:7px 12px;border:1px solid #e8c99a30;border-radius:30px;background:#e8c99a09}
+.gift-frame-wishes i{display:none}
+.gift-frame-button{position:relative;overflow:hidden}
+.gift-frame-button:after{content:"";position:absolute;inset:-40% auto -40% -35%;width:25%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff7df66,transparent);animation:giftShine 4.5s ease-in-out infinite}
+.gift-message-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:8px}
+.gift-message-actions .btn{min-width:145px}
+@keyframes framePomFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes frameSeedFloat{0%,100%{translate:0 3px;opacity:.65}50%{translate:0 -8px;opacity:1}}
+@keyframes giftShine{0%,68%{left:-35%}100%{left:125%}}
+@media(max-width:600px){.gift-frame-icon svg{width:58px;height:66px}.gift-message-actions{flex-direction:column;align-items:stretch}.gift-message-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.gift-frame-icon svg,.gift-frame-icon:before,.gift-frame-icon:after,.gift-frame-button:after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -242,7 +263,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
  <div class="gift-frame-ornament" aria-hidden="true">✦　❧　✦</div>
  <div class="gift-frame-inner">
   <div class="gift-frame-topline">A GIFT FROM THE HEART</div>
-  <div class="gift-frame-icon" aria-hidden="true"><span>🎁</span><i>✧</i><b>✦</b></div>
+  <div class="gift-frame-icon" aria-hidden="true"><svg viewBox="0 0 100 110" role="presentation"><defs><linearGradient id="framePom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5a2"/><stop offset=".48" stop-color="#d72d52"/><stop offset="1" stop-color="#76142f"/></linearGradient></defs><path d="M37 20 29 5l15 9L54 2l2 15 15-6-8 17" fill="#78915a" stroke="#e0c58f" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 37Q8 23 25 22q13-8 25 1 13-9 25 0 18 2 8 19 10 34-14 54-19 13-39 0Q1 75 17 37Z" fill="url(#framePom)" stroke="#f4c18e" stroke-width="2.5"/><path d="M25 47q24-18 49 0v30Q50 98 25 77Z" fill="#ffe5c7" stroke="#a51c40" stroke-width="2"/><g fill="#c51f48"><ellipse cx="36" cy="51" rx="5" ry="7"/><ellipse cx="50" cy="46" rx="5" ry="7"/><ellipse cx="64" cy="53" rx="5" ry="7"/><ellipse cx="40" cy="68" rx="5" ry="7"/><ellipse cx="56" cy="68" rx="5" ry="7"/></g></svg><i>✧</i><b>✦</b></div>
   <div class="gift-frame-kicker">برای خاله روزینای عزیزم</div>
   <h2 id="giftFrameTitle">یک قاب کوچک، به اندازهٔ تمام قدردانی من</h2>
   <div class="gift-frame-divider"><span>❦</span></div>
@@ -261,7 +282,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 </main>
 <footer class="endnote"><span class="end-flower">🌹</span><strong>با آرزوی سلامتی، آرامش و روزهایی پر از لبخند برای شما</strong><br>این یادگاری کوچک با مهر، از طرف من ساخته شده است 💗</footer>
 </div>
-<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">A LITTLE SURPRISE FOR YOU</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله روزینا عزیز، این هدیه کوچک نشانی از قدردانی بزرگ من است. ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید و با حرف‌های دلگرم‌کننده‌تان به من انگیزه دادید. آرزو می‌کنم هر روزتان با خبرهای خوب آغاز شود، دلتان از نگرانی دور بماند، خانه‌تان پر از خنده باشد و هر محبتی که به دیگران می‌بخشید، چند برابر به زندگی خودتان برگردد. همیشه سلامت، سربلند و خوشحال باشید.</p><div class="gift-sign">با مهر فراوان، از طرف من 🌷</div><button class="btn gold" id="giftAgain" type="button">باز هم یک آرزوی قشنگ</button></div></div></div>
+<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">A LITTLE SURPRISE FOR YOU</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله روزینا عزیز، این هدیه کوچک نشانی از قدردانی بزرگ من است. ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید و با حرف‌های دلگرم‌کننده‌تان به من انگیزه دادید. آرزو می‌کنم هر روزتان با خبرهای خوب آغاز شود، دلتان از نگرانی دور بماند، خانه‌تان پر از خنده باشد و هر محبتی که به دیگران می‌بخشید، چند برابر به زندگی خودتان برگردد. همیشه سلامت، سربلند و خوشحال باشید.</p><div class="gift-sign">با مهر فراوان، از طرف من 🌷</div><div class="gift-message-actions"><button class="btn" id="giftCopy" type="button">کپی پیام یادگاری</button><button class="btn gold" id="giftAgain" type="button">باز کردن دوباره هدیه</button></div></div></div></div>
 <button class="backtop" id="backTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
@@ -320,6 +341,7 @@ function confetti(){const colors=['#e9b86f','#d95b78','#f4e2bd','#a93b58','#fff0
 document.querySelectorAll('[data-gift-open]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openGift()}));
 document.querySelectorAll('[data-gift-close]').forEach(el=>el.addEventListener('click',closeGift));
 giftBox.addEventListener('click',()=>{giftBox.classList.add('opened');confetti();setTimeout(()=>{giftBoxWrap.hidden=true;giftMessage.hidden=false},480)});
+$('giftCopy').addEventListener('click',()=>copyText($('giftMessage').querySelector('p').textContent));
 $('giftAgain').addEventListener('click',()=>{giftMessage.hidden=true;giftBoxWrap.hidden=false;giftBox.classList.remove('opened');giftBox.focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&giftModal.classList.contains('open'))closeGift()});
 
