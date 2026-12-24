@@ -1673,7 +1673,7 @@ function startYaldaMusic(){
  musicPanel=document.createElement('section');
  musicPanel.className='official-music-panel';
  musicPanel.setAttribute('aria-label','موسیقی شب یلدا');
- musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="./assets/yalda.ogg" type="audio/ogg"></audio><div class="music-status"><span id="yaldaMusicHint">برای پخش، دکمهٔ پخش را لمس کنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>قطعهٔ سنتور ایرانی · حسین دهلوی و فرامرز پایور</p></div>';
+ musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="./assets/yalda.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">برای پخش، دکمهٔ پخش را لمس کنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>قطعهٔ بی‌کلام ایرانی · Pixabay</p></div>';
  const siteWrap=document.querySelector('.wrap');
  (siteWrap||document.body).prepend(musicPanel);
  const audio=musicPanel.querySelector('#yaldaAudio');
