@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#24121d">
 <meta name="description" content="یک یادگاری صمیمانه و یلدایی برای خاله روزینا؛ ساخته‌شده با مهر و قدردانی.">
 <title>برای خاله روزینا | یک یادگاری از دل</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🌹%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🍎%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--ink:#f8eee5;--muted:#c8b4b8;--gold:#e8c99a;--rose:#e99bad;--wine:#24121d;--wine2:#321a29;--line:#ffffff1b;--panel:#301d2a;--serif:Georgia,serif}
@@ -39,13 +39,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 @media(max-width:760px){.wrap{padding:9px 12px 32px}.navbar{top:5px;gap:7px;padding:8px;border-radius:15px}.brand-icon{width:33px;height:33px;border-radius:11px}.brand-name{font-size:11px}.brand-name small{font-size:8px}.navlinks{flex:1;min-width:0}.navlinks a{font-size:10px;padding:8px 9px}.nav-tools .iconbtn{padding:8px 9px;font-size:10px}.hero{grid-template-columns:1fr;gap:8px;text-align:center;min-height:auto;padding:53px 7% 55px}.hero:before{inset:13px 0;border-radius:27px}.hero-copy>p{margin:auto;font-size:13px}.hero h1{font-size:clamp(39px,10vw,59px);margin:14px 0}.eyebrow{justify-content:center}.hero-actions{justify-content:center}.hero-art{min-height:230px;grid-row:1}.halo{width:205px}.fruit{font-size:82px}.floating{font-size:9px;padding:9px 11px}.floating.one{left:5%}.floating.two{right:4%}.hero-foot{display:none}.section-label{margin:27px 2px 13px}.panel{border-radius:21px;padding:22px 18px;margin-bottom:12px}.panel-symbol{width:45px;height:45px;flex-basis:45px;border-radius:14px}.panel p{font-size:12px}.message{font-size:13px;padding:15px 16px}.btn{font-size:11px;padding:11px 15px}.surprise{grid-template-columns:1fr;text-align:center}.surprise .gift{font-size:37px}.backtop{bottom:14px;left:13px;width:40px;height:40px}}
 @media(max-width:390px){.brand-name{max-width:78px;overflow:hidden}.navlinks a{padding:8px 7px}.nav-tools .iconbtn{font-size:9px;padding:8px}.hero{padding-inline:5%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Yalda pomegranate hero artwork */
+.hero-art{min-height:390px}
+.halo{width:min(440px,100%);aspect-ratio:1.16/1;border:0;border-radius:0;background:radial-gradient(ellipse at 48% 65%,#a62b481e,transparent 65%);box-shadow:none}
+.halo:before{top:7%;right:12%;font-size:20px;animation:sparkle 3s ease-in-out infinite}
+.halo:after{bottom:13%;left:10%;font-size:16px;animation:sparkle 3.8s ease-in-out infinite reverse}
+.yalda-art{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 24px #08030a9c);animation:artFloat 6s ease-in-out infinite}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sparkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.hero:before{background:radial-gradient(ellipse at 72% 48%,#9d253c3b,transparent 48%),linear-gradient(125deg,#2c1725,#1e111b 70%)}
+.brand-icon{background:linear-gradient(145deg,#c44b61,#68152d);font-size:20px}
+@media(max-width:760px){.hero-art{min-height:235px;grid-row:1}.halo{width:min(300px,92%)}.yalda-art{max-height:250px}.floating.one{top:9%;left:0}.floating.two{bottom:6%;right:0}}
 </style>
 </head>
 <body>
 <div class="progress"><span id="progressFill"></span></div>
 <div class="wrap">
 <header class="navbar">
- <div class="brand"><span class="brand-icon">🌹</span><span class="brand-name">یادگاری روزینا<small>WITH LOVE · YALDA</small></span></div>
+ <div class="brand"><span class="brand-icon">🍎</span><span class="brand-name">یادگاری روزینا<small>WITH LOVE · YALDA</small></span></div>
  <nav class="navlinks" aria-label="بخش‌های صفحه"><a href="#thanks">قدردانی</a><a href="#fortune">فال</a><a href="#wish">آرزو</a><a href="#yalda">یلدا</a><a href="#letter">نامه</a><a href="#surprise">هدیه</a></nav>
  <div class="nav-tools"><button class="iconbtn" id="music" type="button" aria-pressed="false">♫ ملودی</button></div>
 </header>
@@ -56,7 +68,34 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
   <p>بعضی مهربانی‌ها در خاطر آدم می‌مانند. این صفحه را با احترام و از ته دل آماده کرده‌ام تا گوشه‌ای از قدردانی‌ام را به شما تقدیم کنم.</p>
   <div class="hero-actions"><a class="btn primary" href="#thanks">مشاهده یادگاری من <span>←</span></a><button class="btn" type="button" data-action="share">↗ فرستادن این صفحه</button></div>
  </div>
- <div class="hero-art" aria-hidden="true"><div class="halo"><span class="fruit">🍉</span></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div>
+ <div class="hero-art" aria-hidden="true"><div class="halo"><svg class="yalda-art" viewBox="0 0 560 430" role="img" aria-label="انار یاقوتی و شمع تخم‌مرغی روشن">
+<defs>
+<radialGradient id="pomegranateSkin" cx="32%" cy="24%" r="80%"><stop offset="0" stop-color="#ff9a86"/><stop offset=".28" stop-color="#d83249"/><stop offset=".7" stop-color="#8f102b"/><stop offset="1" stop-color="#390b1d"/></radialGradient>
+<radialGradient id="seedGlow"><stop stop-color="#ffb5a0"/><stop offset=".4" stop-color="#d92b48"/><stop offset="1" stop-color="#650b22"/></radialGradient>
+<linearGradient id="candleWax" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5d8"/><stop offset=".45" stop-color="#e6c99c"/><stop offset="1" stop-color="#a97854"/></linearGradient>
+<linearGradient id="goldLine"><stop stop-color="#8e6338"/><stop offset=".5" stop-color="#f8d99a"/><stop offset="1" stop-color="#8e6338"/></linearGradient>
+<filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<ellipse cx="273" cy="382" rx="230" ry="25" fill="#050207" opacity=".65" filter="url(#softShadow)"/>
+<circle cx="270" cy="210" r="180" fill="#a52b49" opacity=".11" filter="url(#softShadow)"/>
+<path d="M92 180 C82 103 131 43 211 49 C229 22 248 18 265 48 C293 20 315 28 325 60 C394 71 430 129 421 205 C414 287 350 343 258 348 C164 354 104 294 92 180Z" fill="url(#pomegranateSkin)" stroke="#ef9b83" stroke-opacity=".45" stroke-width="3"/>
+<path d="M205 62 C189 37 198 13 218 30 L239 52 L255 8 L272 51 L294 24 C314 8 324 36 304 66 C277 82 235 84 205 62Z" fill="#9d1834" stroke="#f4b17f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M119 133 C153 91 207 81 246 91" fill="none" stroke="#ffb29c" stroke-opacity=".32" stroke-width="9" stroke-linecap="round"/>
+<path d="M169 196 C183 141 251 112 312 143 C370 172 384 242 345 291 C307 339 227 339 184 290 C162 264 155 228 169 196Z" fill="#f3c29a" stroke="#6b1027" stroke-width="10"/>
+<path d="M183 198 C202 154 253 133 302 158 C350 183 362 238 330 277 C297 318 235 319 198 280 C177 257 171 225 183 198Z" fill="#7c0c27" stroke="#ed8a75" stroke-width="5"/>
+<g fill="url(#seedGlow)" stroke="#ffb1a0" stroke-opacity=".45" stroke-width="2">
+<ellipse cx="218" cy="181" rx="13" ry="18"/><ellipse cx="250" cy="169" rx="13" ry="18"/><ellipse cx="281" cy="176" rx="13" ry="18"/><ellipse cx="311" cy="194" rx="13" ry="18"/><ellipse cx="199" cy="214" rx="13" ry="18"/><ellipse cx="232" cy="211" rx="13" ry="18"/><ellipse cx="265" cy="207" rx="13" ry="18"/><ellipse cx="299" cy="222" rx="13" ry="18"/><ellipse cx="333" cy="229" rx="12" ry="17"/><ellipse cx="211" cy="249" rx="13" ry="18"/><ellipse cx="244" cy="247" rx="13" ry="18"/><ellipse cx="278" cy="249" rx="13" ry="18"/><ellipse cx="312" cy="258" rx="13" ry="18"/><ellipse cx="239" cy="282" rx="13" ry="17"/><ellipse cx="273" cy="285" rx="13" ry="17"/><ellipse cx="302" cy="286" rx="11" ry="15"/>
+</g>
+<ellipse cx="437" cy="358" rx="83" ry="16" fill="#140b11" opacity=".75"/>
+<ellipse cx="438" cy="347" rx="78" ry="14" fill="url(#goldLine)" stroke="#f3d49a" stroke-width="2"/>
+<ellipse cx="438" cy="342" rx="65" ry="9" fill="#472332" stroke="#a7794b" stroke-width="2"/>
+<path d="M384 328 C381 285 390 244 414 229 C430 219 447 220 462 232 C486 251 494 292 489 329 C485 359 461 370 436 370 C408 370 387 357 384 328Z" fill="url(#candleWax)" stroke="#fff0ca" stroke-width="3"/>
+<path d="M436 230 C435 216 438 207 440 198" stroke="#3b241b" stroke-width="5" stroke-linecap="round"/>
+<path d="M440 202 C418 180 439 157 443 143 C460 170 465 185 440 202Z" fill="#ffb33e"/><path d="M442 195 C433 183 443 171 445 164 C454 179 452 188 442 195Z" fill="#fff5bb"/>
+<path d="M405 293 Q438 271 470 293 M405 313 Q438 291 470 313" fill="none" stroke="#9e6843" stroke-width="2" opacity=".8"/>
+<path d="M438 275 l8 10 -8 10 -8 -10Z M438 309 l8 10 -8 10 -8 -10Z" fill="none" stroke="#a46d43" stroke-width="2"/>
+<g fill="#f4d69b"><circle cx="122" cy="91" r="3"/><circle cx="363" cy="102" r="2"/><circle cx="77" cy="289" r="2"/><circle cx="512" cy="250" r="3"/></g>
+</svg></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div>
  <div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
 </section>
 <div class="section-label"><span>01</span> چند کلمه از دل</div>
@@ -67,7 +106,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 <div class="section-label"><span>03</span> آرزوهای قشنگ</div>
 <section class="panel reveal" id="wish"><div class="panel-head"><span class="panel-symbol">🌹</span><div><small>از ته قلب</small><h2>آرزوی من برای شما</h2></div></div><p>امیدوارم دلتان آرام، لبخندتان ماندگار و مسیر زندگی‌تان پر از اتفاق‌های خوب و آدم‌های مهربان باشد.</p><input class="form-control" id="wishName" maxlength="45" placeholder="نام دلخواه (اختیاری)"><textarea class="form-control" id="wishText" maxlength="240" placeholder="اگر دوست دارید، آرزوی خودتان را هم بنویسید..."></textarea><div class="controls"><button class="btn primary" id="makeWish">ساختن پیام آرزو</button></div><div class="result" id="wishResult" aria-live="polite"></div><div class="controls"><button class="btn" id="copyWish" hidden>کپی آرزو</button></div></section>
 <div class="section-label"><span>04</span> بهانه‌ای برای شادی</div>
-<section class="panel reveal" id="yalda"><div class="panel-head"><span class="panel-symbol">🍉</span><div><small>بلندترین شب سال</small><h2>شب یلداتون مبارک</h2></div></div><div class="message" id="yaldaText">یلداتون مبارک! امیدوارم بلندترین شب سال براتون پر از آرامش، لبخند و لحظه‌های شیرین باشه. دلتون همیشه گرم و لبتون خندون.</div><div class="controls"><button class="btn primary" data-action="copy" data-target="yaldaText">کپی تبریک یلدا</button></div></section>
+<section class="panel reveal" id="yalda"><div class="panel-head"><span class="panel-symbol">🍎</span><div><small>بلندترین شب سال</small><h2>شب یلداتون مبارک</h2></div></div><div class="message" id="yaldaText">یلداتون مبارک! امیدوارم بلندترین شب سال براتون پر از آرامش، لبخند و لحظه‌های شیرین باشه. دلتون همیشه گرم و لبتون خندون.</div><div class="controls"><button class="btn primary" data-action="copy" data-target="yaldaText">کپی تبریک یلدا</button></div></section>
 <div class="section-label"><span>05</span> چند جمله از طرف من</div>
 <section class="panel reveal" id="letter"><div class="panel-head"><span class="panel-symbol">💌</span><div><small>نامه‌ای کوتاه</small><h2>برای شما، با احترام</h2></div></div><p id="letterText">خاله روزینا عزیز، این هدیه کوچک فقط برای این است که بدانید مهربانی و راهنمایی شما را فراموش نکرده‌ام. از صمیم قلب برایتان بهترین‌ها را آرزو می‌کنم. امیدوارم همیشه سلامت، آرام و خوشحال باشید.</p><div class="controls"><button class="btn" data-action="copy" data-target="letterText">کپی نامه</button></div></section>
 <div class="section-label"><span>06</span> آخرین سورپرایز</div>
