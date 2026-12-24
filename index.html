@@ -51,6 +51,45 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .hero:before{background:radial-gradient(ellipse at 72% 48%,#9d253c3b,transparent 48%),linear-gradient(125deg,#2c1725,#1e111b 70%)}
 .brand-icon{background:linear-gradient(145deg,#c44b61,#68152d);font-size:20px}
 @media(max-width:760px){.hero-art{min-height:235px;grid-row:1}.halo{width:min(300px,92%)}.yalda-art{max-height:250px}.floating.one{top:9%;left:0}.floating.two{bottom:6%;right:0}}
+
+.hero-art{min-height:440px;display:grid;place-items:center}
+.celebration-stage{width:min(510px,100%);position:relative;text-align:center;padding:12px 0 0}
+.cake-scene{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 22px 28px #08030a99);animation:cakeFloat 5.5s ease-in-out infinite}
+@keyframes cakeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.flame{transform-origin:0 85%;animation:flameDance .75s ease-in-out infinite alternate}
+.flame-core{transform-origin:0 85%;animation:flameDance .55s ease-in-out infinite alternate-reverse}
+@keyframes flameDance{from{transform:rotate(-5deg) scale(.92);opacity:.85}to{transform:rotate(5deg) scale(1.08);opacity:1}}
+.cake-caption{display:flex;flex-direction:column;gap:4px;margin-top:-3px;color:#c9aeb7;font-size:10px}
+.cake-caption strong{font-size:12px;color:#f2d5a5}
+.gift-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;visibility:hidden;opacity:0;transition:opacity .28s,visibility .28s}
+.gift-modal.open{visibility:visible;opacity:1}
+.gift-backdrop{position:absolute;inset:0;background:#09050bd9;backdrop-filter:blur(12px)}
+.gift-dialog{position:relative;width:min(470px,100%);max-height:88vh;overflow:auto;text-align:center;padding:35px 28px 30px;border:1px solid #f1d49a66;border-radius:28px;background:radial-gradient(circle at 50% 0%,#8c40502b,transparent 45%),linear-gradient(145deg,#392333,#20131f);box-shadow:0 35px 100px #000b;transform:translateY(20px) scale(.97);transition:transform .35s}
+.gift-modal.open .gift-dialog{transform:none}
+.gift-close{position:absolute;top:12px;left:14px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff25;background:#ffffff0b;color:#fff;font-size:24px}
+.gift-kicker{color:#e8c99a;font:10px Georgia,serif;letter-spacing:2px}
+.gift-box-wrap{padding:42px 0 20px}
+.gift-box{position:relative;width:148px;height:125px;border:0;background:none;margin:0 auto 15px;display:block;filter:drop-shadow(0 16px 18px #0007);transition:transform .25s}
+.gift-box:hover{transform:translateY(-5px) rotate(-2deg)}
+.gift-body{position:absolute;bottom:0;left:8px;width:132px;height:86px;border-radius:8px 8px 13px 13px;background:linear-gradient(100deg,#a52d4c,#e16b7c 48%,#8d1d3c);border:1px solid #f7c7a477}
+.gift-lid{position:absolute;z-index:2;top:27px;left:0;width:148px;height:27px;border-radius:7px;background:linear-gradient(100deg,#e7bd7f,#f7dfac 50%,#b77a48);transform-origin:12% 90%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.gift-ribbon{position:absolute;z-index:3;top:52px;left:66px;width:17px;height:73px;background:linear-gradient(90deg,#f6d69a,#fff0c8,#b7834e)}
+.gift-bow{position:absolute;z-index:4;top:0;left:47px;font-size:55px;line-height:1;color:#f4d99e;text-shadow:0 3px 8px #0005}
+.gift-box.opened .gift-lid{transform:translate(-28px,-68px) rotate(-24deg)}
+.gift-box.opened{animation:giftPop .55s ease}
+@keyframes giftPop{50%{transform:translateY(-12px) scale(1.08)}}
+.gift-tap{color:#c6aeb8;font-size:11px}
+.gift-message{animation:giftMessage .55s ease both}
+@keyframes giftMessage{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.gift-heart{font-size:43px;margin:12px 0}
+.gift-message h2{font-size:23px;margin:5px 0 12px;color:#f4d8aa}
+.gift-message p{font-size:13px;line-height:2.5;color:#e3d2d7;margin:0 auto;max-width:350px}
+.gift-sign{margin:18px 0;color:#e8c99a;font-size:12px}
+.confetti{position:fixed;z-index:110;top:-15px;width:8px;height:13px;pointer-events:none;animation:confettiFall 2.6s ease-in forwards}
+@keyframes confettiFall{to{transform:translate(var(--drift),105vh) rotate(760deg);opacity:.1}}
+body.modal-open{overflow:hidden}
+@media(max-width:760px){.hero-art{min-height:275px;grid-row:1}.celebration-stage{width:min(350px,100%)}.cake-caption{margin-top:-12px}.hero-art .floating.one{top:3%;left:0}.hero-art .floating.two{bottom:8%;right:0}.gift-dialog{padding:32px 20px 24px}.gift-box-wrap{padding:34px 0 15px}}
+@media(prefers-reduced-motion:reduce){.cake-scene,.flame,.flame-core{animation:none}}
 </style>
 </head>
 <body>
@@ -58,7 +97,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 <div class="wrap">
 <header class="navbar">
  <div class="brand"><span class="brand-icon">🍎</span><span class="brand-name">یادگاری روزینا<small>WITH LOVE · YALDA</small></span></div>
- <nav class="navlinks" aria-label="بخش‌های صفحه"><a href="#thanks">قدردانی</a><a href="#fortune">فال</a><a href="#wish">آرزو</a><a href="#yalda">یلدا</a><a href="#letter">نامه</a><a href="#surprise">هدیه</a></nav>
+ <nav class="navlinks" aria-label="بخش‌های صفحه"><a href="#thanks">قدردانی</a><a href="#fortune">فال</a><a href="#wish">آرزو</a><a href="#yalda">یلدا</a><a href="#letter">نامه</a><a href="#surprise" data-gift-open>هدیه</a></nav>
  <div class="nav-tools"><button class="iconbtn" id="music" type="button" aria-pressed="false">♫ ملودی</button></div>
 </header>
 <section class="hero">
@@ -66,37 +105,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
   <div class="eyebrow">یک یادگاری کوچک، با مهر فراوان</div>
   <h1>برای خاله <em>روزینا</em></h1>
   <p>بعضی مهربانی‌ها در خاطر آدم می‌مانند. این صفحه را با احترام و از ته دل آماده کرده‌ام تا گوشه‌ای از قدردانی‌ام را به شما تقدیم کنم.</p>
-  <div class="hero-actions"><a class="btn primary" href="#thanks">مشاهده یادگاری من <span>←</span></a><button class="btn" type="button" data-action="share">↗ فرستادن این صفحه</button></div>
+  <div class="hero-actions"><a class="btn primary" href="#thanks">مشاهده یادگاری من <span>←</span></a><button class="btn gold" type="button" data-gift-open>🎁 باز کردن هدیه</button><button class="btn" type="button" data-action="share">↗ فرستادن این صفحه</button></div>
  </div>
- <div class="hero-art" aria-hidden="true"><div class="halo"><svg class="yalda-art" viewBox="0 0 560 430" role="img" aria-label="انار یاقوتی و شمع تخم‌مرغی روشن">
-<defs>
-<radialGradient id="pomegranateSkin" cx="32%" cy="24%" r="80%"><stop offset="0" stop-color="#ff9a86"/><stop offset=".28" stop-color="#d83249"/><stop offset=".7" stop-color="#8f102b"/><stop offset="1" stop-color="#390b1d"/></radialGradient>
-<radialGradient id="seedGlow"><stop stop-color="#ffb5a0"/><stop offset=".4" stop-color="#d92b48"/><stop offset="1" stop-color="#650b22"/></radialGradient>
-<linearGradient id="candleWax" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff5d8"/><stop offset=".45" stop-color="#e6c99c"/><stop offset="1" stop-color="#a97854"/></linearGradient>
-<linearGradient id="goldLine"><stop stop-color="#8e6338"/><stop offset=".5" stop-color="#f8d99a"/><stop offset="1" stop-color="#8e6338"/></linearGradient>
-<filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
-</defs>
-<ellipse cx="273" cy="382" rx="230" ry="25" fill="#050207" opacity=".65" filter="url(#softShadow)"/>
-<circle cx="270" cy="210" r="180" fill="#a52b49" opacity=".11" filter="url(#softShadow)"/>
-<path d="M92 180 C82 103 131 43 211 49 C229 22 248 18 265 48 C293 20 315 28 325 60 C394 71 430 129 421 205 C414 287 350 343 258 348 C164 354 104 294 92 180Z" fill="url(#pomegranateSkin)" stroke="#ef9b83" stroke-opacity=".45" stroke-width="3"/>
-<path d="M205 62 C189 37 198 13 218 30 L239 52 L255 8 L272 51 L294 24 C314 8 324 36 304 66 C277 82 235 84 205 62Z" fill="#9d1834" stroke="#f4b17f" stroke-width="4" stroke-linejoin="round"/>
-<path d="M119 133 C153 91 207 81 246 91" fill="none" stroke="#ffb29c" stroke-opacity=".32" stroke-width="9" stroke-linecap="round"/>
-<path d="M169 196 C183 141 251 112 312 143 C370 172 384 242 345 291 C307 339 227 339 184 290 C162 264 155 228 169 196Z" fill="#f3c29a" stroke="#6b1027" stroke-width="10"/>
-<path d="M183 198 C202 154 253 133 302 158 C350 183 362 238 330 277 C297 318 235 319 198 280 C177 257 171 225 183 198Z" fill="#7c0c27" stroke="#ed8a75" stroke-width="5"/>
-<g fill="url(#seedGlow)" stroke="#ffb1a0" stroke-opacity=".45" stroke-width="2">
-<ellipse cx="218" cy="181" rx="13" ry="18"/><ellipse cx="250" cy="169" rx="13" ry="18"/><ellipse cx="281" cy="176" rx="13" ry="18"/><ellipse cx="311" cy="194" rx="13" ry="18"/><ellipse cx="199" cy="214" rx="13" ry="18"/><ellipse cx="232" cy="211" rx="13" ry="18"/><ellipse cx="265" cy="207" rx="13" ry="18"/><ellipse cx="299" cy="222" rx="13" ry="18"/><ellipse cx="333" cy="229" rx="12" ry="17"/><ellipse cx="211" cy="249" rx="13" ry="18"/><ellipse cx="244" cy="247" rx="13" ry="18"/><ellipse cx="278" cy="249" rx="13" ry="18"/><ellipse cx="312" cy="258" rx="13" ry="18"/><ellipse cx="239" cy="282" rx="13" ry="17"/><ellipse cx="273" cy="285" rx="13" ry="17"/><ellipse cx="302" cy="286" rx="11" ry="15"/>
-</g>
-<ellipse cx="437" cy="358" rx="83" ry="16" fill="#140b11" opacity=".75"/>
-<ellipse cx="438" cy="347" rx="78" ry="14" fill="url(#goldLine)" stroke="#f3d49a" stroke-width="2"/>
-<ellipse cx="438" cy="342" rx="65" ry="9" fill="#472332" stroke="#a7794b" stroke-width="2"/>
-<path d="M384 328 C381 285 390 244 414 229 C430 219 447 220 462 232 C486 251 494 292 489 329 C485 359 461 370 436 370 C408 370 387 357 384 328Z" fill="url(#candleWax)" stroke="#fff0ca" stroke-width="3"/>
-<path d="M436 230 C435 216 438 207 440 198" stroke="#3b241b" stroke-width="5" stroke-linecap="round"/>
-<path d="M440 202 C418 180 439 157 443 143 C460 170 465 185 440 202Z" fill="#ffb33e"/><path d="M442 195 C433 183 443 171 445 164 C454 179 452 188 442 195Z" fill="#fff5bb"/>
-<path d="M405 293 Q438 271 470 293 M405 313 Q438 291 470 313" fill="none" stroke="#9e6843" stroke-width="2" opacity=".8"/>
-<path d="M438 275 l8 10 -8 10 -8 -10Z M438 309 l8 10 -8 10 -8 -10Z" fill="none" stroke="#a46d43" stroke-width="2"/>
-<g fill="#f4d69b"><circle cx="122" cy="91" r="3"/><circle cx="363" cy="102" r="2"/><circle cx="77" cy="289" r="2"/><circle cx="512" cy="250" r="3"/></g>
-</svg></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div>
- <div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
+ <div class="hero-art"><div class="celebration-stage">
+<svg class="cake-scene" viewBox="0 0 560 440" role="img" aria-label="کیک یلدایی با سه شمع روشن و انار">
+<defs><linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1d9"/><stop offset="1" stop-color="#b77c60"/></linearGradient><linearGradient id="berry" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f27c89"/><stop offset=".5" stop-color="#a92b4b"/><stop offset="1" stop-color="#501326"/></linearGradient><radialGradient id="ruby"><stop stop-color="#ffd4b5"/><stop offset=".4" stop-color="#ee5269"/><stop offset="1" stop-color="#740d29"/></radialGradient></defs>
+<ellipse cx="280" cy="390" rx="220" ry="25" fill="#050207" opacity=".6"/>
+<circle cx="280" cy="95" r="95" fill="#ffb64b" opacity=".12"/>
+<g class="candles"><g transform="translate(207 0)"><rect x="-10" y="100" width="20" height="90" rx="7" fill="#f7d8ad"/><path d="M-9 124h18M-9 148h18M-9 172h18" stroke="#bd5269" stroke-width="5"/><path d="M0 101V88" stroke="#4a2b25" stroke-width="3"/><path class="flame" d="M0 91C-24 70-3 49 2 34C22 61 24 78 0 91Z" fill="#ffb63e"/><path class="flame-core" d="M1 84C-8 71 1 61 4 54C13 68 11 78 1 84Z" fill="#fff5c3"/></g>
+<g transform="translate(278 -12)"><rect x="-11" y="112" width="22" height="100" rx="8" fill="#fff0d2"/><path d="M-10 139h20M-10 166h20M-10 192h20" stroke="#bd5269" stroke-width="5"/><path d="M0 113V99" stroke="#4a2b25" stroke-width="3"/><path class="flame" d="M0 102C-27 79-3 56 2 39C26 69 25 88 0 102Z" fill="#ffb63e"/><path class="flame-core" d="M1 94C-9 80 1 68 4 60C15 77 12 87 1 94Z" fill="#fff5c3"/></g>
+<g transform="translate(349 0)"><rect x="-10" y="100" width="20" height="90" rx="7" fill="#f7d8ad"/><path d="M-9 124h18M-9 148h18M-9 172h18" stroke="#bd5269" stroke-width="5"/><path d="M0 101V88" stroke="#4a2b25" stroke-width="3"/><path class="flame" d="M0 91C-24 70-3 49 2 34C22 61 24 78 0 91Z" fill="#ffb63e"/><path class="flame-core" d="M1 84C-8 71 1 61 4 54C13 68 11 78 1 84Z" fill="#fff5c3"/></g></g>
+<ellipse cx="280" cy="205" rx="157" ry="39" fill="#fff0d9" stroke="#e8c99a" stroke-width="4"/><path d="M123 205v65c0 22 70 42 157 42s157-20 157-42v-65c0 22-70 40-157 40s-157-18-157-40Z" fill="url(#berry)" stroke="#f4d8b5" stroke-width="3"/><path d="M123 205c0 22 70 40 157 40s157-18 157-40" fill="none" stroke="#fff2d8" stroke-width="8"/><ellipse cx="280" cy="300" rx="173" ry="35" fill="#f4d8b8" stroke="#c18d6b" stroke-width="3"/><path d="M107 300v49c0 24 77 43 173 43s173-19 173-43v-49c0 22-77 40-173 40s-173-18-173-40Z" fill="url(#cream)" stroke="#f4d8b8" stroke-width="3"/><path d="M108 321c28 17 91 27 172 27s145-10 172-27" fill="none" stroke="#a95767" stroke-width="7" stroke-linecap="round"/>
+<g fill="#a62b49"><circle cx="150" cy="291" r="7"/><circle cx="190" cy="307" r="6"/><circle cx="235" cy="316" r="6"/><circle cx="280" cy="320" r="7"/><circle cx="325" cy="316" r="6"/><circle cx="370" cy="307" r="6"/><circle cx="410" cy="291" r="7"/></g>
+<g transform="translate(70 247) rotate(-17)"><path d="M-42 5C-45-37-18-60 12-51C34-69 53-48 49-20C63 17 39 61 2 64C-38 64-58 37-42 5Z" fill="url(#berry)" stroke="#f1b18e" stroke-width="3"/><path d="M-5-50l-5-22 18 15 13-21 2 27" fill="#8f1837" stroke="#f1b18e" stroke-width="3"/><path d="M-30 3C-18-19 12-24 34-4C48 12 36 42 9 49C-17 52-41 30-30 3Z" fill="#f4c9a5" stroke="#8f1837" stroke-width="5"/><g fill="url(#ruby)"><ellipse cx="-15" cy="3" rx="6" ry="9"/><ellipse cx="2" cy="-4" rx="6" ry="9"/><ellipse cx="19" cy="4" rx="6" ry="9"/><ellipse cx="-14" cy="23" rx="6" ry="9"/><ellipse cx="5" cy="21" rx="6" ry="9"/><ellipse cx="23" cy="23" rx="6" ry="9"/></g></g>
+</svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک آرزو کنید… شمع‌ها روشن‌اند ✨</strong></div></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
 </section>
 <div class="section-label"><span>01</span> چند کلمه از دل</div>
 <main>
@@ -114,7 +136,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 </main>
 <footer class="endnote"><span class="end-flower">🌹</span><strong>با آرزوی سلامتی، آرامش و روزهایی پر از لبخند برای شما</strong><br>این یادگاری کوچک با مهر، از طرف من ساخته شده است 💗</footer>
 </div>
-<button class="backtop" id="backTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">A LITTLE SURPRISE FOR YOU</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله روزینا عزیز، این جعبه شاید کوچک باشد، اما پر از قدردانی و آرزوهای قشنگ است. ممنونم که با مهربانی‌تان انگیزه و امید می‌بخشید. امیدوارم همیشه دلتان گرم، خانه‌تان روشن و لبخندتان ماندگار باشد.</p><div class="gift-sign">با مهر فراوان، از طرف من 🌷</div><button class="btn gold" id="giftAgain" type="button">باز هم یک آرزوی قشنگ</button></div></div></div>\n<button class="backtop" id="backTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);let toastTimer,audioCtx=null,musicTimer=null,noteIndex=0,lastSurprise='';
@@ -129,7 +151,17 @@ $('makeWish').addEventListener('click',()=>{const name=$('wishName').value.trim(
 $('copyWish').addEventListener('click',()=>$('wishResult').textContent&&copyText($('wishResult').textContent));
 $('openSurprise').addEventListener('click',()=>{lastSurprise=surprises[Math.floor(Math.random()*surprises.length)];const box=$('surpriseBox');box.replaceChildren();const icon=document.createElement('span');icon.className='gift';icon.textContent='💝';const p=document.createElement('p');p.textContent=lastSurprise;box.append(icon,p);$('copySurprise').hidden=false});
 $('copySurprise').addEventListener('click',()=>lastSurprise&&copyText(lastSurprise));
-function playNote(){if(!audioCtx)return;const seq=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46],osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=seq[noteIndex++%seq.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.58);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.6)}
+
+const giftModal=$('giftModal'),giftBox=$('giftBox'),giftMessage=$('giftMessage'),giftBoxWrap=$('giftBoxWrap');
+function openGift(){giftModal.classList.add('open');giftModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');giftBox.classList.remove('opened');giftMessage.hidden=true;giftBoxWrap.hidden=false;setTimeout(()=>giftBox.focus(),80)}
+function closeGift(){giftModal.classList.remove('open');giftModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
+function confetti(){const colors=['#e9b86f','#d95b78','#f4e2bd','#a93b58','#fff0d0'];for(let i=0;i<42;i++){const bit=document.createElement('i');bit.className='confetti';bit.style.left=Math.random()*100+'vw';bit.style.background=colors[i%colors.length];bit.style.borderRadius=i%2?'50%':'2px';bit.style.setProperty('--drift',(Math.random()*180-90)+'px');bit.style.animationDelay=(Math.random()*.55)+'s';document.body.append(bit);setTimeout(()=>bit.remove(),3400)}}
+document.querySelectorAll('[data-gift-open]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openGift()}));
+document.querySelectorAll('[data-gift-close]').forEach(el=>el.addEventListener('click',closeGift));
+giftBox.addEventListener('click',()=>{giftBox.classList.add('opened');confetti();setTimeout(()=>{giftBoxWrap.hidden=true;giftMessage.hidden=false},480)});
+$('giftAgain').addEventListener('click',()=>{giftMessage.hidden=true;giftBoxWrap.hidden=false;giftBox.classList.remove('opened');giftBox.focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&giftModal.classList.contains('open'))closeGift()});
+\nfunction playNote(){if(!audioCtx)return;const seq=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46],osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=seq[noteIndex++%seq.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.58);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.6)}
 $('music').addEventListener('click',async()=>{const btn=$('music');try{if(musicTimer){clearInterval(musicTimer);musicTimer=null;await audioCtx.suspend();btn.textContent='♫ ملودی';btn.setAttribute('aria-pressed','false');return}const C=window.AudioContext||window.webkitAudioContext;if(!C){notify('مرورگر از پخش ملودی پشتیبانی نمی‌کند');return}audioCtx=audioCtx||new C();await audioCtx.resume();playNote();musicTimer=setInterval(playNote,760);btn.textContent='♫ توقف';btn.setAttribute('aria-pressed','true')}catch(e){notify('پخش ملودی ممکن نشد')}});
 window.addEventListener('pagehide',()=>{if(musicTimer)clearInterval(musicTimer);if(audioCtx)audioCtx.close()});
 const progress=$('progressFill'),back=$('backTop');function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';back.classList.toggle('visible',scrollY>420)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
