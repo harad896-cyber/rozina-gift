@@ -17,7 +17,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import re, urllib.request, pathlib, html as htmlmod
-          page = "https://pixabay.com/music/modern-jazz-traditional-instrumental-music-608641/"
+          page = "https://pixabay.com/music/modern-jazz-traditional-persian-instrumental-music-608641/"
           req = urllib.request.Request(page, headers={"User-Agent":"Mozilla/5.0"})
           with urllib.request.urlopen(req, timeout=45) as r:
               source = htmlmod.unescape(r.read().decode("utf-8", "replace"))
