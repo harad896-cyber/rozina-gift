@@ -636,6 +636,18 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 .family-person-farhad .family-person-icon{background:#aaa5d51c}
 .family-person-farhad .family-person-role{color:#c8c2f0}
 </style>
+<style id="personal-gift-refinement">
+.personal-gift-ribbon{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto 22px;padding:13px 18px;max-width:780px;border:1px solid #e8c99a55;border-radius:18px;background:linear-gradient(100deg,#401827dd,#291723ee 48%,#4a2630dd);box-shadow:0 12px 32px #0004,inset 0 1px #fff2;text-align:center;color:#f7dfb4;font-size:12px;line-height:2}
+.personal-gift-ribbon:before,.personal-gift-ribbon:after{content:"✦";color:#f3c778;font-size:17px;text-shadow:0 0 14px #f4c77888}.personal-gift-ribbon strong{color:#fff0d4}
+.keepsake-nav-grid a,.journey-card,.family-person,.panel,.gift-frame-inner{transition:transform .32s ease,box-shadow .32s ease,border-color .32s ease}
+.keepsake-nav-grid a:active,.journey-card:active,.family-person:active{transform:scale(.985)}
+.family-person{position:relative;overflow:hidden}.family-person:after{content:"";position:absolute;inset:auto -25% -60% -25%;height:100px;background:radial-gradient(ellipse,#e8bd7c18,transparent 70%);pointer-events:none}
+.family-person h3{letter-spacing:-.3px}.family-message-open,.family-double-greeting-copy,.gift-frame-button{box-shadow:0 8px 22px #09040a33,inset 0 1px #fff2}
+.gift-dialog,.birthday-gift-dialog,.keepsake-dialog{border-color:#e8c99a88!important;box-shadow:0 32px 100px #000b,0 0 0 1px #fff1 inset,0 0 65px #c34a6330!important}
+.gift-kicker,.birthday-gift-eyebrow{letter-spacing:1.6px}#music[aria-pressed="true"]{border-color:#f0ca85!important;color:#ffe1a4!important;box-shadow:0 0 22px #e6b96855,inset 0 1px #fff3!important}
+@media(max-width:600px){.personal-gift-ribbon{margin:4px 4px 16px;padding:11px 9px;font-size:10px}.keepsake-nav-grid a{min-height:64px}}
+@media(prefers-reduced-motion:reduce){.keepsake-nav-grid a,.journey-card,.family-person,.panel,.gift-frame-inner{transition:none!important}}
+</style>
 </head>
 <body class="welcome-locked">
 <div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -1057,9 +1069,9 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 </header>
 <section class="hero">
  <div class="hero-copy">
-  <div class="eyebrow">یک یادگاری کوچک، با مهر فراوان</div>
+  <div class="eyebrow">یک هدیه‌ی شخصی برای شب یلدا و جشن تولد</div>
   <h1>برای خاله <em>روزینا</em> و خانواده امینی</h1>
-  <p>بعضی مهربانی‌ها در خاطر آدم می‌مانند. این صفحه را با احترام و از ته دل آماده کرده‌ام تا گوشه‌ای از قدردانی‌ام را به شما تقدیم کنم.</p>
+  <p>بعضی مهربانی‌ها در خاطر آدم می‌مانند. این هدیه را با نام و یاد تک‌تک شما آماده کرده‌ام؛ با نامه، فال حافظ، جشن تولد، انارهای یلدایی و موسیقی‌ای که با بازشدن سورپرایز آغاز می‌شود.</p>
   <div class="hero-actions"><a class="btn primary" href="#thanks">مشاهده یادگاری من <span>←</span></a><button class="btn gold" type="button" data-gift-open>🎁 باز کردن هدیه</button><button class="btn" type="button" data-action="share">↗ فرستادن این صفحه</button></div>
  </div>
  <div class="hero-art"><div class="pomegranate-orbit" aria-hidden="true"><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i></div><div class="celebration-stage">
@@ -1075,6 +1087,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <g transform="translate(70 247) rotate(-17)"><path d="M-42 5C-45-37-18-60 12-51C34-69 53-48 49-20C63 17 39 61 2 64C-38 64-58 37-42 5Z" fill="url(#berry)" stroke="#f1b18e" stroke-width="3"/><path d="M-5-50l-5-22 18 15 13-21 2 27" fill="#8f1837" stroke="#f1b18e" stroke-width="3"/><path d="M-30 3C-18-19 12-24 34-4C48 12 36 42 9 49C-17 52-41 30-30 3Z" fill="#f4c9a5" stroke="#8f1837" stroke-width="5"/><g fill="url(#ruby)"><ellipse cx="-15" cy="3" rx="6" ry="9"/><ellipse cx="2" cy="-4" rx="6" ry="9"/><ellipse cx="19" cy="4" rx="6" ry="9"/><ellipse cx="-14" cy="23" rx="6" ry="9"/><ellipse cx="5" cy="21" rx="6" ry="9"/><ellipse cx="23" cy="23" rx="6" ry="9"/></g></g>
 </svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک شمع‌ها روشن‌اند؛ این لحظه برای شماست ✨</strong></div></div><figure class="hero-natural-pomegranate"><img src="https://images.pexels.com/photos/5945755/pexels-photo-5945755.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="انار طبیعی سرخ و دانه‌های یاقوتی" loading="eager"><figcaption>انارِ سرخِ شب یلدا <span>✦</span></figcaption></figure></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
 </section>
+<div class="personal-gift-ribbon"><strong>با مهر از طرف آراد</strong><span>یک شبِ یلدایی، یک جشن تولد، چهار پیام شخصی و یک سورپرایز همراه با موسیقی</span></div>
 <section class="keepsake-navigation" aria-label="بخش‌های یادگاری">
  <div class="keepsake-nav-heading"><span>✦</span><div><strong>کدام بخش را می‌خواهید ببینید؟</strong><small>همه‌چیز از اینجا در دسترس شماست</small></div><span>✦</span></div>
  <div class="keepsake-nav-grid">
@@ -1095,7 +1108,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 <main>
 <section class="panel reveal" id="thanks"><div class="panel-head"><span class="panel-symbol">🌷</span><div><small>حرفی از دل</small><h2>یک تشکر از صمیم قلب</h2></div></div><div class="message" id="thanksText">خاله روزینای عزیز، از حرف‌های دلگرم‌کننده، مهربانی و راهنمایی‌های ارزشمندتان از صمیم قلب سپاسگزارم. حرف‌هایتان همیشه به من انگیزه و امید می‌دهد. یلدایتان در کنار فرشته جان و نعمت عزیز پر از شادی و آرامش باشد.</div><div class="controls"><button class="btn primary" data-action="copy" data-target="thanksText">کپی پیام تشکر</button></div></section>
 <section class="family-yalda reveal" id="family" aria-labelledby="familyTitle">
- <div class="family-yalda-top"><span>❧</span><small>یک شب، سه لبخند دوست‌داشتنی</small><span>❧</span></div>
+ <div class="family-yalda-top"><span>❧</span><small>یک شب، چهار عزیزِ دوست‌داشتنی</small><span>❧</span></div>
  <h2 id="familyTitle">یلدا در کنار خانواده‌ی امینی</h2>
  <p class="family-yalda-intro">امشب دو بهانه‌ی قشنگ برای شادی داریم؛ تولد خاله منصوره جان و شب یلدای خانواده‌ی دوست‌داشتنی امینی. این تبریک را با مهر به خاله روزینا، فرشته، نعمت و فرهاد جان تقدیم می‌کنم؛ حتی اگر فرهاد عزیز از شما دور باشد، یاد و محبتش در جمع خانوادگی‌تان زنده است.</p>
  <div class="family-double-greeting" aria-label="پیام ویژه آراد برای خانواده امینی">
@@ -1194,7 +1207,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
  <div class="gift-frame-bottom" aria-hidden="true">✧　✦　✧</div>
 </section>
 <div class="section-label"><span>07</span> آخرین سورپرایز</div>
-<section class="panel reveal" id="surprise"><div class="panel-head"><span class="panel-symbol">🎁</span><div><small>یک یادگاری پنهان</small><h2>یک غافلگیری کوچک</h2></div></div><div class="surprise" id="surpriseBox"><span class="gift">🎀</span><p>یک پیام قشنگ اینجا منتظر شماست. برای باز کردن هدیه، دکمه را بزنید.</p></div><div class="controls"><button class="btn primary" id="openSurprise">باز کردن هدیه من</button><button class="btn" id="copySurprise" hidden>کپی پیام</button></div></section>
+<section class="panel reveal" id="surprise"><div class="panel-head"><span class="panel-symbol">🎁</span><div><small>یک یادگاری پنهان</small><h2>یک غافلگیری کوچک</h2></div></div><div class="surprise" id="surpriseBox"><span class="gift">🎀</span><p>یک پیام شخصی و یک موسیقی گرم یلدایی منتظر شماست. با بازکردن هدیه، جشن شروع می‌شود.</p></div><div class="controls"><button class="btn primary" id="openSurprise">باز کردن هدیه من</button><button class="btn" id="copySurprise" hidden>کپی پیام</button></div></section>
 </main>
 <footer class="endnote"><span class="end-flower">🌹</span><strong>با آرزوی سلامتی، آرامش و روزهایی پر از لبخند برای شما</strong><br>این یادگاری کوچک با مهر، از طرف آراد ساخته شده است 💗</footer>
 </div>
@@ -1211,7 +1224,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
   <button class="btn gold" id="hafezReadingAgain" type="button">گشودن فال دیگر</button>
  </article>
 </div>
-<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">A LITTLE SURPRISE FOR خاله روزینا</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله منصوره عزیز، این هدیه کوچک نشانی از قدردانی بزرگ من است. ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید و با حرف‌های دلگرم‌کننده‌تان به من انگیزه دادید. مهربانی و دلگرمی شما همیشه در خاطر می‌ماند. این هدیه کوچک فقط برای گفتن یک تشکر صمیمانه است؛ خاله منصوره عزیز، حضورتان برای خانواده ارزشمند و دوست‌داشتنی است. همیشه لبخندتان برقرار باشد.</p><div class="gift-sign">با مهر فراوان، از طرف آراد 🌷</div><div class="gift-message-actions"><button class="btn" id="giftCopy" type="button">کپی پیام یادگاری</button><button class="btn gold" id="giftAgain" type="button">باز کردن دوباره هدیه</button></div></div></div></div>
+<div class="gift-modal" id="giftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="giftTitle"><div class="gift-backdrop" data-gift-close></div><div class="gift-dialog"><button class="gift-close" type="button" aria-label="بستن" data-gift-close>×</button><div class="gift-kicker">یک هدیه‌ی ویژه برای خانواده امینی</div><div class="gift-box-wrap" id="giftBoxWrap"><button class="gift-box" id="giftBox" type="button" aria-label="باز کردن جعبه هدیه"><span class="gift-lid"></span><span class="gift-bow">✿</span><span class="gift-ribbon"></span><span class="gift-body"></span></button><span class="gift-tap">برای باز کردن، روی جعبه بزنید</span></div><div class="gift-message" id="giftMessage" hidden><div class="gift-heart">💝</div><h2 id="giftTitle">یک هدیه از ته دل</h2><p>خاله منصوره جان، تولدتان مبارک! این هدیه‌ی کوچک را با مهر و احترام تقدیم‌تان می‌کنم. امیدوارم سال تازه‌ی زندگی‌تان پر از سلامتی، دل‌خوشی، آرامش و اتفاق‌های شیرین باشد؛ هر روزتان بهانه‌ای برای لبخند و هر شب‌تان سرشار از آسودگی. در کنار عزیزانتان همیشه بدرخشید و دلتان گرمِ محبت باشد.</p><div class="gift-sign">با مهر فراوان، از طرف آراد 🌷</div><div class="gift-message-actions"><button class="btn" id="giftCopy" type="button">کپی پیام یادگاری</button><button class="btn gold" id="giftAgain" type="button">باز کردن دوباره هدیه</button></div></div></div></div>
 <button class="backtop" id="backTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="birthday-gift-modal" id="birthdayGiftModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="birthdayGiftTitle">
  <div class="birthday-gift-backdrop" data-birthday-close></div>
@@ -1588,44 +1601,45 @@ $('giftCopy').addEventListener('click',()=>copyText($('giftMessage').querySelect
 $('giftAgain').addEventListener('click',()=>{giftModal.classList.remove('epic-launching','epic-unveiled');giftMessage.hidden=true;giftBoxWrap.hidden=false;giftBox.classList.remove('opened');giftBox.dataset.opened='0';giftBoxWrap.classList.remove('launching');epicSeedBurst(innerWidth*.5,innerHeight*.48,180);giftBox.focus();scheduleEpicReveal(650)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&giftModal.classList.contains('open'))closeGift()});
 
-// ملودی اختصاصی و بی‌کلام یلدا: پیانوی نرم، آکوردهای گرم و ضرب آرام
-const yaldaMelody=[392,440,493.88,587.33,523.25,493.88,440,392,329.63,392,440,493.88,440,392,349.23,392];
-const yaldaChords=[[196,246.94,293.66],[146.83,185,220],[164.81,196,246.94],[130.81,164.81,196]];
+// موسیقی اختصاصی یلدا؛ ملودی پیوسته با آکوردهای گرم، نت‌های زنگی و باس نرم
+const yaldaMelody=[392,440,493.88,587.33,523.25,493.88,440,392,329.63,392,440,493.88,587.33,523.25,440,392,349.23,392,440,523.25,493.88,440,392,349.23,293.66,349.23,392,440,493.88,440,392,329.63];
+const yaldaChords=[
+ {root:196,notes:[196,246.94,293.66,392]},
+ {root:146.83,notes:[146.83,185,220,293.66]},
+ {root:164.81,notes:[164.81,196,246.94,329.63]},
+ {root:130.81,notes:[130.81,164.81,196,261.63]}
+];
 let yaldaStep=0;
-function softTone(freq,when,duration,volume=.018,wave='sine',endFreq=null){
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
- osc.type=wave;osc.frequency.setValueAtTime(freq,when);
- if(endFreq)osc.frequency.exponentialRampToValueAtTime(endFreq,when+duration);
- gain.gain.setValueAtTime(.0001,when);
- gain.gain.exponentialRampToValueAtTime(volume,when+.035);
- gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
- osc.connect(gain);gain.connect(audioCtx.destination);
- osc.start(when);osc.stop(when+duration+.025);
+function musicTone(freq,when,duration,volume,wave='sine',filter=4200){
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),low=audioCtx.createBiquadFilter();
+ osc.type=wave;osc.frequency.setValueAtTime(freq,when);low.type='lowpass';low.frequency.setValueAtTime(filter,when);low.Q.value=.55;
+ gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),when+.045);
+ gain.gain.setValueAtTime(Math.max(.0002,volume)*.72,when+Math.min(.18,duration*.38));gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+ osc.connect(low);low.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+.035);
 }
 function playYaldaStep(){
  if(!audioCtx||audioCtx.state!=='running')return;
- const t=audioCtx.currentTime+.025,step=yaldaStep%16;
- if(step%4===0){
-  const chord=yaldaChords[Math.floor(step/4)];
-  chord.forEach(n=>softTone(n,t,1.22,.006,'sine'));
-  softTone(chord[0]/2,t,.72,.014,'sine');
- }
- softTone(yaldaMelody[step],t,.29,.022,'triangle');
- if(step%4===0)softTone(92,t,.12,.018,'sine',48);
- if(step%4===2)softTone(1400,t,.045,.003,'sine');
- yaldaStep=(step+1)%16;
+ const step=yaldaStep%32,bar=Math.floor(step/8),beat=step%8,t=audioCtx.currentTime+.035,chord=yaldaChords[bar];
+ if(beat===0){chord.notes.forEach((n,i)=>musicTone(n,t,2.25,i===0?.009:.0045,'sine',1800));musicTone(chord.root/2,t,1.35,.018,'triangle',650);musicTone(chord.root,t+.012,.42,.012,'triangle',950)}
+ if(beat===0||beat===4)musicTone(chord.root/2,t,.22,.025,'sine',380);
+ const n=yaldaMelody[step];musicTone(n,t,.34,.018,'triangle',3200);
+ if(beat===0||beat===2||beat===6)musicTone(n*2,t+.012,.22,.004,'sine',5600);
+ if(beat===2||beat===6)musicTone(chord.notes[2]*2,t,.12,.0035,'sine',6200);
+ yaldaStep=(step+1)%32;
 }
-$('music').addEventListener('click',async()=>{
- const btn=$('music');
+async function startYaldaMusic(){
  try{
-  if(musicTimer){clearInterval(musicTimer);musicTimer=null;await audioCtx.suspend();btn.textContent='♫ موسیقی یلدا';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','پخش موسیقی گرم یلدا');return}
-  const C=window.AudioContext||window.webkitAudioContext;
-  if(!C){notify('مرورگر از پخش موسیقی پشتیبانی نمی‌کند');return}
-  audioCtx=audioCtx||new C();await audioCtx.resume();yaldaStep=0;playYaldaStep();
-  musicTimer=setInterval(playYaldaStep,341);
-  btn.textContent='♫ توقف موسیقی';btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','توقف موسیقی یلدا');
+  const C=window.AudioContext||window.webkitAudioContext;if(!C){notify('مرورگر از پخش موسیقی پشتیبانی نمی‌کند');return}
+  audioCtx=audioCtx||new C();if(musicTimer){if(audioCtx.state==='suspended')await audioCtx.resume();return}
+  const resumePromise=audioCtx.resume();yaldaStep=0;await resumePromise;playYaldaStep();musicTimer=setInterval(playYaldaStep,326);
+  const btn=$('music');if(btn){btn.textContent='♫ توقف موسیقی';btn.setAttribute('aria-pressed','true');btn.setAttribute('aria-label','توقف موسیقی یلدا')}
  }catch(e){notify('پخش موسیقی ممکن نشد')}
-});
+}
+async function stopYaldaMusic(){
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx&&audioCtx.state==='running')await audioCtx.suspend();
+ const btn=$('music');if(btn){btn.textContent='♫ موسیقی یلدا';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label','پخش موسیقی گرم یلدا')}
+}
+$('music').addEventListener('click',()=>musicTimer?stopYaldaMusic():startYaldaMusic());
 window.addEventListener('pagehide',()=>{if(musicTimer)clearInterval(musicTimer);if(audioCtx)audioCtx.close()});
 const progress=$('progressFill'),back=$('backTop');function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';back.classList.toggle('visible',scrollY>420)}window.addEventListener('scroll',onScroll,{passive:true});onScroll();back.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 const links=[...document.querySelectorAll('.navlinks a')],sections=links.map(a=>$(a.getAttribute('href').slice(1))).filter(Boolean);if('IntersectionObserver'in window){const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)links.forEach(a=>{if(a.getAttribute('href')==='#'+entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}),{rootMargin:'-25% 0px -62% 0px'});sections.forEach(s=>navObserver.observe(s));const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in');revealObserver.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
