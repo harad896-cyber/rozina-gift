@@ -302,10 +302,33 @@ body.welcome-locked .wrap,body.welcome-locked .progress{filter:blur(7px);transfo
 @media(max-width:420px){.welcome-content{padding:12px 5px}.welcome-content h1{font-size:28px}.welcome-content>p{font-size:12px}.welcome-emblem{width:140px}}
 @media(max-width:760px){.panel{scroll-margin-top:85px}.navbar{box-shadow:0 8px 28px #0006}}
 @media(prefers-reduced-motion:reduce){.welcome-veil,.welcome-emblem svg,.welcome-ring,.welcome-content{animation:none!important}.welcome-experience,.welcome-enter{transition:none!important}}
+/* Editorial chapter journey */
+.memory-journey{position:relative;margin:18px 0 42px;padding:clamp(23px,4vw,38px);overflow:hidden;border:1px solid #e8c99a2c;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,#a83d5828,transparent 58%),linear-gradient(145deg,#2c1a28eF,#1d121d);box-shadow:0 24px 70px #08050a4a,inset 0 1px #ffffff0b}
+.memory-journey:before{content:"";position:absolute;inset:10px;border:1px solid #e8c99a12;border-radius:21px;pointer-events:none}
+.journey-heading{text-align:center;position:relative;z-index:1}.journey-kicker{font:9px Georgia,serif;letter-spacing:3px;color:#e8c99a}.journey-heading h2{font-size:clamp(21px,3.8vw,30px);margin:8px 0 3px;color:#fff0e6}.journey-heading p{font-size:12px;color:#cbb6bf;margin:0 0 23px;line-height:2}
+.journey-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;position:relative;z-index:1}
+.journey-card{min-height:145px;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;padding:16px 15px;text-decoration:none;border:1px solid #e8c99a25;border-radius:18px;background:linear-gradient(155deg,#ffffff0d,#ffffff03);transition:transform .28s,border-color .28s,background .28s;overflow:hidden}
+.journey-card:before{content:"";position:absolute;width:110px;height:110px;border:1px solid #e8c99a12;border-radius:50%;top:-54px;left:-42px;box-shadow:0 0 0 12px #e8c99a06,0 0 0 25px #e8c99a04}
+.journey-card:hover{transform:translateY(-5px);border-color:#e8c99a88;background:linear-gradient(155deg,#9d40512c,#ffffff06)}
+.journey-number{position:absolute;top:13px;right:14px;color:#b79a9e;font:10px Georgia,serif;letter-spacing:1px}
+.journey-icon{font-size:27px;color:#f0c98e;margin-bottom:8px;text-shadow:0 0 22px #e8c99a40}
+.journey-card strong{font-size:13px;color:#fff0e5}.journey-card small{font-size:10px;color:#c7aeb8}.journey-card i{position:absolute;bottom:15px;left:15px;font-style:normal;color:#e8c99a;opacity:.7;transition:transform .2s}.journey-card:hover i{transform:translateX(-4px)}
+.journey-spark{display:flex;align-items:center;justify-content:center;gap:9px;margin:20px auto 0;padding:10px 18px;border:1px solid #e8c99a55;border-radius:40px;background:#e8c99a0b;color:#f1d5a5;font-size:11px;transition:background .2s,transform .2s}.journey-spark:hover{background:#e8c99a18;transform:translateY(-2px)}.journey-spark span{font-size:15px}
+.section-label{margin-top:42px}
+.panel{transition:transform .35s,border-color .35s,box-shadow .35s}
+.panel:hover{border-color:#efd6b53c;box-shadow:0 25px 72px #08050a66,inset 0 1px #ffffff0b}
+.message,.hafez-paper,.hazaragi-poem,.distance-note{box-shadow:inset 0 1px #ffffff08}
+.form-control{transition:border-color .2s,box-shadow .2s,background .2s}.form-control:focus{background:#241722}
+.btn:active,.journey-spark:active{transform:scale(.97)}
+::selection{background:#c64e6b;color:#fff8ee}
+html{scrollbar-color:#8f4058 #1a1018;scrollbar-width:thin}
+@media(max-width:760px){.memory-journey{margin:8px 0 30px;padding:23px 15px;border-radius:23px}.journey-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.journey-card{min-height:126px;padding:13px}.journey-card strong{font-size:12px}.journey-card small{font-size:9px}.section-label{margin-top:32px}}
+@media(prefers-reduced-motion:reduce){.journey-card,.panel,.journey-spark{transition:none!important}}
+
 </style>
 </head>
 <body class="welcome-locked">
-<div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-veil"></div><div class="welcome-grain"></div><div class="welcome-stars" aria-hidden="true">✦　✧　✦　✧　✦</div><div class="welcome-content"><div class="welcome-overline">A LITTLE MOMENT OF LOVE</div><div class="welcome-emblem"><div class="welcome-ring"></div><svg viewBox="0 0 180 190"><defs><linearGradient id="welcomePom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5a2"/><stop offset=".42" stop-color="#df3659"/><stop offset="1" stop-color="#74122f"/></linearGradient></defs><path d="M75 40 61 12l27 17 20-24 3 35 29-13-19 35" fill="#758d55" stroke="#e8c99a" stroke-width="4"/><path d="M39 69Q18 47 43 39q23-13 47 3 23-17 48-2 29 7 15 38 19 65-42 96-47 20-82-9Q-1 119 39 69Z" fill="url(#welcomePom)" stroke="#f4c18e" stroke-width="4"/><path d="M48 85q42-31 85 0v42q-43 39-85 0Z" fill="#ffe9cf" stroke="#a51c40" stroke-width="3"/><g fill="#c51f48"><ellipse cx="65" cy="91" rx="8" ry="12"/><ellipse cx="91" cy="83" rx="8" ry="12"/><ellipse cx="116" cy="94" rx="8" ry="12"/><ellipse cx="72" cy="119" rx="8" ry="12"/><ellipse cx="99" cy="117" rx="8" ry="12"/><ellipse cx="123" cy="120" rx="7" ry="10"/></g></svg><span class="welcome-orbit-dot d1"></span><span class="welcome-orbit-dot d2"></span></div><div class="welcome-eyebrow">برای یک آدم دوست‌داشتنی</div><h1 id="welcomeTitle">یک شب معمولی نیست…<em>یک سورپرایز از ته دل است</em></h1><p>خاله روزینای عزیز، این چند لحظه را با لبخند شروع کنید؛ یک یادگاری کوچک پر از مهر، خاطره و آرزوهای قشنگ برای شما آماده کرده‌ام.</p><div class="welcome-divider">❦</div><button class="welcome-enter" id="welcomeEnter" type="button">✦　پردهٔ سورپرایز را کنار بزنید　←</button><button class="welcome-skip" id="welcomeSkip" type="button">ورود آرام به یادگاری</button><div class="welcome-foot">MADE WITH LOVE · FOR ROZINA</div></div></div><noscript><style>.welcome-experience{display:none!important}</style></noscript>
+<div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-veil"></div><div class="welcome-grain"></div><div class="welcome-stars" aria-hidden="true">✦　✧　✦　✧　✦</div><div class="welcome-content"><div class="welcome-overline">A LITTLE MOMENT OF LOVE</div><div class="welcome-emblem"><div class="welcome-ring"></div><svg viewBox="0 0 180 190"><defs><linearGradient id="welcomePom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5a2"/><stop offset=".42" stop-color="#df3659"/><stop offset="1" stop-color="#74122f"/></linearGradient></defs><path d="M75 40 61 12l27 17 20-24 3 35 29-13-19 35" fill="#758d55" stroke="#e8c99a" stroke-width="4"/><path d="M39 69Q18 47 43 39q23-13 47 3 23-17 48-2 29 7 15 38 19 65-42 96-47 20-82-9Q-1 119 39 69Z" fill="url(#welcomePom)" stroke="#f4c18e" stroke-width="4"/><path d="M48 85q42-31 85 0v42q-43 39-85 0Z" fill="#ffe9cf" stroke="#a51c40" stroke-width="3"/><g fill="#c51f48"><ellipse cx="65" cy="91" rx="8" ry="12"/><ellipse cx="91" cy="83" rx="8" ry="12"/><ellipse cx="116" cy="94" rx="8" ry="12"/><ellipse cx="72" cy="119" rx="8" ry="12"/><ellipse cx="99" cy="117" rx="8" ry="12"/><ellipse cx="123" cy="120" rx="7" ry="10"/></g></svg><span class="welcome-orbit-dot d1"></span><span class="welcome-orbit-dot d2"></span></div><div class="welcome-eyebrow">برای یک آدم دوست‌داشتنی</div><h1 id="welcomeTitle">یک شب معمولی نیست…<em>یک سورپرایز از ته دل است</em></h1><p>خاله روزینای عزیز، این چند لحظه را با لبخند شروع کنید؛ یک یادگاری کوچک پر از مهر، خاطره و آرزوهای قشنگ برای شما آماده کرده‌ام.</p><div class="welcome-divider">❦</div><button class="welcome-enter" id="welcomeEnter" type="button">✦　پردهٔ سورپرایز را کنار بزنید　←</button><button class="welcome-skip" id="welcomeSkip" type="button">ورود آرام به یادگاری</button><div class="welcome-foot">MADE WITH LOVE · FOR ROZINA</div></div></div><noscript><style>.welcome-experience{display:none!important}body{overflow:auto!important}</style></noscript>
 <canvas id="seedCanvas" class="seed-canvas" aria-hidden="true"></canvas>
 <div class="progress"><span id="progressFill"></span></div>
 <div class="wrap">
@@ -335,6 +358,16 @@ body.welcome-locked .wrap,body.welcome-locked .progress{filter:blur(7px);transfo
 </svg><div class="cake-caption"><span>برای شیرین‌ترین لحظه‌ها</span><strong>یک آرزو کنید… شمع‌ها روشن‌اند ✨</strong></div></div><div class="floating one"><strong>یلدایی گرم</strong>پر از آرامش و لبخند</div><div class="floating two"><strong>با مهر فراوان</strong>از طرف من برای شما ✨</div></div><div class="hero-foot">A LITTLE GIFT · MADE WITH LOVE</div>
 </section>
 <div class="section-label"><span>01</span> چند کلمه از دل</div>
+<section class="memory-journey reveal" id="memoryJourney" aria-label="مسیر یادگاری">
+ <div class="journey-heading"><span class="journey-kicker">A LITTLE JOURNEY</span><h2>چهار ایستگاه، یک عالمه مهر</h2><p>هر گوشهٔ این یادگاری، یک حس قشنگ را برایتان کنار گذاشته‌ام.</p></div>
+ <div class="journey-grid">
+  <a class="journey-card" href="#thanks"><span class="journey-number">01</span><span class="journey-icon">♡</span><strong>از دل و جان</strong><small>یک تشکر صمیمانه</small><i>←</i></a>
+  <a class="journey-card" href="#hafez"><span class="journey-number">02</span><span class="journey-icon">۞</span><strong>فال و روشنایی</strong><small>لحظه‌ای برای نیت خوب</small><i>←</i></a>
+  <a class="journey-card" href="#birthday"><span class="journey-number">03</span><span class="journey-icon">✧</span><strong>جشن و لبخند</strong><small>کیک، شمع و آرزو</small><i>←</i></a>
+  <a class="journey-card" href="#giftframe"><span class="journey-number">04</span><span class="journey-icon">❦</span><strong>هدیهٔ آخر</strong><small>یک قاب از ته دل</small><i>←</i></a>
+ </div>
+ <button class="journey-spark" id="journeySpark" type="button"><span>✦</span> یک مشت شادی بپاشیم</button>
+</section>
 <main>
 <section class="panel reveal" id="thanks"><div class="panel-head"><span class="panel-symbol">🌷</span><div><small>حرفی از دل</small><h2>یک تشکر از صمیم قلب</h2></div></div><div class="message" id="thanksText">خاله روزینا عزیز، ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید. حرف‌هایتان برای من انگیزه‌ای شد تا بیشتر تلاش کنم و چیزهای تازه بسازم.</div><div class="controls"><button class="btn primary" data-action="copy" data-target="thanksText">کپی پیام تشکر</button></div></section>
 <div class="section-label"><span>02</span> یک لحظه برای لبخند</div>
@@ -420,6 +453,8 @@ const welcome=$('welcomeExperience');
 function enterWelcome(withBurst){if(!welcome||welcome.classList.contains('leaving'))return;document.body.classList.remove('welcome-locked');document.body.classList.add('welcome-open');welcome.classList.add('leaving');setTimeout(()=>welcome.remove(),950);if(withBurst)confetti();}
 $('welcomeEnter')?.addEventListener('click',()=>enterWelcome(true));
 $('welcomeSkip')?.addEventListener('click',()=>enterWelcome(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&welcome&&!welcome.classList.contains('leaving'))enterWelcome(false)});
+$('journeySpark')?.addEventListener('click',()=>{confetti();notify('یک مشت شادی و آرزوی قشنگ برای شما ✨');});
 const blow=$('blowCandles'),relight=$('relightCandles'),birthdayCake=$('birthdayCake'),birthdayResult=$('birthdayResult');
 if(blow&&birthdayCake){blow.addEventListener('click',()=>{birthdayCake.classList.add('blown');blow.hidden=true;relight.hidden=false;birthdayResult.textContent='تولدت مبارک! امیدوارم سال تازه زندگی‌تون پر از اتفاق‌های قشنگ، دل خوش و آرزوهای برآورده‌شده باشه. 🎂💗';birthdayResult.classList.add('show');confetti();});relight.addEventListener('click',()=>{birthdayCake.classList.remove('blown');blow.hidden=false;relight.hidden=true;birthdayResult.classList.remove('show');});}
 const hafezReadings=[
