@@ -452,6 +452,98 @@ body{background-image:radial-gradient(ellipse at 50% 0%,#6f20351c,transparent 42
 @media(max-width:760px){.reveal{transform:translateY(38px) scale(.98);filter:blur(4px)}.panel:hover{transform:none}.gift-frame-section{border-radius:23px}.gift-modal{padding:10px}.gift-dialog{padding:32px 18px 24px}.welcome-stars{letter-spacing:6px}}
 @media(prefers-reduced-motion:reduce){.welcome-stars,.welcome-content,.welcome-emblem,.welcome-emblem svg,.welcome-ring,.welcome-enter,.welcome-enter:after,.welcome-experience.leaving,.welcome-experience.leaving .welcome-content,.hero:before,.hero-copy,.celebration-stage,.cake-scene,.pomegranate-orbit,.orbit-seed,.panel h2,.gift-frame-section:before,.gift-frame-section:after,.gift-frame-icon,.gift-frame-button,.gift-frame-button:after,.gift-frame-quote,.gift-modal.open .gift-dialog,.gift-box,.gift-box.opened,.gift-box.opened:after,.gift-heart,.confetti,.end-flower{animation:none!important}.reveal{opacity:1;transform:none;filter:none;transition:none}.panel,.journey-card,.gift-frame-section,.birthday-stage{transition:none!important}}
 
+
+/* GRAND MOTION REDESIGN — high-visibility cinematic layer */
+:root{--grand-ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42%),radial-gradient(ellipse at 4% 55%,#e0ad6420,transparent 30%),radial-gradient(ellipse at 96% 82%,#a83a5420,transparent 34%)}
+.welcome-experience{overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#8d2948 0%,#3b1428 42%,#100912 100%)}
+.welcome-veil{background:radial-gradient(circle at 50% 45%,#e55d792e,transparent 38%),radial-gradient(circle at 12% 85%,#f0c77b25,transparent 28%);animation:grandVeil 7s ease-in-out infinite alternate}
+.welcome-grain{opacity:.24}
+.welcome-stars{position:absolute;inset:8% -10%;font-size:clamp(22px,5vw,46px);color:#f7dca8;display:flex;align-items:flex-start;justify-content:space-around;animation:grandStars 14s linear infinite}
+.welcome-content.lockscreen-content{animation:grandLockEnter 1.4s var(--grand-ease) both}
+.lockscreen-clock{animation:clockReveal 1.2s .18s var(--grand-ease) both}
+.lockscreen-notice{animation:noticeReveal 1s .45s var(--grand-ease) both;box-shadow:0 20px 70px #08030a88,0 0 35px #f0c77b20}
+.welcome-emblem{animation:grandPomRise 1.5s .55s var(--grand-ease) both}
+.welcome-emblem svg{filter:drop-shadow(0 25px 35px #09030caa) drop-shadow(0 0 22px #ef6c8255);animation:grandPomFloat 4s ease-in-out infinite}
+.welcome-ring{animation:grandRing 7s linear infinite}
+.welcome-ring:before,.welcome-ring:after{animation:starTwinkle 1.8s ease-in-out infinite alternate}
+.welcome-enter{animation:grandButtonPulse 2.2s ease-in-out infinite;box-shadow:0 12px 40px #d45a7144;transform:translateZ(0)}
+.welcome-enter:before{content:"";position:absolute;inset:-3px;border:1px solid #f4d8a4aa;border-radius:inherit;animation:buttonHalo 2.2s ease-out infinite}
+.welcome-enter:after{content:"";position:absolute;top:-80%;bottom:-80%;left:-45%;width:30%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#fff8d8bb,transparent);animation:grandSweep 3s ease-in-out infinite}
+.welcome-experience.leaving{animation:grandUnlock .95s var(--grand-ease) forwards}
+.welcome-experience.leaving .lockscreen-content{animation:lockFly .85s var(--grand-ease) forwards}
+.hero{isolation:isolate}
+.hero:before{animation:heroGlowMove 8s ease-in-out infinite alternate}
+.hero-copy{animation:heroCopyEnter 1s .15s var(--grand-ease) both}
+.hero h1 em{text-shadow:0 0 32px #d74d6d66}
+.hero-art{perspective:1000px;min-height:440px}
+.celebration-stage{animation:stageEnter 1.4s .2s var(--grand-ease) both;filter:drop-shadow(0 25px 40px #05020788)}
+.cake-scene{transform-origin:50% 85%;animation:grandCakeFloat 4.2s ease-in-out infinite,grandCakeGlow 5s ease-in-out infinite}
+.candles .flame{filter:drop-shadow(0 0 10px #ffbd51) drop-shadow(0 0 20px #ff8e36)}
+.pomegranate-orbit{animation:grandOrbit 24s linear infinite}
+.orbit-seed{filter:drop-shadow(0 0 10px #f0b96e);animation:seedOrbitPulse 2.5s ease-in-out infinite alternate}
+.orbit-seed:nth-child(2n){animation-delay:-.8s}.orbit-seed:nth-child(3n){animation-delay:-1.6s}
+.floating{animation:floatTag 5s ease-in-out infinite}.floating.two{animation-delay:-2.5s}
+.reveal{opacity:0;transform:translateY(70px) scale(.94) rotateX(8deg);filter:blur(8px);transition:opacity 1s var(--grand-ease),transform 1.1s var(--grand-ease),filter 1s ease;transform-origin:50% 100%}
+.reveal.in{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0)}
+.panel,.gift-frame-section,.journey-card,.birthday-stage{transition:transform .65s var(--grand-ease),box-shadow .65s ease,border-color .45s ease}
+.panel:hover{transform:translateY(-9px) scale(1.012);box-shadow:0 28px 65px #05020799,0 0 35px #d64d6c16}
+.journey-card{overflow:hidden;position:relative}.journey-card:after{content:"";position:absolute;inset:-70% auto -70% -60%;width:40%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#fff2d433,transparent);transition:left .8s var(--grand-ease);pointer-events:none}.journey-card:hover:after{left:130%}
+.journey-icon{display:inline-block;animation:iconBreathe 3s ease-in-out infinite}
+.gift-frame-section{box-shadow:0 28px 80px #08040b88,inset 0 0 45px #e8c99a0b,0 0 0 1px #e8c99a12}
+.gift-frame-section:before{animation:frameBreath 4s ease-in-out infinite alternate}
+.gift-frame-section:after{animation:innerFrame 6s ease-in-out infinite}
+.gift-frame-icon{animation:frameIconFloat 3.8s ease-in-out infinite,frameIconGlow 2.8s ease-in-out infinite}
+.gift-frame-icon svg{filter:drop-shadow(0 0 13px #e34e6c77)}
+.gift-frame-quote{animation:quoteLift 5s ease-in-out infinite}
+.gift-frame-button{animation:grandButtonPulse 2.4s ease-in-out infinite;position:relative;overflow:hidden}
+.gift-modal.open .gift-backdrop{animation:backdropBloom .55s ease both}
+.gift-modal.open .gift-dialog{animation:dialogGrand .75s var(--grand-ease) both}
+.gift-box{animation:boxHover 2.6s ease-in-out infinite;filter:drop-shadow(0 20px 25px #0009) drop-shadow(0 0 18px #d64d6c33)}
+.gift-box.opened{animation:boxLaunch .75s var(--grand-ease)}
+.gift-box.opened .gift-lid{transform:translate(-42px,-92px) rotate(-36deg)}
+.gift-message:not([hidden]){animation:messageReveal .8s var(--grand-ease) both}
+.gift-heart{display:block;animation:heartGrand 1.5s ease-in-out infinite}
+.confetti{z-index:120}
+.end-flower{display:inline-block;animation:flowerSpin 18s linear infinite,flowerBob 3s ease-in-out infinite}
+@keyframes grandVeil{to{filter:saturate(1.45) brightness(1.15)}}
+@keyframes grandStars{to{transform:translate3d(-5%,18px,0) rotate(4deg)}}
+@keyframes grandLockEnter{from{opacity:0;transform:translateY(55px) scale(.92);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes clockReveal{from{opacity:0;transform:translateY(-35px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes noticeReveal{from{opacity:0;transform:translateY(25px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes grandPomRise{from{opacity:0;transform:translateY(65px) scale(.45) rotate(-28deg)}to{opacity:1;transform:none}}
+@keyframes grandPomFloat{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}50%{transform:translateY(-17px) rotate(4deg) scale(1.055)}}
+@keyframes grandRing{to{transform:rotate(360deg)}}
+@keyframes starTwinkle{to{opacity:.25;transform:scale(.6) rotate(45deg)}}
+@keyframes grandButtonPulse{0%,100%{box-shadow:0 12px 35px #d45a7133}50%{box-shadow:0 14px 48px #f0c77b66,0 0 0 9px #f0c77b0e}}
+@keyframes buttonHalo{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.2);opacity:0}}
+@keyframes grandSweep{0%,40%{left:-45%}75%,100%{left:130%}}
+@keyframes grandUnlock{to{opacity:0;filter:blur(22px);transform:scale(1.1)}}
+@keyframes lockFly{to{opacity:0;transform:translateY(-65px) scale(1.08);filter:blur(14px)}}
+@keyframes heroGlowMove{to{filter:brightness(1.22) saturate(1.3);transform:scale(1.015)}}
+@keyframes heroCopyEnter{from{opacity:0;transform:translateX(45px);filter:blur(9px)}to{opacity:1;transform:none;filter:none}}
+@keyframes stageEnter{from{opacity:0;transform:translateY(55px) scale(.76) rotateY(-12deg);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes grandCakeFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-14px) rotate(.7deg)}}
+@keyframes grandCakeGlow{50%{filter:drop-shadow(0 20px 38px #cf486c88)}}
+@keyframes grandOrbit{to{transform:rotate(360deg)}}
+@keyframes seedOrbitPulse{to{opacity:1;transform:scale(1.65)}}
+@keyframes floatTag{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes iconBreathe{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(5deg)}}
+@keyframes frameBreath{to{box-shadow:inset 0 0 55px #e8c99a2b,0 0 34px #d64d6c35}}
+@keyframes innerFrame{50%{inset:13px;opacity:.85}}
+@keyframes frameIconGlow{50%{box-shadow:0 0 35px #d94d6c66,inset 0 0 25px #e8c99a22}}
+@keyframes quoteLift{50%{transform:translateY(-7px)}}
+@keyframes backdropBloom{from{backdrop-filter:blur(0);background:#09050b00}to{backdrop-filter:blur(14px);background:#09050bdc}}
+@keyframes dialogGrand{from{opacity:0;transform:translateY(65px) scale(.78) rotateX(16deg);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+@keyframes boxHover{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes boxLaunch{25%{transform:translateY(-28px) scale(1.16) rotate(-7deg)}65%{transform:translateY(6px) scale(.94)}100%{transform:none}}
+@keyframes messageReveal{from{opacity:0;transform:translateY(35px) scale(.9);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes heartGrand{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.13)}}
+@keyframes flowerSpin{to{rotate:360deg}}
+@media(max-width:760px){.hero-art{min-height:300px}.celebration-stage{width:min(420px,100%)}.reveal{transform:translateY(45px) scale(.97);filter:blur(5px)}.panel:hover,.journey-card:hover{transform:none}.gift-frame-section{border-radius:24px}.welcome-stars{font-size:24px}.gift-dialog{padding:30px 18px}}
+@media(prefers-reduced-motion:reduce){.welcome-veil,.welcome-stars,.welcome-content,.lockscreen-clock,.lockscreen-notice,.welcome-emblem,.welcome-emblem svg,.welcome-ring,.welcome-ring:before,.welcome-ring:after,.welcome-enter,.welcome-enter:before,.welcome-enter:after,.welcome-experience.leaving,.welcome-experience.leaving .lockscreen-content,.hero:before,.hero-copy,.celebration-stage,.cake-scene,.candles .flame,.pomegranate-orbit,.orbit-seed,.floating,.journey-icon,.journey-card:after,.gift-frame-section:before,.gift-frame-section:after,.gift-frame-icon,.gift-frame-button,.gift-modal.open .gift-backdrop,.gift-modal.open .gift-dialog,.gift-box,.gift-box.opened,.gift-message:not([hidden]),.gift-heart,.end-flower{animation:none!important}.reveal{opacity:1;transform:none;filter:none;transition:none}.panel,.gift-frame-section,.journey-card,.birthday-stage{transition:none!important}}
+
 </style>
 </head>
 <body class="welcome-locked">
@@ -643,6 +735,29 @@ document.querySelectorAll('[data-gift-open]').forEach(el=>el.addEventListener('c
 giftBox?.addEventListener('click',()=>visualBurst(innerWidth/2,innerHeight*.46,85));
 $('journeySpark')?.addEventListener('click',()=>visualBurst(innerWidth/2,innerHeight*.55,55));
 document.querySelectorAll('.panel,.gift-frame-section,.journey-card').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms'});
+
+
+/* Visible celebration bursts tied to real page controls */
+function grandBurst(x,y,n=70){
+ const palette=['#f8dca8','#e85b78','#fff0d4','#b82f50','#e5a65f','#ffffff'];
+ const frag=document.createDocumentFragment();
+ for(let i=0;i<n;i++){
+  const p=document.createElement('i'),a=(Math.PI*2*i/n)+(Math.random()-.5)*.24,d=70+Math.random()*230;
+  p.className='grand-burst-particle';
+  p.style.cssText='left:'+x+'px;top:'+y+'px;background:'+palette[i%palette.length]+';--dx:'+Math.cos(a)*d+'px;--dy:'+Math.sin(a)*d+'px;--rot:'+(Math.random()*720-360)+'deg;animation-delay:'+(Math.random()*.18)+'s;width:'+(3+Math.random()*6)+'px;height:'+(4+Math.random()*8)+'px';
+  frag.append(p);setTimeout(()=>p.remove(),1650);
+ }
+ document.body.append(frag);
+}
+const grandStyle=document.createElement('style');
+grandStyle.textContent='.grand-burst-particle{position:fixed;z-index:140;pointer-events:none;border-radius:2px;box-shadow:0 0 12px #f8dca8;animation:grandParticleFly 1.35s cubic-bezier(.12,.75,.22,1) forwards}@keyframes grandParticleFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.05) rotate(var(--rot))}}';
+document.head.append(grandStyle);
+$('welcomeEnter')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.54,110));
+$('giftBox')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.46,125));
+document.querySelectorAll('[data-gift-open]').forEach(el=>el.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.55,65)));
+$('blowCandles')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.5,90));
+$('journeySpark')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.5,85));
+$('openSurprise')?.addEventListener('click',()=>grandBurst(innerWidth/2,innerHeight*.56,60));
 
 })();
 </script>
