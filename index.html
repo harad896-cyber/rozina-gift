@@ -98,6 +98,25 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
 .hero:before{animation:heroGlow 9s ease-in-out infinite alternate}
 @keyframes heroGlow{from{filter:hue-rotate(-5deg);box-shadow:0 35px 90px #0005,0 0 35px #a92d4b10}to{filter:hue-rotate(8deg);box-shadow:0 35px 90px #0005,0 0 65px #d5a45a1c}}
 @media(prefers-reduced-motion:reduce){.hero:before{animation:none}}
+
+/* Cinematic pomegranate celebration upgrade */
+.hero-art{isolation:isolate;overflow:visible}
+.celebration-stage{z-index:2}
+.pomegranate-orbit{position:absolute;z-index:1;inset:2% -7% 0;pointer-events:none;display:grid;place-items:center}
+.pomegranate-orbit:before,.pomegranate-orbit:after{content:"";position:absolute;width:82%;aspect-ratio:1;border:1px solid #e8c99a38;border-radius:50%;box-shadow:0 0 34px #d94b6720,inset 0 0 34px #d94b6710;animation:orbitPulse 5s ease-in-out infinite}
+.pomegranate-orbit:after{width:66%;border-style:dashed;border-color:#f0c98b55;animation:orbitSpin 34s linear infinite}
+.orbit-seed{position:absolute;width:clamp(10px,1.5vw,17px);height:clamp(15px,2.1vw,23px);border-radius:80% 18% 80% 18%;background:linear-gradient(145deg,#ffb0a2 0%,#e74c69 38%,#8d1739 100%);box-shadow:0 0 18px #ef577577,0 0 4px #ffe0bb;animation:seedOrbit 5s ease-in-out infinite}
+.orbit-seed:nth-child(1){top:9%;left:23%;animation-delay:-.4s}.orbit-seed:nth-child(2){top:26%;right:7%;transform:rotate(45deg);animation-delay:-1.2s}.orbit-seed:nth-child(3){bottom:13%;right:18%;animation-delay:-2.1s}.orbit-seed:nth-child(4){bottom:22%;left:5%;animation-delay:-3s}.orbit-seed:nth-child(5){top:4%;right:37%;animation-delay:-3.8s}
+.orbit-seed:nth-child(6){bottom:5%;left:42%;width:11px;height:16px;animation-delay:-2.7s}
+@keyframes orbitPulse{0%,100%{transform:scale(.96);opacity:.35}50%{transform:scale(1.04);opacity:.8}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes seedOrbit{0%,100%{translate:0 8px;rotate:-18deg;filter:brightness(.85)}50%{translate:0 -17px;rotate:25deg;filter:brightness(1.35)}}
+.hero-art:after{content:"";position:absolute;z-index:0;width:78%;height:68%;left:11%;top:15%;border-radius:50%;background:radial-gradient(ellipse,#c52e5530 0%,#b22c4b14 38%,transparent 72%);filter:blur(16px);animation:fruitAura 6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes fruitAura{from{transform:scale(.86);opacity:.5}to{transform:scale(1.13);opacity:1}}
+.seed-canvas{opacity:1;mix-blend-mode:screen}
+@media(max-width:760px){.pomegranate-orbit{inset:0 -3%}.pomegranate-orbit:before{width:91%}.pomegranate-orbit:after{width:75%}}
+@media(prefers-reduced-motion:reduce){.pomegranate-orbit:before,.pomegranate-orbit:after,.orbit-seed,.hero-art:after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -116,7 +135,7 @@ body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;backg
   <p>بعضی مهربانی‌ها در خاطر آدم می‌مانند. این صفحه را با احترام و از ته دل آماده کرده‌ام تا گوشه‌ای از قدردانی‌ام را به شما تقدیم کنم.</p>
   <div class="hero-actions"><a class="btn primary" href="#thanks">مشاهده یادگاری من <span>←</span></a><button class="btn gold" type="button" data-gift-open>🎁 باز کردن هدیه</button><button class="btn" type="button" data-action="share">↗ فرستادن این صفحه</button></div>
  </div>
- <div class="hero-art"><div class="celebration-stage">
+ <div class="hero-art"><div class="pomegranate-orbit" aria-hidden="true"><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i><i class="orbit-seed"></i></div><div class="celebration-stage">
 <svg class="cake-scene" viewBox="0 0 560 440" role="img" aria-label="کیک یلدایی با سه شمع روشن و انار">
 <defs><linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1d9"/><stop offset="1" stop-color="#b77c60"/></linearGradient><linearGradient id="berry" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f27c89"/><stop offset=".5" stop-color="#a92b4b"/><stop offset="1" stop-color="#501326"/></linearGradient><radialGradient id="ruby"><stop stop-color="#ffd4b5"/><stop offset=".4" stop-color="#ee5269"/><stop offset="1" stop-color="#740d29"/></radialGradient></defs>
 <ellipse cx="280" cy="390" rx="220" ry="25" fill="#050207" opacity=".6"/>
@@ -156,18 +175,20 @@ if(seedCanvas){
   const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let w=0,h=0,dpr=1,raf=0,last=0,burstClock=0;
   const seeds=[];
+  let pointerBurstAt=0;
   const palette=['#e95d78','#b72d4b','#f2bd78','#f7d8a5','#d94b67'];
   function resizeSeeds(){dpr=Math.min(window.devicePixelRatio||1,1.6);w=innerWidth;h=innerHeight;seedCanvas.width=Math.round(w*dpr);seedCanvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
   function makeSeed(x,y,vx,vy,size,color,life=1){return{x,y,vx,vy,size,color,life,spin:Math.random()*6.28,turn:(Math.random()-.5)*.045,twinkle:Math.random()*6.28}}
   function seedBurst(x,y,count){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,s= .35+Math.random()*1.7;seeds.push(makeSeed(x,y,Math.cos(a)*s,Math.sin(a)*s-0.25,2+Math.random()*4,palette[Math.floor(Math.random()*palette.length)],.8+Math.random()*.7))}}
   function drawSeed(p){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.spin);ctx.globalAlpha=Math.min(1,p.life)*(.72+.28*Math.sin(p.twinkle));ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.fillStyle=p.color;ctx.beginPath();ctx.moveTo(0,-p.size*1.35);ctx.bezierCurveTo(p.size*1.1,-p.size*.55,p.size*.95,p.size*.65,0,p.size);ctx.bezierCurveTo(-p.size*.95,p.size*.65,-p.size*1.1,-p.size*.55,0,-p.size*1.35);ctx.fill();ctx.fillStyle='#ffe2c4';ctx.globalAlpha*=.55;ctx.beginPath();ctx.ellipse(-p.size*.22,-p.size*.25,p.size*.18,p.size*.42,-.45,0,Math.PI*2);ctx.fill();ctx.restore()}
   function frame(t){if(document.hidden){raf=0;return}const dt=Math.min((t-last)/16.67||1,2);last=t;ctx.clearRect(0,0,w,h);burstClock+=dt;
-   if(seeds.length<46&&Math.random()<.12)seeds.push(makeSeed(Math.random()*w,h+12, (Math.random()-.5)*.35,-(.25+Math.random()*.7),2+Math.random()*3,palette[Math.floor(Math.random()*palette.length)],1.2));
-   if(burstClock>210){burstClock=0;seedBurst(Math.random()<.5?18:w-18,h*(.2+Math.random()*.55),8)}
-   for(let i=seeds.length-1;i>=0;i--){const p=seeds[i];p.x+=p.vx*dt+Math.sin(t*.0006+p.twinkle)*.12*dt;p.y+=p.vy*dt;p.spin+=p.turn*dt;p.life-=.0009*dt;if(p.life<=0||p.y<-30||p.x<-30||p.x>w+30){seeds.splice(i,1);continue}drawSeed(p)}
+   if(seeds.length<115&&Math.random()<.24)seeds.push(makeSeed(Math.random()*w,h+12,(Math.random()-.5)*.8,-(.45+Math.random()*1.25),3+Math.random()*5,palette[Math.floor(Math.random()*palette.length)],1.4));
+   if(burstClock>105){burstClock=0;seedBurst(Math.random()<.5?24:w-24,h*(.18+Math.random()*.58),18)}
+   for(let i=seeds.length-1;i>=0;i--){const p=seeds[i];p.x+=p.vx*dt+Math.sin(t*.0006+p.twinkle)*.12*dt;p.y+=p.vy*dt;p.spin+=p.turn*dt;p.life-=.00135*dt;if(p.life<=0||p.y<-30||p.x<-30||p.x>w+30){seeds.splice(i,1);continue}drawSeed(p)}
    if(!reduceMotion)raf=requestAnimationFrame(frame);
   }
-  resizeSeeds();seedBurst(w*.08,h*.78,12);seedBurst(w*.92,h*.22,10);frame(0);
+  resizeSeeds();seedBurst(w*.08,h*.78,24);seedBurst(w*.92,h*.22,24);seedBurst(w*.5,h*.13,16);frame(0);
+  seedCanvas.addEventListener('pointerdown',e=>{if(reduceMotion)return;seedBurst(e.clientX,e.clientY,30);});
   addEventListener('resize',resizeSeeds,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else if(!reduceMotion&&!raf){last=0;raf=requestAnimationFrame(frame)}});
   if(!reduceMotion&&!raf)raf=requestAnimationFrame(frame);
