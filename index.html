@@ -276,9 +276,36 @@ body:before{z-index:-1;background:radial-gradient(ellipse at 8% 30%,#a7355120,tr
 }
 @media(prefers-reduced-motion:reduce){.yalda-art,.cake-scene,.hero:before{animation:none!important}}
 
+/* Cinematic first impression */
+html{scroll-padding-top:112px}body.welcome-locked{overflow:hidden}
+.welcome-experience{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;padding:22px;background:#170b14;color:#fff4e8;opacity:1;visibility:visible;transition:opacity .9s,visibility .9s}
+.welcome-experience.leaving{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-veil{position:absolute;inset:-20%;background:radial-gradient(ellipse at 50% 42%,#9c294b77,transparent 58%),radial-gradient(ellipse at 12% 90%,#d49c4c20,transparent 36%),linear-gradient(145deg,#160b14,#291322 55%,#130a12);animation:welcomeBreath 8s ease-in-out infinite alternate}
+.welcome-veil:before,.welcome-veil:after{content:"";position:absolute;inset:9%;border:1px solid #e8c99a24;border-radius:48% 52% 46% 54%;transform:rotate(-18deg);box-shadow:0 0 80px #bd3b5b16,inset 0 0 70px #e8c99a08}.welcome-veil:after{inset:14%;transform:rotate(21deg);border-color:#e8c99a12}
+.welcome-grain{position:absolute;inset:0;opacity:.11;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.welcome-content{width:min(650px,100%);position:relative;text-align:center;padding:clamp(20px,4vw,42px) 18px;animation:welcomeRise 1.1s cubic-bezier(.2,.8,.2,1) both}
+.welcome-overline{color:#e8c99a;font:10px Georgia,serif;letter-spacing:2.5px}
+.welcome-emblem{width:clamp(145px,26vw,195px);aspect-ratio:1;margin:18px auto 13px;position:relative;display:grid;place-items:center}
+.welcome-emblem svg{width:76%;position:relative;z-index:2;filter:drop-shadow(0 18px 22px #08030acc);animation:welcomeFruit 5s ease-in-out infinite}
+.welcome-ring{position:absolute;inset:7%;border:1px solid #e8c99a70;border-radius:50%;box-shadow:0 0 0 12px #e8c99a0b,0 0 65px #d4486838,inset 0 0 35px #d4486817;animation:welcomeRing 13s linear infinite}
+.welcome-ring:before,.welcome-ring:after{content:"✧";position:absolute;color:#f2d6a5;font-size:19px;top:3%;left:18%}.welcome-ring:after{top:auto;left:auto;right:9%;bottom:13%;font-size:13px}
+.welcome-orbit-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#f5d69c;box-shadow:0 0 16px #f5d69c;z-index:3}.welcome-orbit-dot.d1{top:12%;right:12%}.welcome-orbit-dot.d2{bottom:17%;left:8%;width:5px;height:5px}
+.welcome-eyebrow{color:#e8c99a;font-size:12px;margin:6px 0}.welcome-content h1{font-size:clamp(28px,5.5vw,48px);line-height:1.65;margin:5px 0 9px;font-weight:900;letter-spacing:-1px}.welcome-content h1 em{display:block;color:#f0b0b5;font-style:normal;text-shadow:0 0 32px #d34b6b42}
+.welcome-content>p{max-width:470px;margin:0 auto;color:#d9c4cb;font-size:13px;line-height:2.4}
+.welcome-divider{color:#e8c99a;margin:15px auto 18px}.welcome-enter{display:block;width:min(330px,100%);margin:0 auto;border:1px solid #f3d9a77a;border-radius:50px;padding:15px 20px;background:linear-gradient(110deg,#c44e69,#7b2948);color:#fff7eb;font-weight:800;font-size:13px;box-shadow:0 12px 38px #a82d4c55,inset 0 1px #ffffff45;transition:transform .25s,box-shadow .25s}.welcome-enter:hover{transform:translateY(-3px);box-shadow:0 18px 48px #a82d4c77}
+.welcome-skip{display:block;margin:11px auto 0;border:0;background:transparent;color:#c5aeb8;font-size:11px;padding:8px 14px}.welcome-skip:hover{color:#f3d9a7}
+.welcome-foot{margin-top:22px;color:#9e7f8e;font:9px Georgia,serif;letter-spacing:2.4px}
+@keyframes welcomeBreath{to{transform:scale(1.08);filter:hue-rotate(8deg)}}@keyframes welcomeRise{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:none}}@keyframes welcomeFruit{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(3deg)}}@keyframes welcomeRing{to{transform:rotate(360deg)}}
+body.welcome-locked .wrap,body.welcome-locked .progress{filter:blur(7px);transform:scale(.985)}body.welcome-locked .seed-canvas{opacity:.12}body .wrap{transition:filter .8s,transform .8s}body.welcome-open .wrap,body.welcome-open .progress{filter:none;transform:none}
+.panel,.gift-frame-section{box-shadow:0 22px 65px #08050a55,inset 0 1px #ffffff08}.panel{scroll-margin-top:110px}.panel-head h2{line-height:1.55}.section-label{font-weight:700;letter-spacing:.4px}.navbar{border-color:#e8c99a3b}.gift-frame-section{scroll-margin-top:110px}.endnote{border-top:1px solid #e8c99a20;margin-top:30px}
+@media(max-height:760px){.welcome-emblem{width:125px;margin:7px auto}.welcome-content{padding:8px}.welcome-content h1{font-size:clamp(24px,5vw,36px)}.welcome-content>p{font-size:11px}.welcome-foot{margin-top:10px}}
+@media(max-width:420px){.welcome-content{padding:12px 5px}.welcome-content h1{font-size:28px}.welcome-content>p{font-size:12px}.welcome-emblem{width:140px}}
+@media(max-width:760px){.panel{scroll-margin-top:85px}.navbar{box-shadow:0 8px 28px #0006}}
+@media(prefers-reduced-motion:reduce){.welcome-veil,.welcome-emblem svg,.welcome-ring,.welcome-content{animation:none!important}.welcome-experience,.welcome-enter{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="welcome-locked">
+<div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-veil"></div><div class="welcome-grain"></div><div class="welcome-stars" aria-hidden="true">✦　✧　✦　✧　✦</div><div class="welcome-content"><div class="welcome-overline">A LITTLE MOMENT OF LOVE</div><div class="welcome-emblem"><div class="welcome-ring"></div><svg viewBox="0 0 180 190"><defs><linearGradient id="welcomePom" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb5a2"/><stop offset=".42" stop-color="#df3659"/><stop offset="1" stop-color="#74122f"/></linearGradient></defs><path d="M75 40 61 12l27 17 20-24 3 35 29-13-19 35" fill="#758d55" stroke="#e8c99a" stroke-width="4"/><path d="M39 69Q18 47 43 39q23-13 47 3 23-17 48-2 29 7 15 38 19 65-42 96-47 20-82-9Q-1 119 39 69Z" fill="url(#welcomePom)" stroke="#f4c18e" stroke-width="4"/><path d="M48 85q42-31 85 0v42q-43 39-85 0Z" fill="#ffe9cf" stroke="#a51c40" stroke-width="3"/><g fill="#c51f48"><ellipse cx="65" cy="91" rx="8" ry="12"/><ellipse cx="91" cy="83" rx="8" ry="12"/><ellipse cx="116" cy="94" rx="8" ry="12"/><ellipse cx="72" cy="119" rx="8" ry="12"/><ellipse cx="99" cy="117" rx="8" ry="12"/><ellipse cx="123" cy="120" rx="7" ry="10"/></g></svg><span class="welcome-orbit-dot d1"></span><span class="welcome-orbit-dot d2"></span></div><div class="welcome-eyebrow">برای یک آدم دوست‌داشتنی</div><h1 id="welcomeTitle">یک شب معمولی نیست…<em>یک سورپرایز از ته دل است</em></h1><p>خاله روزینای عزیز، این چند لحظه را با لبخند شروع کنید؛ یک یادگاری کوچک پر از مهر، خاطره و آرزوهای قشنگ برای شما آماده کرده‌ام.</p><div class="welcome-divider">❦</div><button class="welcome-enter" id="welcomeEnter" type="button">✦　پردهٔ سورپرایز را کنار بزنید　←</button><button class="welcome-skip" id="welcomeSkip" type="button">ورود آرام به یادگاری</button><div class="welcome-foot">MADE WITH LOVE · FOR ROZINA</div></div></div><noscript><style>.welcome-experience{display:none!important}</style></noscript>
 <canvas id="seedCanvas" class="seed-canvas" aria-hidden="true"></canvas>
 <div class="progress"><span id="progressFill"></span></div>
 <div class="wrap">
@@ -389,6 +416,10 @@ if(seedCanvas){
  }
 }
 const $=id=>document.getElementById(id);let toastTimer,audioCtx=null,musicTimer=null,noteIndex=0,lastSurprise='';
+const welcome=$('welcomeExperience');
+function enterWelcome(withBurst){if(!welcome||welcome.classList.contains('leaving'))return;document.body.classList.remove('welcome-locked');document.body.classList.add('welcome-open');welcome.classList.add('leaving');setTimeout(()=>welcome.remove(),950);if(withBurst)confetti();}
+$('welcomeEnter')?.addEventListener('click',()=>enterWelcome(true));
+$('welcomeSkip')?.addEventListener('click',()=>enterWelcome(false));
 const blow=$('blowCandles'),relight=$('relightCandles'),birthdayCake=$('birthdayCake'),birthdayResult=$('birthdayResult');
 if(blow&&birthdayCake){blow.addEventListener('click',()=>{birthdayCake.classList.add('blown');blow.hidden=true;relight.hidden=false;birthdayResult.textContent='تولدت مبارک! امیدوارم سال تازه زندگی‌تون پر از اتفاق‌های قشنگ، دل خوش و آرزوهای برآورده‌شده باشه. 🎂💗';birthdayResult.classList.add('show');confetti();});relight.addEventListener('click',()=>{birthdayCake.classList.remove('blown');blow.hidden=false;relight.hidden=true;birthdayResult.classList.remove('show');});}
 const hafezReadings=[
