@@ -1,3 +1,78 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>برای خاله روزینا</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 15% 15%,#63265f 0,transparent 35%),radial-gradient(circle at 85% 80%,#243c77 0,transparent 38%),linear-gradient(135deg,#100d25,#17132e 55%,#090f25);display:grid;place-items:center;padding:24px;overflow-x:hidden}.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffffaa 1px,transparent 1px),radial-gradient(#e9a7d9aa 1px,transparent 1px);background-size:83px 83px,127px 127px;background-position:0 0,30px 45px;opacity:.35}.wrap{width:min(680px,100%);position:relative}.top{text-align:center;margin-bottom:18px}.tag{color:#f4b8df;font-size:13px;letter-spacing:1px}.top h1{font-size:clamp(28px,6vw,43px);margin:12px 0 8px}.top p{color:#d8cce8;margin:0}.panel{background:#ffffff12;border:1px solid #ffffff27;border-radius:26px;padding:22px;backdrop-filter:blur(16px);box-shadow:0 20px 70px #0006}.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}.nav button{border:1px solid #ffffff2b;background:#ffffff0d;color:#fff;border-radius:30px;padding:10px 16px;font-size:14px}.nav button.active{background:linear-gradient(120deg,#b64d91,#7456c9);border-color:transparent}.content{text-align:center;min-height:210px;display:grid;align-content:center;gap:14px}.heart{font-size:36px}.content h2{margin:0;font-size:23px}.content p{line-height:2;color:#e5dced;margin:0 auto;max-width:500px;font-size:15px}.cta{justify-self:center;border:0;border-radius:24px;padding:11px 22px;color:white;background:linear-gradient(120deg,#c44e91,#7657c9);font-size:14px}.foot{text-align:center;color:#a99bbd;font-size:12px;margin-top:16px}.y{color:#f3c4a0}
-</style><body><div class="stars"></div><main class="wrap"><header class="top"><div class="tag">یک هدیه کوچک، از ته دل</div><h1>برای خاله روزینا 🌹</h1><p>چند کلمه ساده برای یک قدردانی واقعی</p></header><section class="panel"><nav class="nav"><button class="active" onclick="show('home',this)">خانه</button><button onclick="show('thanks',this)">قدردانی</button><button onclick="show('fortune',this)">فال شانسی</button><button onclick="show('wish',this)">آرزوی من</button><button onclick="show('yalda',this)">یلدا مبارک</button></nav><section class="content" id="content"><div class="heart">💗</div><h2>به این گوشه کوچک خوش آمدید</h2><p>این صفحه فقط برای گفتن یک ممنونم ساخته شده؛ برای حرف‌های خوب و راهنمایی‌هایی که فراموششان نکرده‌ام.</p><button class="cta" onclick="show('thanks',document.querySelectorAll('.nav button')[1])">دیدن پیام من</button></section></section><div class="foot">با احترام و آرزوی بهترین‌ها ✨</div></main><script>const data={home:['💗','به این گوشه کوچک خوش آمدید','این صفحه فقط برای گفتن یک ممنونم ساخته شده؛ برای حرف‌های خوب و راهنمایی‌هایی که فراموششان نکرده‌ام.'],thanks:['🌷','یک تشکر از صمیم قلب','خاله روزینا عزیز، ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید. حرف‌هایتان برای من انگیزه‌ای شد تا بیشتر تلاش کنم و چیزهای تازه بسازم.'],fortune:['✨','فال شانسی شما','امروز یک اتفاق کوچک و شیرین می‌تواند لبخند به دلتان بیاورد. به روزهای خوب امیدوار باشید.'],wish:['🌹','آرزوی من برای شما','امیدوارم دلتان آرام، لبخندتان ماندگار و مسیر زندگی‌تان پر از اتفاق‌های خوب باشد.'],yalda:['🍉','یلداتون مبارک!','امیدوارم بلندترین شب سال براتون پر از آرامش، لبخند و لحظه‌های شیرین باشه. دلتون همیشه گرم و لبتون خندون.']};function show(k,b){let d=data[k];document.getElementById('content').innerHTML=`<div class="heart">${d[0]}</div><h2 class="${k==='yalda'?'y':''}">${d[1]}</h2><p>${d[2]}</p>${k==='fortune'?'<button class="cta" onclick="show(\'fortune\',document.querySelectorAll(\'.nav button\')[2])">فال دوباره</button>':''}`;document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}</script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d25"><meta name="description" content="یک هدیه کوچک و صمیمانه برای خاله روزینا">
+<title>یک هدیه کوچک برای خاله روزینا 🌹</title>
+<style>
+:root{color-scheme:dark;--pink:#ef9bcf;--violet:#a18af5;--muted:#d8cde7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:25px 16px 30px;font-family:Tahoma,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 12% 10%,#71336b88,transparent 36%),radial-gradient(ellipse at 88% 85%,#314b8c88,transparent 40%),linear-gradient(145deg,#0d0b20,#19132f 55%,#090f23);display:flex;justify-content:center;align-items:center;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:95px 95px;opacity:.19;animation:twinkle 5s ease-in-out infinite alternate}
+body:after{background-size:137px 137px;background-position:42px 61px;opacity:.13;animation-delay:2s}
+@keyframes twinkle{to{opacity:.38}}
+.wrap{width:min(720px,100%);position:relative;z-index:1}
+.hero{text-align:center;margin:0 auto 20px}
+.eyebrow{display:inline-block;color:#ffd2eb;border:1px solid #ffffff25;background:#ffffff0b;border-radius:30px;padding:8px 15px;font-size:12px}
+h1{font-size:clamp(29px,7vw,45px);margin:14px 0 8px;letter-spacing:-1px}
+.subtitle{color:#d9cce9;font-size:14px;line-height:2;margin:0}
+.panel{border:1px solid #ffffff2c;border-radius:28px;padding:17px;background:linear-gradient(145deg,#ffffff19,#ffffff08);box-shadow:0 24px 80px #0007;backdrop-filter:blur(18px)}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.nav button,.action{font:inherit;cursor:pointer;color:#f8efff;border:1px solid #ffffff26;background:#ffffff0c;border-radius:22px;padding:10px 14px;transition:.2s}
+.nav button:hover,.action:hover{transform:translateY(-2px);background:#ffffff20}
+.nav button.active{background:linear-gradient(120deg,#b84e91,#7158c8);border-color:transparent;box-shadow:0 7px 22px #9b4d9b55}
+.content{min-height:270px;padding:25px 12px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px}
+.symbol{font-size:43px;filter:drop-shadow(0 5px 15px #f08bc866);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.content h2{font-size:clamp(21px,5vw,27px);margin:0}
+.content p{max-width:530px;color:#e5dced;line-height:2.2;font-size:15px;margin:0}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:3px}
+.action.primary{border:0;background:linear-gradient(120deg,#c44e91,#7657c9);padding:11px 20px}
+.action.subtle{background:#ffffff0a}
+.note{font-size:11px!important;color:#b9a9cc!important}
+.footer{text-align:center;color:#b6a8c8;font-size:12px;margin:16px 0 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#29203f;border:1px solid #ffffff30;color:white;padding:11px 17px;border-radius:25px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:5;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){body{padding:22px 12px}.panel{padding:12px;border-radius:23px}.nav{gap:6px}.nav button{font-size:12px;padding:9px 11px}.content{min-height:290px;padding:20px 5px}.content p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero"><span class="eyebrow">یک یادگاری کوچک، از ته دل ✨</span><h1>برای خاله روزینا <span aria-hidden="true">🌹</span></h1><p class="subtitle">چند کلمه ساده برای قدردانی از مهربانی شما</p></header>
+<section class="panel">
+<nav class="nav" aria-label="بخش‌های سایت">
+<button class="active" data-page="home">خانه</button><button data-page="thanks">قدردانی</button><button data-page="fortune">فال شانسی</button><button data-page="wish">آرزوی من</button><button data-page="yalda">یلدا مبارک</button>
+</nav>
+<section class="content" id="content" aria-live="polite">
+<div class="symbol">💗</div><h2>به هدیه کوچک من خوش آمدید</h2><p>این صفحه را با احترام و از ته دل ساختم؛ برای گفتن یک ممنونم بابت حرف‌های خوب و راهنمایی‌هایی که در خاطرم مانده‌اند.</p>
+<div class="actions"><button class="action primary" data-go="thanks">دیدن پیام من</button><button class="action subtle" id="shareHome">اشتراک‌گذاری</button></div>
+</section>
+</section>
+<p class="footer">با احترام و آرزوی روزهایی روشن و زیبا برای شما 💫</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const pages={
+home:{icon:"💗",title:"به هدیه کوچک من خوش آمدید",text:"این صفحه را با احترام و از ته دل ساختم؛ برای گفتن یک ممنونم بابت حرف‌های خوب و راهنمایی‌هایی که در خاطرم مانده‌اند.",buttons:[["دیدن پیام من","thanks","primary"],["اشتراک‌گذاری","share","subtle"]]},
+thanks:{icon:"🌷",title:"یک تشکر از صمیم قلب",text:"خاله روزینا عزیز، ممنونم که با مهربانی و صداقت راهنمایی‌ام کردید. حرف‌هایتان برای من انگیزه‌ای شد تا بیشتر تلاش کنم و چیزهای تازه بسازم.",buttons:[["کپی پیام","copy","primary"]]},
+fortune:{icon:"✨",title:"یک فال کوچک و دلنشین",text:"",buttons:[["فال تازه","again","primary"]],note:"این فال فقط برای لبخند و حال خوب است؛ آینده را پیش‌بینی نمی‌کند."},
+wish:{icon:"🌹",title:"آرزوی من برای شما",text:"امیدوارم دلتان همیشه آرام، لبخندتان ماندگار و مسیر زندگی‌تان پر از اتفاق‌های خوب و آدم‌های مهربان باشد.",buttons:[["کپی آرزو","copy","primary"]]},
+yalda:{icon:"🍉",title:"یلداتون مبارک!",text:"امیدوارم بلندترین شب سال براتون پر از آرامش، لبخند و لحظه‌های شیرین باشه. دلتون همیشه گرم و لبتون خندون.",buttons:[["کپی تبریک","copy","primary"]]}
+};
+const fortunes=["امیدوارم به‌زودی خبری خوش، دلتان را روشن کند. 🌸","گاهی قشنگ‌ترین اتفاق‌ها از یک روز معمولی شروع می‌شوند. ✨","برای شما روزهایی پر از آرامش، سلامتی و لبخند آرزو می‌کنم. 💗","یک لبخند کوچک می‌تواند آغاز یک روز فوق‌العاده باشد. 🌷","امیدتان همیشه زنده و دلتان از شادی لبریز باشد. 🌟","بهترین اتفاق‌ها گاهی آرام و بی‌خبر از راه می‌رسند. 🍀"];
+let current="home",lastFortune=-1;
+const content=document.getElementById("content"),toast=document.getElementById("toast");
+function notify(t){toast.textContent=t;toast.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.classList.remove("show"),2100)}
+function render(key){
+ current=key;const p=pages[key];let message=p.text;
+ if(key==="fortune"){let n;do{n=Math.floor(Math.random()*fortunes.length)}while(n===lastFortune);lastFortune=n;message=fortunes[n]}
+ content.innerHTML='<div class="symbol">'+p.icon+'</div><h2>'+(key==="yalda"?'<span style="color:#ffd2a8">'+p.title+'</span>':p.title)+'</h2><p>'+message+'</p><div class="actions">'+p.buttons.map(b=>'<button class="action '+b[2]+'" data-go="'+b[1]+'">'+b[0]+'</button>').join("")+'</div>'+(p.note?'<p class="note">'+p.note+'</p>':"");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+}
+async function copyCurrent(){const p=pages[current];const value=current==="fortune"?fortunes[lastFortune]:p.text;try{await navigator.clipboard.writeText(value);notify("متن کپی شد 💗")}catch(e){notify("امکان کپی خودکار نیست؛ متن را انتخاب کنید")}}
+async function share(){const url=location.href;try{if(navigator.share)await navigator.share({title:"برای خاله روزینا 🌹",text:"یک هدیه کوچک و صمیمانه",url});else{await navigator.clipboard.writeText(url);notify("لینک سایت کپی شد")}}catch(e){}}
+document.addEventListener("click",e=>{const nav=e.target.closest("[data-page]");if(nav){render(nav.dataset.page);return}const go=e.target.closest("[data-go]");if(!go)return;const action=go.dataset.go;if(pages[action])render(action);else if(action==="again")render("fortune");else if(action==="copy")copyCurrent();else if(action==="share")share()});
+document.getElementById("shareHome").addEventListener("click",share);
+</script>
+</body></html>
