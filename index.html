@@ -557,8 +557,8 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 @media(prefers-reduced-motion:reduce){.welcome-veil,.welcome-stars,.welcome-content,.lockscreen-clock,.lockscreen-notice,.welcome-emblem,.welcome-emblem svg,.welcome-ring,.welcome-ring:before,.welcome-ring:after,.welcome-enter,.welcome-enter:before,.welcome-enter:after,.welcome-experience.leaving,.welcome-experience.leaving .lockscreen-content,.hero:before,.hero-copy,.celebration-stage,.cake-scene,.candles .flame,.pomegranate-orbit,.orbit-seed,.floating,.journey-icon,.journey-card:after,.gift-frame-section:before,.gift-frame-section:after,.gift-frame-icon,.gift-frame-button,.gift-modal.open .gift-backdrop,.gift-modal.open .gift-dialog,.gift-box,.gift-box.opened,.gift-message:not([hidden]),.gift-heart,.end-flower{animation:none!important}.reveal{opacity:1;transform:none;filter:none;transition:none}.panel,.gift-frame-section,.journey-card,.birthday-stage{transition:none!important}}
 
 
-/* Compact sticky music dock: stays in the page flow and never covers controls */
-.official-music-panel{position:sticky;top:6px;z-index:90;width:max-content;max-width:calc(100% - 12px);margin:7px auto 12px;padding:7px 10px;border:1px solid #e8c99a88;border-radius:14px;background:#21131ef5;box-shadow:0 8px 24px #0007;backdrop-filter:blur(16px);pointer-events:auto}
+/* Small music card placed directly above the hero options */
+.official-music-panel{position:relative;z-index:2;display:block;width:min(360px,100%);max-width:100%;margin:12px 0 15px;padding:9px 12px;border:1px solid #e8c99a88;border-radius:14px;background:linear-gradient(135deg,#21131ef5,#3a1c2cf5);box-shadow:0 7px 20px #0005;backdrop-filter:blur(12px);pointer-events:auto}
 .official-music-head{display:flex;align-items:center;justify-content:center;gap:10px;color:#f1d6a8;font-size:11px}
 .official-music-toggle{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:inherit;padding:2px 4px;cursor:pointer;touch-action:manipulation}
 .official-music-toggle:focus-visible{outline:2px solid #f1d6a8;outline-offset:3px;border-radius:8px}
@@ -1673,9 +1673,9 @@ function startYaldaMusic(){
  musicPanel=document.createElement('section');
  musicPanel.className='official-music-panel';
  musicPanel.setAttribute('aria-label','موسیقی شب یلدا');
- musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="./assets/yalda.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">برای پخش، دکمهٔ پخش را لمس کنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>قطعهٔ بی‌کلام ایرانی · Pixabay</p></div>';
- const siteWrap=document.querySelector('.wrap');
- (siteWrap||document.body).prepend(musicPanel);
+ musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="https://www.chetor.com/wp-content/uploads/2024/12/Hamid-Hami-Yalda-320.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">برای شنیدن آهنگ، دکمهٔ پخش را بزنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>حمید حامی · آهنگ فارسی باکلام «یلدا»</p></div>';
+ const options=document.querySelector('.hero-actions');
+ if(options){options.parentNode.insertBefore(musicPanel,options)}else{document.querySelector('.wrap')?.prepend(musicPanel)}
  const audio=musicPanel.querySelector('#yaldaAudio');
  const hint=musicPanel.querySelector('#yaldaMusicHint');
  const toggle=musicPanel.querySelector('.official-music-toggle');
@@ -1688,11 +1688,11 @@ function startYaldaMusic(){
  audio.addEventListener('pause',()=>musicPanel.classList.remove('is-playing'));
  audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration)){const m=Math.floor(audio.duration/60),sec=Math.floor(audio.duration%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
  audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.currentTime)){const m=Math.floor(audio.currentTime/60),sec=Math.floor(audio.currentTime%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
- audio.addEventListener('canplay',()=>{hint.textContent='آمادهٔ پخش است؛ دکمهٔ پخش را بزنید.'});
- const tryPlay=()=>audio.play().catch(()=>{hint.textContent='برای شروع، یک‌بار صفحه یا دکمهٔ پخش را لمس کنید.'});
- tryPlay();
- document.addEventListener('pointerdown',function firstTouch(){if(audio.paused)tryPlay()},{once:true,passive:true});
- audio.addEventListener('error',()=>{hint.textContent='فایل موسیقی هنوز دریافت نشده است.';hint.classList.add('music-error')});
+ audio.addEventListener('canplay',()=>{hint.textContent='آهنگ آمادهٔ پخش است.'});
+ const tryPlay=()=>audio.play().catch(()=>{hint.textContent='برای پخش، دکمهٔ پخش را لمس کنید.'});
+ toggle.addEventListener('click',()=>{if(audio.paused){tryPlay()}});
+
+ audio.addEventListener('error',()=>{hint.textContent='اتصال آهنگ برقرار نشد؛ دوباره تلاش کنید.';hint.classList.add('music-error')});
 }
 function stopYaldaMusic(){if(musicPanel){musicPanel.querySelector('audio')?.pause();musicPanel.remove();musicPanel=null}}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',startYaldaMusic,{once:true})}else{startYaldaMusic()}
