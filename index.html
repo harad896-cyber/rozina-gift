@@ -546,6 +546,23 @@ body{background-image:radial-gradient(ellipse at 50% 8%,#a83a5428,transparent 42
 
 </style>
 
+<style id="family-detail-upgrade">
+.family-message-open{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:9px 12px;border:1px solid #e8c99a55;border-radius:999px;background:linear-gradient(110deg,#e8c99a18,#d85a7518);color:#f4d8ae;font:inherit;font-size:10px;cursor:pointer;transition:transform .25s,background .25s,border-color .25s}
+.family-message-open:hover{transform:translateY(-2px);background:#e8c99a24;border-color:#e8c99a99}
+.family-celebration-action{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:19px}
+.family-celebration-action small{color:#cdb4bd;font-size:10px;text-align:center}
+.family-message-modal{position:fixed;inset:0;z-index:1700;display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.family-message-modal.open{opacity:1;visibility:visible}
+.family-message-shade{position:absolute;inset:0;background:#09050bdc;backdrop-filter:blur(13px)}
+.family-message-card{position:relative;width:min(480px,100%);padding:30px 24px 24px;border:1px solid #e8c99a77;border-radius:25px;background:radial-gradient(ellipse at 50% 0%,#d05c702e,transparent 55%),linear-gradient(145deg,#3b2635,#20131f);box-shadow:0 32px 100px #000b;text-align:center;transform:translateY(17px) scale(.97);transition:transform .3s}
+.family-message-modal.open .family-message-card{transform:none}
+.family-message-close{position:absolute;top:11px;left:11px;width:36px;height:36px;border:1px solid #fff3;border-radius:50%;background:#ffffff0b;color:#fff;font-size:22px;cursor:pointer}
+.family-message-icon{font-size:35px;margin:2px 0 9px}
+.family-message-card h3{margin:0 0 13px;color:#ffebcb;font-size:22px}
+.family-message-card p{margin:0;color:#ead8dc;font-size:13px;line-height:2.4}
+.family-message-sign{margin-top:17px;padding-top:13px;border-top:1px solid #e8c99a33;color:#e8c99a;font-size:12px}
+@media(max-width:600px){.family-message-card{padding:27px 18px 20px}.family-message-card h3{font-size:19px}}
+</style>
 </head>
 <body class="welcome-locked">
 <div class="welcome-experience" id="welcomeExperience" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
@@ -1009,11 +1026,11 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
  <h2 id="familyTitle">یلدا در کنار خانواده‌ی عزیز خاله روزینا</h2>
  <p class="family-yalda-intro">این تبریک از طرف آراد، با مهر تقدیم هر سه عزیز؛ امیدوارم امشب خانه‌تان روشن از خنده و دلتان گرم از کنار هم بودن باشد.</p>
  <div class="family-yalda-grid">
-  <article class="family-person family-person-aunt"><div class="family-person-icon">🌹</div><div class="family-person-role">خاله‌ی مهربان</div><h3>خاله روزینا</h3><p>یلدایتان مبارک خاله جان. از حرف‌های دلگرم‌کننده، راهنمایی‌ها و مهربانی‌تان ممنونم. امیدوارم همیشه سلامت و دلتان آرام باشد.</p><span class="family-person-sign">با احترام و سپاس · آراد</span></article>
-  <article class="family-person"><div class="family-person-icon">✨</div><div class="family-person-role">دختر عزیز خانواده</div><h3>فرشته جان</h3><p>یلدایت مبارک فرشته جان! شبت پر از شادی، خنده‌های از ته دل و خاطره‌های شیرین؛ همیشه بدرخشی.</p><span class="family-person-sign">به شادی و مهر</span></article>
-  <article class="family-person family-person-son"><div class="family-person-icon">⭐</div><div class="family-person-role">پسر عزیز خانواده</div><h3>نعمت جان</h3><p>یلدایت مبارک نعمت جان! برات سلامتی، موفقیت، روزهای روشن و کلی اتفاق خوب آرزو می‌کنم.</p><span class="family-person-sign">بهترین‌ها برایت</span></article>
+  <article class="family-person family-person-aunt"><div class="family-person-icon">🌹</div><div class="family-person-role">خاله‌ی مهربان</div><h3>خاله روزینا</h3><p>یلدایتان مبارک خاله جان. از حرف‌های دلگرم‌کننده، راهنمایی‌ها و مهربانی‌تان ممنونم. امیدوارم همیشه سلامت و دلتان آرام باشد.</p><span class="family-person-sign">با احترام و سپاس · آراد</span><button class="family-message-open" type="button" data-family-message="rozina">💌 پیام مخصوص خاله روزینا</button></article>
+  <article class="family-person"><div class="family-person-icon">✨</div><div class="family-person-role">دختر عزیز خانواده</div><h3>فرشته جان</h3><p>یلدایت مبارک فرشته جان! شبت پر از شادی، خنده‌های از ته دل و خاطره‌های شیرین؛ همیشه بدرخشی.</p><span class="family-person-sign">به شادی و مهر</span><button class="family-message-open" type="button" data-family-message="fereshteh">💌 پیام مخصوص فرشته</button></article>
+  <article class="family-person family-person-son"><div class="family-person-icon">⭐</div><div class="family-person-role">پسر عزیز خانواده</div><h3>نعمت جان</h3><p>یلدایت مبارک نعمت جان! برات سلامتی، موفقیت، روزهای روشن و کلی اتفاق خوب آرزو می‌کنم.</p><span class="family-person-sign">بهترین‌ها برایت</span><button class="family-message-open" type="button" data-family-message="nemat">💌 پیام مخصوص نعمت</button></article>
  </div>
- <div class="family-yalda-footer"><span>🍉</span><strong>یلداتون مبارک؛ کنار هم شاد و سلامت باشید.</strong><span>❤️</span></div>
+ <div class="family-yalda-footer"><span>🍉</span><strong>یلداتون مبارک؛ کنار هم شاد و سلامت باشید.</strong><span>❤️</span></div><div class="family-celebration-action"><button type="button" class="btn gold" id="familySeedShower">🍎 بارش دانه‌های انار و آرزوهای خوب</button><small>این شب قشنگ، بهانه‌ای برای گفتنِ دوستت دارم و ممنونم است.</small></div>
 </section>
 <div class="section-label"><span>02</span> یک لحظه برای لبخند</div>
 <section class="panel reveal" id="fortune"><div class="panel-head"><span class="panel-symbol">✨</span><div><small>پیام اتفاقی</small><h2>فال لبخند</h2></div></div><p>یک جمله کوچک و امیدوارکننده برای همین لحظه؛ هر بار پیامی تازه منتظر شماست.</p><div class="result show" id="fortuneResult">امیدوارم روزتان پر از خبرهای خوب و اتفاق‌های دلنشین باشد. 🌸</div><div class="controls"><button class="btn gold" id="fortuneBtn">یک پیام تازه برایم بگو</button><button class="btn" data-action="copy" data-target="fortuneResult">کپی پیام</button></div><p class="fine">این بخش فقط برای سرگرمی و لبخند است، نه پیش‌بینی آینده.</p></section>
@@ -1208,6 +1225,7 @@ body:before{background:radial-gradient(ellipse at 12% 18%,#a609342e,transparent 
 @media(max-width:390px){.birthday-recipient{font-size:17px!important}.birthday-stage-premium{min-height:255px!important}}
 @media(prefers-reduced-motion:reduce){.family-person,.birthday-stage-glow,.birthday-stage-premium:before,.birthday-stage-premium:after{animation:none!important;transition:none!important}}
 </style>
+<div class="family-message-modal" id="familyMessageModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="familyMessageTitle"><div class="family-message-shade" data-family-close></div><article class="family-message-card"><button class="family-message-close" type="button" aria-label="بستن" data-family-close>×</button><div class="family-message-icon" id="familyMessageIcon">💌</div><h3 id="familyMessageTitle">یک پیام از طرف آراد</h3><p id="familyMessageText"></p><div class="family-message-sign">با مهر، آراد ❤️</div></article></div>
 <script>
 (()=>{'use strict';
 const seedCanvas=document.getElementById('seedCanvas');
@@ -1542,6 +1560,25 @@ birthdayBox?.addEventListener('click',()=>{
  setTimeout(()=>birthdayGiftNote.classList.add('show'),650);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&birthdayGiftModal.classList.contains('open'))closeBirthdayGift()});
+
+
+/* Individual Yalda greetings for the family */
+const familyMessages={
+ rozina:{icon:'🌹',title:'برای خاله روزینا عزیز',text:'خاله روزینای عزیز، از حرف‌های قشنگ، مهربانی و راهنمایی‌های ارزشمندتان واقعاً ممنونم. شاید بعضی جمله‌ها ساده به نظر برسند، اما برای من دلگرمی بزرگی هستند. امیدوارم همیشه سلامت باشید و دلتان مثل شب یلدا گرم و روشن بماند.'},
+ fereshteh:{icon:'✨',title:'برای فرشته جان',text:'فرشته جان، یلدایت مبارک! امیدوارم سهم امشبت از زندگی پر از خنده‌های بلند، اتفاق‌های شیرین، آرزوهای قشنگ و روزهایی باشد که با امید شروع می‌شوند. همیشه شاد و درخشان باشی.'},
+ nemat:{icon:'⭐',title:'برای نعمت جان',text:'نعمت جان، یلدایت مبارک! برات روزهایی پر از سلامتی، موفقیت، انرژی خوب و فرصت‌های تازه آرزو می‌کنم. امیدوارم همیشه دلت قرص و قدم‌هایت رو به جلو باشد.'}
+};
+const familyModal=$('familyMessageModal');
+document.querySelectorAll('[data-family-message]').forEach(btn=>btn.addEventListener('click',()=>{
+ const item=familyMessages[btn.dataset.familyMessage];if(!item)return;
+ $('familyMessageIcon').textContent=item.icon;$('familyMessageTitle').textContent=item.title;$('familyMessageText').textContent=item.text;
+ familyModal.classList.add('open');familyModal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');
+ launchYaldaCelebration('hafez');
+}));
+function closeFamilyMessage(){familyModal.classList.remove('open');familyModal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
+document.querySelectorAll('[data-family-close]').forEach(el=>el.addEventListener('click',closeFamilyMessage));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&familyModal.classList.contains('open'))closeFamilyMessage()});
+$('familySeedShower')?.addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();launchYaldaCelebration('shower');grandBurst(r.left+r.width/2,r.top,115);confetti();notify('یلدا بر خاله روزینا، فرشته و نعمت مبارک! ❤️')});
 
 })();
 </script>
