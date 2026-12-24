@@ -1820,4 +1820,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&keepsakeModal?.clas
 })();
 </script>
 
+
+<style id="mobile-performance-overrides">
+@media(max-width:760px){
+ body:before,.hero:before,.hero:after{animation:none!important;filter:none!important}
+ .navbar,.gift-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .floating,.pomegranate-orbit,.orbit-seed,.journey-icon,.gift-frame-icon,.gift-frame-quote,.gift-frame-button,.end-flower{animation:none!important}
+ .panel,.gift-frame-section,.journey-card,.birthday-stage{transition:none!important}
+ .reveal{filter:none!important;transition:opacity .28s ease,transform .28s ease!important}
+ .gift-dialog{filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
 </body></html>
