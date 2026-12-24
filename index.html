@@ -1673,7 +1673,8 @@ function startYaldaMusic(){
  musicPanel=document.createElement('section');
  musicPanel.className='official-music-panel';
  musicPanel.setAttribute('aria-label','موسیقی شب یلدا');
- musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="false"><strong>♫ موسیقی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌄</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="metadata" playsinline><source src="https://www.chetor.com/wp-content/uploads/2024/12/Hamid-Hami-Yalda-320.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">برای شنیدن آهنگ، دکمهٔ پخش را بزنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>حمید حامی · آهنگ فارسی باکلام «یلدا»</p></div>';
+ musicPanel.innerHTML='<div class="official-music-head"><button class="official-music-toggle" type="button" aria-expanded="true"><strong>♫ آهنگ فارسی شب یلدا</strong><span class="music-live" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-chevron">⌃</span></button></div><div class="official-music-body"><audio id="yaldaAudio" controls preload="auto" playsinline><source src="https://www.chetor.com/wp-content/uploads/2024/12/Hamid-Hami-Yalda-320.mp3" type="audio/mpeg"><source src="./assets/yalda.mp3" type="audio/mpeg"></audio><div class="music-status"><span id="yaldaMusicHint">آهنگ آماده است؛ برای پخش لمس کنید.</span><span id="yaldaMusicTime">۰:۰۰</span></div><p>حمید حامی · «یلدا» — نسخهٔ باکلام</p></div>';
+ musicPanel.classList.add('is-expanded');
  const options=document.querySelector('.hero-actions');
  if(options){options.parentNode.insertBefore(musicPanel,options)}else{document.querySelector('.wrap')?.prepend(musicPanel)}
  const audio=musicPanel.querySelector('#yaldaAudio');
@@ -1689,10 +1690,12 @@ function startYaldaMusic(){
  audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration)){const m=Math.floor(audio.duration/60),sec=Math.floor(audio.duration%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
  audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.currentTime)){const m=Math.floor(audio.currentTime/60),sec=Math.floor(audio.currentTime%60);musicPanel.querySelector('#yaldaMusicTime').textContent=m+':'+String(sec).padStart(2,'0')}});
  audio.addEventListener('canplay',()=>{hint.textContent='آهنگ آمادهٔ پخش است.'});
- const tryPlay=()=>audio.play().catch(()=>{hint.textContent='برای پخش، دکمهٔ پخش را لمس کنید.'});
+ const tryPlay=()=>audio.play().catch(()=>{hint.textContent='برای پخش خودکار، مرورگر منتظر لمس دکمهٔ پخش است.'});
+ tryPlay();
+ document.addEventListener('pointerdown',()=>{if(audio.paused)tryPlay()},{once:true,passive:true});
  toggle.addEventListener('click',()=>{if(audio.paused){tryPlay()}});
 
- audio.addEventListener('error',()=>{hint.textContent='اتصال آهنگ برقرار نشد؛ دوباره تلاش کنید.';hint.classList.add('music-error')});
+ audio.addEventListener('error',()=>{hint.textContent='این منبع موسیقی در دسترس نیست؛ دکمهٔ پخش را دوباره بزنید.';hint.classList.add('music-error')});
 }
 function stopYaldaMusic(){if(musicPanel){musicPanel.querySelector('audio')?.pause();musicPanel.remove();musicPanel=null}}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',startYaldaMusic,{once:true})}else{startYaldaMusic()}
