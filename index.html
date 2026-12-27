@@ -512,6 +512,28 @@ footer{background:#142f23;color:#e0e4d8;border:0;padding:35px 0}
 @media(max-width:760px){.hero-copy{animation-duration:.7s}.hero-visual{animation-duration:.85s}.bamyan-hero-art{animation-duration:10s}.reveal-ready{transform:translateY(22px)}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.hero-visual,.bamyan-hero-art,.gold-sun,.sun,.ornament,.section-head:after{animation:none!important}.reveal-ready{opacity:1;transform:none;filter:none;transition:none}}
 
+/* Premium gallery controls, image storytelling and mobile polish */
+.gallery-toolbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:-10px 0 25px}
+.gallery-filter{border:1px solid #dfe5d9;background:#fffefa;color:#5e7063;border-radius:30px;padding:9px 16px;font:inherit;font-size:12px;cursor:pointer;transition:background .22s,border-color .22s,color .22s,transform .22s}
+.gallery-filter:hover{transform:translateY(-2px);border-color:#b99a61}
+.gallery-filter.is-active{background:#315c45;border-color:#315c45;color:#fff;box-shadow:0 7px 18px #315c4524}
+.gallery-photo{transition:opacity .28s,transform .35s,filter .28s}
+.gallery-photo.is-filtered{display:none}
+.gallery-photo img{width:100%;height:100%;min-height:230px;object-fit:cover;cursor:zoom-in}
+.gallery-photo img:focus-visible,.gallery-filter:focus-visible,.lightbox-close:focus-visible,.lightbox-prev:focus-visible,.lightbox-next:focus-visible{outline:3px solid #bd9954;outline-offset:4px}
+.photo-credit{max-width:900px;margin:20px auto 0;color:#7a857a;font-size:10px;line-height:2.2;text-align:center}
+.photo-credit a{color:#315c45;text-decoration:underline;text-underline-offset:3px}
+#photoLightbox{gap:12px}
+#photoLightbox .lightbox-close,#photoLightbox .lightbox-prev,#photoLightbox .lightbox-next{position:absolute;border:1px solid #ffffff55;background:#172b20d9;color:white;width:44px;height:44px;border-radius:50%;font-size:27px;display:grid;place-items:center;cursor:pointer;z-index:2;backdrop-filter:blur(10px)}
+#photoLightbox .lightbox-close{top:18px;left:18px}
+#photoLightbox .lightbox-prev{right:18px;top:50%;transform:translateY(-50%)}
+#photoLightbox .lightbox-next{left:18px;top:50%;transform:translateY(-50%)}
+#photoLightbox .lightbox-hint{position:absolute;bottom:15px;right:15px;left:15px;color:#f5f2e8;font-size:11px;text-align:center;margin:0}
+#photoLightbox[aria-hidden="true"]{visibility:hidden}
+#photoLightbox[aria-hidden="false"]{visibility:visible}
+@media(max-width:600px){.gallery-toolbar{gap:7px}.gallery-filter{padding:8px 12px;font-size:11px}.gallery-photo img{min-height:190px}#photoLightbox .lightbox-prev{right:8px}#photoLightbox .lightbox-next{left:8px}#photoLightbox .lightbox-close{top:10px;left:10px}}
+@media(prefers-reduced-motion:reduce){.gallery-filter,.gallery-photo{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -552,12 +574,22 @@ footer{background:#142f23;color:#e0e4d8;border:0;padding:35px 0}
 
 <section class="section container" id="gallery">
  <div class="section-head"><div class="eyebrow">BAMYAN IN PHOTOGRAPHS</div><span class="section-index">گالری تصویری</span><h2>بامیان را در قاب تصویر ببینیم</h2><p>چند نمای واقعی از دره، کوهستان و چشم‌اندازهای سرزمین ریشه‌های خانواده؛ عکس‌ها برای معرفی مکان‌اند، نه عکس شخصی اعضای خانواده.</p></div>
- <div class="photo-gallery">
-  <figure class="gallery-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamiyan%20Valley%20in%202012.jpg?width=1400" alt="دره بامیان و صخره‌های تاریخی" loading="lazy"><figcaption class="gallery-caption"><b>دره بامیان</b>چشم‌انداز تاریخی و کوهستانی</figcaption></figure>
-  <figure class="gallery-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan.jpg?width=1000" alt="صخره‌های بامیان" loading="lazy"><figcaption class="gallery-caption"><b>صخره‌های بامیان</b>آثاری از تاریخ و فرهنگ</figcaption></figure>
-  <figure class="gallery-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan%20field.jpg?width=1000" alt="مزارع پیرامون دره بامیان" loading="lazy"><figcaption class="gallery-caption"><b>طبیعت بامیان</b>مزارع و دامنه‌های کوهستان</figcaption></figure>
+ <div class="gallery-toolbar" role="group" aria-label="دسته‌بندی عکس‌های بامیان">
+  <button class="gallery-filter is-active" type="button" data-filter="all" aria-pressed="true">همه قاب‌ها</button>
+  <button class="gallery-filter" type="button" data-filter="nature" aria-pressed="false">طبیعت و کوهستان</button>
+  <button class="gallery-filter" type="button" data-filter="heritage" aria-pressed="false">تاریخ و میراث</button>
+  <button class="gallery-filter" type="button" data-filter="life" aria-pressed="false">زندگی و فرهنگ</button>
  </div>
- <p class="photo-credit">اعتبار تصاویر: دره بامیان، عکس Sgt. Ken Scar / U.S. Army (مالکیت عمومی)؛ تصاویر Bamyan و Bamyan field از Monikajoannah در Wikimedia Commons با مجوز CC BY-SA 4.0. این تصاویر، نمای مکان هستند و پرتره اعضای خانواده نیستند.</p>
+ <div class="photo-gallery">
+  <figure class="gallery-photo" data-category="heritage"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamiyan%20Valley%20in%202012.jpg?width=1400" alt="دره بامیان و صخره‌های تاریخی" loading="lazy" decoding="async"><figcaption class="gallery-caption"><b>دره بامیان</b>چشم‌انداز تاریخی و کوهستانی</figcaption></figure>
+  <figure class="gallery-photo" data-category="heritage"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan.jpg?width=1000" alt="صخره‌های بامیان" loading="lazy" decoding="async"><figcaption class="gallery-caption"><b>صخره‌های بامیان</b>آثاری از تاریخ و فرهنگ</figcaption></figure>
+  <figure class="gallery-photo" data-category="nature"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan%20field.jpg?width=1000" alt="مزارع پیرامون دره بامیان" loading="lazy" decoding="async"><figcaption class="gallery-caption"><b>طبیعت بامیان</b>مزارع و دامنه‌های کوهستان</figcaption></figure>
+  <figure class="gallery-photo" data-category="heritage"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamiyan%20Valley%20from%20the%20Buddha%20niches.jpg?width=1100" alt="نمای گسترده دره بامیان از کنار طاقچه‌های تاریخی بودا" loading="lazy" decoding="async"><figcaption class="gallery-caption"><b>چشم‌انداز از فراز دره</b>نمایی تاریخی از بامیان در سال ۱۹۷۴</figcaption></figure>
+  <figure class="gallery-photo" data-category="life"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ploughed%20field%20and%20Kuchi%20tents%20in%20the%20Bamiyan%20Valley.jpg?width=900" alt="زمین کشاورزی و چادرهای کوچ‌نشین در دره بامیان" loading="lazy" decoding="async"><figcaption class="gallery-caption"><b>زندگی در دره</b>کشت‌وکار و کوچ‌نشینی در بامیان</figcaption></figure>
+  <figure class="gallery-photo" data-category="nature"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Irrigation%20channel%20and%20cliffs%20in%20the%20Bamiyan%20Valley.jpg?width=900" alt="جوی آب در کنار صخره‌ها و درختان در دره بامیان" loading="lazy" decoding="async"><figcaption class="gallery-caption"><b>آب و صخره</b>جوی آبی در دامنه‌های دره</figcaption></figure>
+  <figure class="gallery-photo" data-category="nature"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20of%20Bamiyan.jpg?width=1000" alt="چشم‌انداز طبیعی و کوهستانی بامیان" loading="lazy" decoding="async"><figcaption class="gallery-caption"><b>چشم‌انداز بامیان</b>کوهستان و پهنه‌ی طبیعت</figcaption></figure>
+ </div>
+ <p class="photo-credit">اعتبار تصاویر: دره بامیان ۲۰۱۲، Sgt. Ken Scar / ارتش آمریکا (مالکیت عمومی)؛ Bamyan و Bamyan field، Monikajoannah (CC BY-SA 4.0)؛ «نمای دره از کنار طاقچه‌های بودا»، «زمین و چادرهای کوچ‌نشین» و «جوی آب و صخره‌ها»، Wendy Tanner (CC BY 2.0)؛ «چشم‌انداز بامیان»، Tracy Hunter (CC BY 2.0). <a href="https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg" target="_blank" rel="noopener noreferrer">مشاهده منبع عکس‌های تاریخی</a>. تصاویر، معرفی مکان و فرهنگ‌اند و پرتره شخصی اعضای خانواده نیستند.</p>
 </section>
 <section class="section journey" id="journey"><div class="container"><div class="section-head"><div class="eyebrow">A FAMILY JOURNEY</div><h2>رد پای خانواده در چند سرزمین</h2><p>در گذر سال‌ها، مسیر زندگی خانواده به کشورهای گوناگون رسیده است؛ هر سرزمین، خاطره‌ای و تجربه‌ای تازه.</p></div><div class="country-grid"><article class="country"><span>🇦🇫</span><b>افغانستان</b><small>خانه و زندگی امروز بیشتر اعضای خانواده</small></article><article class="country"><span>🇵🇰</span><b>پاکستان</b><small>یکی از ایستگاه‌های مسیر زندگی</small></article><article class="country"><span>🇮🇳</span><b>هندوستان</b><small>بخشی از خاطره‌ی سفرها</small></article><article class="country"><span>🇮🇷</span><b>ایران</b><small>یکی از سرزمین‌های تجربه‌شده</small></article><article class="country"><span>🇹🇷</span><b>ترکیه</b><small>در مسیر خاطره‌ها و جابه‌جایی‌ها</small></article><article class="country"><span>🇨🇭</span><b>سوئیس</b><small>خانه‌ی امروز فرهاد</small></article></div></div></section>
 <section class="section container" id="about">
@@ -619,7 +651,7 @@ footer{background:#142f23;color:#e0e4d8;border:0;padding:35px 0}
 </section>
 </main>
 <button id="backToTop" type="button" aria-label="بازگشت به بالای صفحه">↑</button>
-<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر"><button type="button" aria-label="بستن تصویر">×</button><img alt=""><p>برای بستن، کلید Escape یا دکمه × را بزنید.</p></div>
+<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="بستن تصویر">×</button><button class="lightbox-prev" type="button" aria-label="تصویر قبلی">‹</button><img alt=""><button class="lightbox-next" type="button" aria-label="تصویر بعدی">›</button><p class="lightbox-hint">برای جابه‌جایی از کلیدهای جهت‌دار و برای بستن از Escape استفاده کن.</p></div>
 <footer><div class="container footer-inner"><span>خانواده امینی · خانه‌ی مهر</span><span>با مهر، از طرف آراد © <span id="year"></span></span></div></footer>
 <script>
 const menuButton=document.getElementById('menuButton');
@@ -653,15 +685,46 @@ window.addEventListener('scroll',updatePageChrome,{passive:true});
 window.addEventListener('resize',updatePageChrome);
 updatePageChrome();
 backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-document.querySelectorAll('.gallery-photo img').forEach(img=>{
+const galleryImages=[...document.querySelectorAll('.gallery-photo img')];
+let activePhotoIndex=0;
+let lastPhotoTrigger=null;
+const showPhoto=(index)=>{
+ if(!galleryImages.length)return;
+ activePhotoIndex=(index+galleryImages.length)%galleryImages.length;
+ const img=galleryImages[activePhotoIndex];
+ lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;
+ lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+};
+const openPhoto=(img)=>{lastPhotoTrigger=img;showPhoto(galleryImages.indexOf(img));lightbox.querySelector('.lightbox-close').focus();};
+const closePhoto=()=>{closeLightbox();lightbox.setAttribute('aria-hidden','true');if(lastPhotoTrigger)lastPhotoTrigger.focus();};
+galleryImages.forEach(img=>{
  img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','نمایش بزرگ '+img.alt);
- const open=()=>{lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightbox.classList.add('open');document.body.style.overflow='hidden';};
- img.addEventListener('click',open);
- img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ img.addEventListener('click',()=>openPhoto(img));
+ img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(img);}});
+ img.addEventListener('error',()=>{img.classList.add('image-unavailable');img.alt=img.alt+' (تصویر در دسترس نیست)';});
 });
-lightbox.querySelector('button').addEventListener('click',closeLightbox);
-lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lightbox.classList.contains('open'))closeLightbox();});
+lightbox.querySelector('.lightbox-close').addEventListener('click',closePhoto);
+lightbox.querySelector('.lightbox-prev').addEventListener('click',()=>showPhoto(activePhotoIndex-1));
+lightbox.querySelector('.lightbox-next').addEventListener('click',()=>showPhoto(activePhotoIndex+1));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto();});
+document.addEventListener('keydown',e=>{
+ if(!lightbox.classList.contains('open'))return;
+ if(e.key==='Escape')closePhoto();
+ if(e.key==='ArrowRight')showPhoto(activePhotoIndex-1);
+ if(e.key==='ArrowLeft')showPhoto(activePhotoIndex+1);
+});
+document.querySelectorAll('.gallery-filter').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const filter=button.dataset.filter;
+  document.querySelectorAll('.gallery-filter').forEach(item=>{const selected=item===button;item.classList.toggle('is-active',selected);item.setAttribute('aria-pressed',String(selected));});
+  document.querySelectorAll('.gallery-photo').forEach(photo=>photo.classList.toggle('is-filtered',filter!=='all'&&photo.dataset.category!==filter));
+ });
+});
+document.addEventListener('click',e=>{
+ if(window.innerWidth>800||!nav.classList.contains('open'))return;
+ if(!nav.contains(e.target)&&!menuButton.contains(e.target)){nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}
+});
 
 
 /* Progressive scroll choreography. All content stays visible if observer is unavailable. */
