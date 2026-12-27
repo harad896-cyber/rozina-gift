@@ -38,6 +38,19 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 @media(max-width:800px){.container{width:min(100% - 30px,650px)}.nav{height:66px}.menu{display:block}nav{display:none;position:absolute;top:66px;right:15px;left:15px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{padding:10px 13px}.nav-cta{display:none}.hero{grid-template-columns:1fr;gap:25px;padding:48px 0 42px}.hero-copy{text-align:center}.kicker{justify-content:center}.lead{margin:auto}.actions{justify-content:center}.hero-visual{min-height:300px}.photo-frame{height:310px;width:min(380px,100%)}.floating-note{left:0;top:20px}.section{padding:48px 0}.value-grid{grid-template-columns:repeat(2,1fr)}.people-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:460px){.brand{font-size:14px}.brand-mark{width:37px;height:37px}.hero{padding-top:35px}h1{font-size:39px}.photo-frame{height:270px}.about-grid{grid-template-columns:1fr}.value{padding:18px 10px}.quote{padding:28px 20px}.footer-inner{justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Heritage and journey sections */
+.heritage-panel{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;background:#fffefa;border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow);overflow:hidden}
+.heritage-copy{padding:22px 18px}.heritage-copy h2{font-size:clamp(25px,3vw,36px);line-height:1.55;margin:9px 0 14px;color:#254331}.heritage-copy p{font-size:13px;color:var(--muted);line-height:2.5;margin:0 0 12px}.heritage-copy .heritage-note{border-right:3px solid var(--gold);padding:8px 14px;color:var(--green);font-weight:700;background:#f7f5ec;border-radius:0 10px 10px 0}
+.bamyan-art{min-height:320px;position:relative;overflow:hidden;border-radius:20px;background:linear-gradient(180deg,#e7e9dc 0%,#d4dfd0 50%,#b4c6b0 100%)}
+.bamyan-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 22%,#fff8d8 0 7%,transparent 7.5%),linear-gradient(135deg,transparent 55%,#8caa91 55.5%);opacity:.85}
+.sun{position:absolute;width:62px;height:62px;border-radius:50%;background:#e8c98a;top:48px;right:75px;box-shadow:0 0 50px #e8c98a88}
+.mountain{position:absolute;bottom:0;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent}
+.m1{left:-55px;border-bottom:225px solid #879f8a}.m2{right:-70px;border-bottom:270px solid #6f8d78}.m3{left:22%;border-left-width:150px;border-right-width:150px;border-bottom:185px solid #a9bca1}
+.art-caption{position:absolute;bottom:20px;right:20px;background:#ffffffd9;color:#315c45;border-radius:30px;padding:8px 15px;font-size:12px;font-weight:800;backdrop-filter:blur(8px)}
+.journey{background:#edf1e9;border-block:1px solid #e2e8de}.country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.country{background:#fffefa;border:1px solid #e0e8dd;border-radius:17px;padding:17px;display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center}.country span{grid-row:span 2;font-size:27px}.country b{font-size:14px;color:#294a36}.country small{font-size:10px;color:var(--muted);line-height:1.8}
+@media(max-width:800px){.heritage-panel{grid-template-columns:1fr;padding:15px}.heritage-copy{padding:14px 8px}.bamyan-art{min-height:250px}.country-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.country-grid{grid-template-columns:1fr}.country{padding:14px}}
 </style>
 </head>
 <body>
@@ -46,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   <a class="brand" href="#home"><span class="brand-mark">❧</span><span>خانواده امینی<small>خانه‌ی مهر و همراهی</small></span></a>
   <button class="menu" id="menuButton" aria-label="باز کردن فهرست" aria-expanded="false">☰</button>
   <nav id="mainNav" aria-label="فهرست اصلی">
-   <a href="#home">خانه</a><a href="#about">درباره خانواده</a><a href="#values">ارزش‌های ما</a><a href="#members">اعضای خانواده</a><a href="#message">پیام مهر</a>
+   <a href="#home">خانه</a><a href="#roots">ریشه‌ها</a><a href="#journey">سفر خانواده</a><a href="#members">اعضای خانواده</a><a href="#values">ارزش‌ها</a><a href="#message">پیام مهر</a>
   </nav>
   <a class="nav-cta" href="#message">با مهر، برای خانواده</a>
  </div>
@@ -54,9 +67,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <main>
 <section class="container hero" id="home">
  <div class="hero-copy fade">
-  <div class="kicker">خانواده امینی · روایت یک پیوند</div>
-  <h1>ریشه‌هایمان یکی‌ست؛<br><span>قصه‌هایمان ماندگار</span></h1>
-  <p class="lead">بیشتر اعضای خانواده امینی در افغانستان زندگی می‌کنند و فرهاد در سوئیس. هرکدام راه و هنر خود را دنبال می‌کنند، اما مهر خانوادگی مرز نمی‌شناسد؛ اینجا گوشه‌ای از قصه و توانایی‌های آن‌ها را می‌بینید.</p>
+  <div class="kicker">از بامیان تا جهان · روایت خانواده امینی</div>
+  <h1>ریشه در بامیان؛<br><span>دل در کنار هم</span></h1>
+  <p class="lead">داستان خانواده امینی از ریشه‌های بامیان و هویت هزاره روایت می‌شود؛ خانواده‌ای با خاطره‌ها، هنرها و تجربه‌هایی در افغانستان و آن‌سوی مرزها. از پاکستان، هندوستان، ایران و ترکیه تا زندگی امروز در افغانستان و سوئیس؛ پیوند خانواده همچنان پابرجاست.</p>
   <div class="actions"><a class="btn primary" href="#about">آشنایی با خانواده</a><a class="btn secondary" href="#values">ارزش‌های خانوادگی</a></div>
  </div>
  <div class="hero-visual fade">
@@ -64,14 +77,21 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1100&q=85" alt="لحظه‌ای صمیمی از کنار هم بودن خانواده" loading="eager">
    <div class="photo-note"><strong>یک خانواده، از افغانستان تا سوئیس</strong>فاصله‌ها دورند؛ دل‌ها همچنان به هم نزدیک.</div>
   </div>
-  <div class="floating-note"><b>مهر · احترام · همراهی</b>سه ریشه‌ی یک خانواده‌ی گرم</div>
+  <div class="floating-note"><b>بامیان · هزاره</b>ریشه‌ای که با خود می‌بریم</div>
  </div>
 </section>
+<section class="section container heritage" id="roots">
+ <div class="heritage-panel">
+  <div class="heritage-copy"><div class="eyebrow">OUR ROOTS · BAMYAN</div><h2>ریشه‌های ما؛ بامیان و هویت هزاره</h2><p>خانواده امینی به بامیان، سرزمین کوهستان‌های بلند و خاطره‌های ماندگار، ریشه دارد و از هویت هزاره‌ی خود یاد می‌کند. این ریشه بخشی از شناسنامه‌ی فرهنگی خانواده است؛ یادآور زبان، رسم‌ها، مهمان‌نوازی، پیوندهای خویشاوندی و قصه‌هایی که نسل‌به‌نسل نقل می‌شوند.</p><p class="heritage-note">ریشه داشتن در یک سرزمین، یعنی بخشی از آن را همیشه در دل همراه داشتن.</p></div>
+  <div class="bamyan-art" role="img" aria-label="طرح تزئینی الهام‌گرفته از کوهستان‌های بامیان"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="art-caption">بامیان، ریشه‌ی قصه‌ی ما</div></div>
+ </div>
+</section>
+<section class="section journey" id="journey"><div class="container"><div class="section-head"><div class="eyebrow">A FAMILY JOURNEY</div><h2>رد پای خانواده در چند سرزمین</h2><p>در گذر سال‌ها، مسیر زندگی خانواده به کشورهای گوناگون رسیده است؛ هر سرزمین، خاطره‌ای و تجربه‌ای تازه.</p></div><div class="country-grid"><article class="country"><span>🇦🇫</span><b>افغانستان</b><small>خانه و زندگی امروز بیشتر اعضای خانواده</small></article><article class="country"><span>🇵🇰</span><b>پاکستان</b><small>یکی از ایستگاه‌های مسیر زندگی</small></article><article class="country"><span>🇮🇳</span><b>هندوستان</b><small>بخشی از خاطره‌ی سفرها</small></article><article class="country"><span>🇮🇷</span><b>ایران</b><small>یکی از سرزمین‌های تجربه‌شده</small></article><article class="country"><span>🇹🇷</span><b>ترکیه</b><small>در مسیر خاطره‌ها و جابه‌جایی‌ها</small></article><article class="country"><span>🇨🇭</span><b>سوئیس</b><small>خانه‌ی امروز فرهاد</small></article></div></div></section>
 <section class="section container" id="about">
- <div class="section-head"><div class="eyebrow">ABOUT OUR FAMILY</div><h2>درباره خانواده امینی</h2><p>خانواده امینی میان افغانستان و سوئیس زندگی می‌کنند؛ فاصله‌ی جغرافیایی، پیوند و صمیمیت میان اعضای خانواده را کم‌رنگ نمی‌کند.</p></div>
+ <div class="section-head"><div class="eyebrow">ABOUT OUR FAMILY</div><h2>درباره خانواده امینی</h2><p>از بامیان و ریشه‌های هزاره تا تجربه‌ی زندگی و سفر در چند کشور؛ قصه‌ی خانواده امینی، قصه‌ی پیوندی است که با فاصله از بین نمی‌رود.</p></div>
  <div class="about-grid">
-  <article class="about-card"><div class="symbol">🏡</div><h3>خانه‌ای فراتر از دیوارها</h3><p>خانه جایی‌ست که در آن شنیده می‌شویم، پذیرفته می‌شویم و می‌دانیم در هر شرایطی کسانی هستند که به یادمان‌اند. این حس تعلق، ارزشمندترین دارایی یک خانواده است.</p></article>
-  <article class="about-card"><div class="symbol">🌍</div><h3>دو کشور، یک خانواده</h3><p>بیشتر اعضای خانواده در افغانستان زندگی می‌کنند و فرهاد در سوئیس؛ اما خانه فقط یک نشانی نیست. یاد هم بودن و پشتیبان هم ماندن، فاصله‌ها را کوتاه می‌کند.</p></article>
+  <article class="about-card"><div class="symbol">🏔️</div><h3>فرهنگ و خاطره</h3><p>ریشه‌های بامیانی و هزاره، بخشی از روایت خانواده‌اند؛ فرهنگی زنده که در خاطره‌ها، پیوندهای خانوادگی، احترام به بزرگ‌ترها و مهمان‌نوازی حضور دارد.</p></article>
+  <article class="about-card"><div class="symbol">🧭</div><h3>راه‌هایی که پیموده‌ایم</h3><p>پاکستان، هندوستان، ایران و ترکیه نیز در مسیر سفرها و تجربه‌های خانواده قرار گرفته‌اند. هر سفر، بخشی از خاطره و نگاه گسترده‌تر خانواده شده است.</p></article>
  </div>
 </section>
 <section class="section values" id="values">
@@ -86,7 +106,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
  </div>
 </section>
 <section class="section container" id="members">
- <div class="section-head"><div class="eyebrow">THE PEOPLE WE CHERISH</div><h2>اعضای خانواده امینی</h2><p>هرکدام با هنر، تلاش و ویژگی‌های خود، بخشی از گرمای این خانواده‌اند.</p></div>
+ <div class="section-head"><div class="eyebrow">THE PEOPLE WE CHERISH</div><h2>اعضای خانواده امینی</h2><p>از آشپزی و زیبایی تا هنر خیاطی؛ هرکس با توانایی و تلاش خودش، رنگی به داستان خانواده داده است.</p></div>
  <div class="people-grid">
   <article class="person"><div class="avatar">🍲</div><h3>خاله روزینا</h3><p>مادر خانواده · افغانستان</p><p>آشپزی با طعم‌های به‌یادماندنی</p></article>
   <article class="person"><div class="avatar">💅</div><h3>فرشته</h3><p>۱۷ ساله · افغانستان</p><p>یوتیوبر در زمینه کاشت ناخن</p><p>متولد ۱۸ شهریور</p></article>
