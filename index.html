@@ -167,6 +167,32 @@ footer{background:#e9e6da;border-top:1px solid #d7c9a8;padding:26px 0;color:#6b7
  .people-grid{gap:12px}.person{padding:22px 12px 15px}
  .quote{padding:38px 23px}.closing{padding:58px 0 70px}
 }
+
+/* Real photography and richer editorial storytelling */
+.real-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bamyan-hero-art .real-photo{filter:saturate(.82) contrast(1.04)}
+.bamyan-hero-art:after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,#172c2520 10%,#172c2540 48%,#172c25d9 100%)}
+.bamyan-hero-art .gold-sun,.bamyan-hero-art .distant-ridge,.bamyan-hero-art .cliff,.bamyan-hero-art .valley,.bamyan-hero-art .gold-line{display:none}
+.photo-gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-top:26px}
+.gallery-photo{position:relative;min-height:220px;border-radius:22px;overflow:hidden;border:1px solid #d6c69d;background:#e4e0d2;box-shadow:var(--shadow)}
+.gallery-photo:first-child{min-height:330px;grid-row:span 2}
+.gallery-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .7s}
+.gallery-photo:hover img{transform:scale(1.055)}
+.gallery-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#172c25c9)}
+.gallery-caption{position:absolute;z-index:2;bottom:15px;right:17px;left:15px;color:white;font-size:12px;line-height:1.9}
+.gallery-caption b{display:block;font-size:16px}
+.photo-credit{font-size:10px;color:var(--muted);margin:12px 3px 0}
+.story-band{background:linear-gradient(130deg,#203e2e,#315b43);color:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;box-shadow:var(--shadow)}
+.story-band h2{color:#fff;font-size:27px;margin:6px 0 12px}.story-band p{font-size:13px;line-height:2.5;color:#e3e9df;margin:0}
+.story-points{display:grid;gap:12px}.story-point{border:1px solid #ffffff35;background:#ffffff0d;border-radius:16px;padding:14px 16px}.story-point b{display:block;color:#f1dba8;font-size:14px}.story-point span{font-size:11px;color:#e1e8df}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.skill-card{overflow:hidden;background:#fffdf7;border:1px solid #e1d6bd;border-radius:21px;box-shadow:0 12px 30px #44381f0a}
+.skill-card img{width:100%;height:175px;object-fit:cover;display:block}
+.skill-card div{padding:16px}.skill-card small{color:#a17e43;font-size:10px;font-weight:800}.skill-card h3{margin:5px 0;font-size:15px;color:#294a36}.skill-card p{font-size:11px;line-height:2.1;color:var(--muted);margin:0}
+.long-note{max-width:850px;margin:28px auto 0;background:#fffdf7;border:1px solid #e2d5b8;border-radius:22px;padding:25px 28px;color:#687469;font-size:13px;line-height:2.6}
+.long-note b{color:#294a36}
+@media(max-width:800px){.photo-gallery{grid-template-columns:1fr 1fr}.gallery-photo:first-child{grid-row:auto;grid-column:span 2;min-height:260px}.story-band{grid-template-columns:1fr;padding:25px}.skill-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.photo-gallery{gap:9px}.gallery-photo{min-height:155px;border-radius:15px}.gallery-photo:first-child{min-height:220px}.gallery-caption{font-size:10px;right:10px;bottom:9px}.gallery-caption b{font-size:13px}.skill-grid{gap:10px}.skill-card img{height:125px}.skill-card div{padding:11px}.story-band{padding:20px}.long-note{padding:18px}}
 </style>
 </head>
 <body>
@@ -175,7 +201,7 @@ footer{background:#e9e6da;border-top:1px solid #d7c9a8;padding:26px 0;color:#6b7
   <a class="brand" href="#home"><span class="brand-mark">❧</span><span>خانواده امینی<small>خانه‌ی مهر و همراهی</small></span></a>
   <button class="menu" id="menuButton" aria-label="باز کردن فهرست" aria-expanded="false">☰</button>
   <nav id="mainNav" aria-label="فهرست اصلی">
-   <a href="#home" class="active">خانه</a><a href="#roots">ریشه‌ها</a><a href="#journey">سفرها</a><a href="#members">اعضا</a><a href="#values">ارزش‌ها</a><a href="#message">یادداشت مهر</a>
+   <a href="#home" class="active">خانه</a><a href="#roots">ریشه‌ها</a><a href="#journey">سفرها</a><a href="#members">اعضا</a><a href="#gallery">گالری</a><a href="#arts">هنرها</a><a href="#values">ارزش‌ها</a><a href="#message">یادداشت مهر</a>
   </nav>
   <a class="nav-cta" href="#message">با مهر، برای خانواده</a>
  </div>
@@ -190,7 +216,7 @@ footer{background:#e9e6da;border-top:1px solid #d7c9a8;padding:26px 0;color:#6b7
  </div>
  <div class="hero-visual fade">
   <div class="bamyan-hero-art" role="img" aria-label="نمای هنری از دره و صخره‌های بامیان با نقش‌های طلایی">
-   <div class="gold-sun"></div><div class="distant-ridge"></div><div class="cliff cliff-a"></div><div class="cliff cliff-b"></div><div class="valley"></div>
+   <img class="real-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamiyan%20Valley%20in%202012.jpg?width=1400" alt="دره بامیان و صخره‌های تاریخی" loading="eager"><div class="gold-sun"></div><div class="distant-ridge"></div><div class="cliff cliff-a"></div><div class="cliff cliff-b"></div><div class="valley"></div>
    <div class="gold-line line-a"></div><div class="gold-line line-b"></div><div class="hero-art-label"><span>بامیان</span><small>ریشه‌های پرافتخار ما</small></div>
    <div class="ornament ornament-one">✦</div><div class="ornament ornament-two">❈</div>
   </div>
@@ -203,12 +229,33 @@ footer{background:#e9e6da;border-top:1px solid #d7c9a8;padding:26px 0;color:#6b7
   <div class="bamyan-art" role="img" aria-label="طرح تزئینی الهام‌گرفته از کوهستان‌های بامیان"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="mountain m3"></div><div class="art-caption">بامیان، ریشه‌ی قصه‌ی ما</div></div>
  </div>
 </section>
+
+<section class="section container" id="gallery">
+ <div class="section-head"><div class="eyebrow">BAMYAN IN PHOTOGRAPHS</div><span class="section-index">گالری تصویری</span><h2>بامیان را در قاب تصویر ببینیم</h2><p>چند نمای واقعی از دره، کوهستان و چشم‌اندازهای سرزمین ریشه‌های خانواده؛ عکس‌ها برای معرفی مکان‌اند، نه عکس شخصی اعضای خانواده.</p></div>
+ <div class="photo-gallery">
+  <figure class="gallery-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamiyan%20Valley%20in%202012.jpg?width=1400" alt="دره بامیان و صخره‌های تاریخی" loading="lazy"><figcaption class="gallery-caption"><b>دره بامیان</b>چشم‌انداز تاریخی و کوهستانی</figcaption></figure>
+  <figure class="gallery-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan.jpg?width=1000" alt="صخره‌های بامیان" loading="lazy"><figcaption class="gallery-caption"><b>صخره‌های بامیان</b>آثاری از تاریخ و فرهنگ</figcaption></figure>
+  <figure class="gallery-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan%20field.jpg?width=1000" alt="مزارع پیرامون دره بامیان" loading="lazy"><figcaption class="gallery-caption"><b>طبیعت بامیان</b>مزارع و دامنه‌های کوهستان</figcaption></figure>
+ </div>
+ <p class="photo-credit">منابع عکس‌ها: Wikimedia Commons؛ برای جزئیات و مجوز هر تصویر، روی عکس‌ها و صفحه منبع آن‌ها مراجعه کنید.</p>
+</section>
 <section class="section journey" id="journey"><div class="container"><div class="section-head"><div class="eyebrow">A FAMILY JOURNEY</div><h2>رد پای خانواده در چند سرزمین</h2><p>در گذر سال‌ها، مسیر زندگی خانواده به کشورهای گوناگون رسیده است؛ هر سرزمین، خاطره‌ای و تجربه‌ای تازه.</p></div><div class="country-grid"><article class="country"><span>🇦🇫</span><b>افغانستان</b><small>خانه و زندگی امروز بیشتر اعضای خانواده</small></article><article class="country"><span>🇵🇰</span><b>پاکستان</b><small>یکی از ایستگاه‌های مسیر زندگی</small></article><article class="country"><span>🇮🇳</span><b>هندوستان</b><small>بخشی از خاطره‌ی سفرها</small></article><article class="country"><span>🇮🇷</span><b>ایران</b><small>یکی از سرزمین‌های تجربه‌شده</small></article><article class="country"><span>🇹🇷</span><b>ترکیه</b><small>در مسیر خاطره‌ها و جابه‌جایی‌ها</small></article><article class="country"><span>🇨🇭</span><b>سوئیس</b><small>خانه‌ی امروز فرهاد</small></article></div></div></section>
 <section class="section container" id="about">
  <div class="section-head"><div class="eyebrow">ABOUT OUR FAMILY</div><h2>درباره خانواده امینی</h2><p>از بامیان و ریشه‌های هزاره تا تجربه‌ی زندگی و سفر در چند کشور؛ قصه‌ی خانواده امینی، قصه‌ی پیوندی است که با فاصله از بین نمی‌رود.</p></div>
  <div class="about-grid">
   <article class="about-card"><div class="symbol">🏔️</div><h3>فرهنگ و خاطره</h3><p>ریشه‌های بامیانی و هزاره، بخشی از روایت خانواده‌اند؛ فرهنگی زنده که در خاطره‌ها، پیوندهای خانوادگی، احترام به بزرگ‌ترها و مهمان‌نوازی حضور دارد.</p></article>
   <article class="about-card"><div class="symbol">🧭</div><h3>راه‌هایی که پیموده‌ایم</h3><p>پاکستان، هندوستان، ایران و ترکیه نیز در مسیر سفرها و تجربه‌های خانواده قرار گرفته‌اند. هر سفر، بخشی از خاطره و نگاه گسترده‌تر خانواده شده است.</p></article>
+ </div>
+</section>
+
+<section class="section container" id="family-story">
+ <div class="story-band">
+  <div><div class="eyebrow" style="color:#e4c98e">OUR SHARED STORY</div><h2>یک ریشه، راه‌های بسیار، یک پیوند</h2><p>زندگی خانواده گاهی در یک شهر و کنار هم جریان دارد و گاهی مسیرها به کشورهای دور می‌رسند. در روایت خانواده امینی، نام بامیان یادآور ریشه‌هاست و نام هر سرزمین، بخشی از راهی است که اعضای خانواده در زندگی تجربه کرده‌اند. فاصله جغرافیایی، ارزش تماس، یادآوری، احترام و پشتیبانی از یکدیگر را بیشتر می‌کند.</p></div>
+  <div class="story-points">
+   <div class="story-point"><b>ریشه‌ها را زنده نگه می‌داریم</b><span>با یادآوری زبان، فرهنگ، خاطره‌ها و رسم‌های خانوادگی.</span></div>
+   <div class="story-point"><b>برای تلاش یکدیگر ارزش قائلیم</b><span>هرکس با توانایی و هنر خود مسیر زندگی‌اش را می‌سازد.</span></div>
+   <div class="story-point"><b>دوری، پایان همراهی نیست</b><span>مهر خانواده می‌تواند از مرزها و فاصله‌ها عبور کند.</span></div>
+  </div>
  </div>
 </section>
 <section class="section values" id="values">
@@ -222,13 +269,24 @@ footer{background:#e9e6da;border-top:1px solid #d7c9a8;padding:26px 0;color:#6b7
   </div>
  </div>
 </section>
+
+<section class="section container" id="arts">
+ <div class="section-head"><div class="eyebrow">TALENT & CRAFT</div><span class="section-index">هنرها و توانایی‌ها</span><h2>هنرهایی که هرکدام رنگی به زندگی می‌دهند</h2><p>این تصاویر، عکس‌های نمادین از حرفه‌ها هستند و به‌عنوان پرتره واقعی اعضای خانواده معرفی نمی‌شوند.</p></div>
+ <div class="skill-grid">
+  <article class="skill-card"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" alt="آشپزی در آشپزخانه" loading="lazy"><div><small>آشپزی و خانه</small><h3>هنر خاله روزینا</h3><p>آشپزی فقط آماده‌کردن غذا نیست؛ هنری است که با سلیقه، حوصله و مهر، فضای خانه را گرم می‌کند.</p></div></article>
+  <article class="skill-card"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" alt="طراحی و کاشت ناخن" loading="lazy"><div><small>زیبایی و خلاقیت</small><h3>مسیر هنری فرشته</h3><p>فعالیت در حوزه کاشت ناخن و ساخت محتوای یوتیوب؛ فرصتی برای تمرین، یادگیری و نشان‌دادن خلاقیت.</p></div></article>
+  <article class="skill-card"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" alt="فضای حرفه آرایشگری" loading="lazy"><div><small>آرایشگری</small><h3>مهارت نعمت</h3><p>آرایشگری حرفه‌ای مبتنی بر دقت، سلیقه، ارتباط خوب با مشتری و تمرین پیوسته است.</p></div></article>
+  <article class="skill-card"><img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85" alt="پارچه و هنر خیاطی" loading="lazy"><div><small>دوخت و طراحی</small><h3>هنر فرهاد</h3><p>خیاطی ترکیبی از اندازه‌گیری دقیق، شناخت پارچه، ظرافت دست و تبدیل ایده به پوشاک کاربردی است.</p></div></article>
+ </div>
+ <div class="long-note"><b>هر هنر، داستانی از پشتکار است.</b> در این خانه‌ی خانوادگی، قرار نیست موفقیت‌ها با هم مقایسه شوند؛ هر تلاش ارزش دیده‌شدن دارد. از دست‌پختی که خاطره می‌سازد تا مهارتی که با تمرین رشد می‌کند، همه بخشی از رنگارنگی خانواده‌اند.</div>
+</section>
 <section class="section container" id="members">
- <div class="section-head"><div class="eyebrow">FAMILY PORTRAITS</div><span class="section-index">۰۴ / چهره‌های خانواده</span><h2>هرکدام، دنیایی از هنر و مهر</h2><p>برای آشنایی با هر عضو، کارت او را انتخاب کن و منوی اختصاصی‌اش را باز کن.</p></div>
+ <div class="section-head"><div class="eyebrow">FAMILY PORTRAITS</div><span class="section-index">۰۴ / چهره‌های خانواده</span><h2>هرکدام، دنیایی از هنر و مهر</h2><p>هر عضو بخشی از هویت این خانواده است؛ با کارت‌ها آشنا شو و جزئیات هنر و مسیر هرکدام را بخوان.</p></div>
  <div class="people-grid">
-  <article class="person person-rose" id="rozinah"><div class="avatar">🍲</div><span class="person-kicker">مادر خانواده</span><h3>خاله روزینا</h3><p>افغانستان · هنرمند آشپزی</p><p>دست‌پختی با طعم‌هایی که فراموش نمی‌شوند.</p><details class="member-menu"><summary>منوی اختصاصی روزینا <span>＋</span></summary><div class="member-menu-content"><b>هنر و ویژگی</b><p>آشپزی با طعم‌های باور نکردنی؛ گرمای خانه در عطر و مزه‌ی غذاهای او جاری است.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
-  <article class="person person-lilac" id="fereshteh"><div class="avatar">💅</div><span class="person-kicker">هنر و خلاقیت</span><h3>فرشته</h3><p>۱۷ ساله · افغانستان</p><p>یوتیوبر در زمینه کاشت ناخن · متولد ۱۸ شهریور</p><details class="member-menu"><summary>منوی اختصاصی فرشته <span>＋</span></summary><div class="member-menu-content"><b>هنر و فعالیت</b><p>تولید محتوای یوتیوب در حوزه کاشت ناخن و دنبال کردن دنیای زیبایی و طراحی.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
-  <article class="person person-sand" id="nemat"><div class="avatar">✂️</div><span class="person-kicker">هنر آرایشگری</span><h3>نعمت</h3><p>۱۵ ساله · افغانستان</p><p>آرایشگر</p><details class="member-menu"><summary>منوی اختصاصی نعمت <span>＋</span></summary><div class="member-menu-content"><b>هنر و فعالیت</b><p>در مسیر کار آرایشگری و آموختن تجربه‌های تازه در این حرفه.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
-  <article class="person person-blue" id="farhad"><div class="avatar">🧵</div><span class="person-kicker">هنر خیاطی</span><h3>فرهاد</h3><p>سوئیس · خیاط</p><p>با هنر دوخت‌ودوز، رد ظرافت را در پارچه‌ها می‌نشاند.</p><details class="member-menu"><summary>منوی اختصاصی فرهاد <span>＋</span></summary><div class="member-menu-content"><b>هنر و محل زندگی</b><p>زندگی در سوئیس و فعالیت در حرفه‌ی خیاطی؛ فاصله‌ی جغرافیایی از مهر خانواده کم نمی‌کند.</p><a href="#journey">مسیر خانواده ←</a></div></details></article>
+  <article class="person person-rose" id="rozinah"><div class="avatar">🍲</div><span class="person-kicker">مادر خانواده</span><h3>خاله روزینا</h3><p>افغانستان · هنرمند آشپزی</p><p>دست‌پختی با طعم‌هایی که فراموش نمی‌شوند.</p><details class="member-menu"><summary>منوی اختصاصی روزینا <span>＋</span></summary><div class="member-menu-content"><b>هنر و ویژگی</b><p>آشپزی او با طعم‌های به‌یادماندنی شناخته می‌شود. در این روایت، روزینا نماد گرمای خانه، سلیقه در آشپزی و مهربانی‌ای است که در دورهمی‌های خانوادگی معنا پیدا می‌کند. عطر غذا گاهی خودش یک خاطره‌ی ماندگار است.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
+  <article class="person person-lilac" id="fereshteh"><div class="avatar">💅</div><span class="person-kicker">هنر و خلاقیت</span><h3>فرشته</h3><p>۱۷ ساله · افغانستان</p><p>یوتیوبر در زمینه کاشت ناخن · متولد ۱۸ شهریور</p><details class="member-menu"><summary>منوی اختصاصی فرشته <span>＋</span></summary><div class="member-menu-content"><b>هنر و فعالیت</b><p>فرشته در حوزه کاشت ناخن محتوا تولید می‌کند و مسیر خلاقیتش را در یوتیوب دنبال می‌کند. این کار به دقت، تمرین، سلیقه بصری و ارتباط با مخاطب نیاز دارد. هر تجربه تازه می‌تواند فرصتی برای بهترشدن باشد.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
+  <article class="person person-sand" id="nemat"><div class="avatar">✂️</div><span class="person-kicker">هنر آرایشگری</span><h3>نعمت</h3><p>۱۵ ساله · افغانستان</p><p>آرایشگر</p><details class="member-menu"><summary>منوی اختصاصی نعمت <span>＋</span></summary><div class="member-menu-content"><b>هنر و فعالیت</b><p>نعمت در افغانستان به آرایشگری مشغول است. این حرفه با مهارت دست، شناخت سلیقه افراد، رعایت نظم و بهداشت و تمرین مداوم پیشرفت می‌کند. تلاش و یادگیری، بخش مهمی از مسیر حرفه‌ای اوست.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
+  <article class="person person-blue" id="farhad"><div class="avatar">🧵</div><span class="person-kicker">هنر خیاطی</span><h3>فرهاد</h3><p>سوئیس · خیاط</p><p>با هنر دوخت‌ودوز، رد ظرافت را در پارچه‌ها می‌نشاند.</p><details class="member-menu"><summary>منوی اختصاصی فرهاد <span>＋</span></summary><div class="member-menu-content"><b>هنر و محل زندگی</b><p>فرهاد در سوئیس زندگی می‌کند و حرفه‌اش خیاطی است. خیاطی هنری دقیق است؛ از انتخاب پارچه و اندازه‌گیری تا برش و دوخت نهایی. زندگی در کشوری دور، او را از ریشه‌ها و پیوند خانوادگی جدا نمی‌کند.</p><a href="#journey">مسیر خانواده ←</a></div></details></article>
  </div>
 </section>
 <section class="container section" id="message">
