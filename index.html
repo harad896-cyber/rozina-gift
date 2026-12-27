@@ -9,6 +9,8 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="خانواده امینی | خانه‌ی مهر"><meta name="twitter:description" content="از بامیان تا جهان؛ خانه‌ای برای روایت خانواده امینی.">
 <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" fetchpriority="high">
 <title>خانواده امینی | خانه‌ی مهر</title>
+<link rel="canonical" href="https://harad896-cyber.github.io/rozina-gift/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%2318382b%22/%3E%3Cpath d=%22M13 42C23 13 43 12 51 24 39 22 30 31 30 47 25 36 20 34 13 42Z%22 fill=%22%23e6d3a0%22/%3E%3Ccircle cx=%2244%22 cy=%2245%22 r=%224%22 fill=%22%23c5a36a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="dns-prefetch" href="//commons.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -189,6 +191,33 @@ img.image-fallback{object-fit:cover}
   .hero-art:before,.brand-mark:after{display:none}
   .hero-art img{animation:none}
 }
+/* نسخه چاپی مرتب برای نگهداری یادگاری خانواده */
+@page{size:A4;margin:16mm}
+@media print{
+  :root{--ink:#20352b;--muted:#59665d;--cream:#fff;--paper:#fff}
+  html,body{background:#fff!important;color:#20352b!important;font-size:10pt;overflow:visible!important}
+  header,.topline,.progress,.to-top,.scroll-cue,.nav-tools,.hero-actions,.gallery-tools,.lightbox,.skip-link{display:none!important}
+  .wrap{width:100%;max-width:none}
+  .hero{min-height:0;padding:12mm 0;grid-template-columns:1fr 1fr;gap:8mm;break-inside:avoid}
+  .hero-art{height:85mm;box-shadow:none}
+  .section{padding:10mm 0;break-inside:auto}
+  .section-head{margin-bottom:7mm}
+  .intro-band,.gallery,footer,.constellation{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .person,.country,.skill,.value,.roots-panel,.letter-card,.faq-item{break-inside:avoid;box-shadow:none}
+  .people,.country-grid,.skills,.value-grid{gap:4mm}
+  .reveal{opacity:1!important;transform:none!important}
+  .gallery-item{break-inside:avoid}
+  .gallery-item.hidden{display:block!important}
+  a{color:inherit!important;text-decoration:none!important}
+  .faq-intro{position:static}
+  .footer-main{padding-bottom:4mm}
+  footer{padding:8mm 0}
+}
+@media(forced-colors:active){
+  .btn,.theme-trigger,.filter,.country,.person,.value,.faq-item{border:1px solid CanvasText}
+  :focus-visible{outline:2px solid Highlight!important}
+}
+
 </style>
 </head>
 <body>
