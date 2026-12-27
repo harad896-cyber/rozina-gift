@@ -380,6 +380,17 @@ body[data-theme="night"] .profile-sheet{background:var(--paper);color:var(--ink)
 }
 @media(prefers-reduced-motion:reduce){.profile-overlay,.profile-sheet{transition:none!important}}
 
+
+.flower-showcase{padding:88px 0;background:#09090d;color:#f8edf3;position:relative;overflow:hidden;isolation:isolate}
+.flower-showcase:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,#4b123333,transparent 42%),radial-gradient(ellipse at 50% 100%,#173b3028,transparent 50%)}
+.flower-showcase .section-head h2{color:#fff0f5}.flower-showcase .section-head p{color:#c6b5c1}.flower-showcase .eyebrow{color:#e8a9c5}
+.flower-stage{width:min(100%,900px);height:590px;margin:0 auto;position:relative;border:1px solid #d5a5c52b;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#281020 0%,#100b14 48%,#07080b 100%);box-shadow:0 28px 85px #0008}
+.flower-stage:before{content:"";position:absolute;inset:0;opacity:.17;background:repeating-linear-gradient(0deg,transparent 0 31px,#a98a9c14 32px),linear-gradient(90deg,transparent 49.9%,#b28ca31c 50%,transparent 50.1%);pointer-events:none}
+.flower-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flower-caption{position:absolute;right:26px;bottom:23px;z-index:2;pointer-events:none}.flower-caption small{display:block;color:#d9a6bd;font-size:9px;letter-spacing:2px}.flower-caption b{display:block;font-size:19px;color:#fff0f5}
+.flower-seal{position:absolute;left:25px;bottom:24px;border:1px solid #e8c7d45c;border-radius:13px;padding:8px 13px;color:#e8c7d4;font-size:10px;transform:rotate(-7deg);background:#160d18aa}
+.flower-note{max-width:680px;margin:18px auto 0;text-align:center;color:#bcaab6;font-size:11px;line-height:2.2}
+@media(max-width:600px){.flower-showcase{padding:65px 0}.flower-stage{height:470px;border-radius:22px}.flower-caption{right:17px;bottom:16px}.flower-seal{left:15px;bottom:16px}.flower-caption b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -432,6 +443,13 @@ body[data-theme="night"] .profile-sheet{background:var(--paper);color:var(--ink)
 <article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="فضای حرفه آرایشگری"><div class="skill-body"><small>آرایشگری</small><h3>مهارت نعمت</h3><p>دقت دست، سلیقه و تمرین روزانه.</p></div></article>
 <article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="پارچه و ابزار خیاطی"><div class="skill-body"><small>دوخت و طراحی</small><h3>هنر فرهاد</h3><p>ظرافت در اندازه‌گیری، برش و دوخت.</p></div></article>
 </div></section>
+<section class="flower-showcase section" id="flower" aria-labelledby="flowerTitle">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">هدیه‌ای از جنس نور</div><span class="index">یک گل برای خانواده امینی</span><h2 id="flowerTitle">گلی که هیچ‌وقت پژمرده نمی‌شود</h2><p>یک دسته‌گل رز صورتی، ساخته‌شده از هزاران نقطه‌ی نور؛ آرام می‌چرخد و مثل یک یادگاری زنده در این خانه می‌درخشد.</p></div>
+  <div class="flower-stage" id="flowerStage"><canvas id="particleRose" role="img" aria-label="دسته‌گل رز صورتی سه‌بعدی ساخته‌شده از ذرات نور، با برگ‌های سبز و روبان درخشان"></canvas><div class="flower-caption"><small>AMINI FAMILY · FOREVER IN BLOOM</small><b>برای عزیزان این خانه</b></div><div class="flower-seal">✦ با مهر، همیشه تازه ✦</div></div>
+  <p class="flower-note">این گل یک اثر نمایشی تعاملی است؛ با ذرات نور در مرورگر ساخته می‌شود و به عکس یا فایل ویدئویی خارجی وابسته نیست.</p>
+ </div>
+</section>
 <section class="gallery section" id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">بامیان در قاب تصویر</div><span class="index">گالری تصویری</span><h2>چشم‌اندازهایی از سرزمین ریشه‌ها</h2><p>قاب‌هایی از دره، کوهستان و طبیعت بامیان؛ عکس‌ها برای معرفی مکان‌اند.</p></div><div class="gallery-tools"><button class="filter active" data-filter="all" aria-pressed="true">همه قاب‌ها</button><button class="filter" data-filter="mountain" aria-pressed="false">کوهستان</button><button class="filter" data-filter="heritage" aria-pressed="false">میراث تاریخی</button><button class="filter" data-filter="land" aria-pressed="false">طبیعت و زندگی</button></div><p class="gallery-status" id="galleryStatus" aria-live="polite">۶ قاب تصویری</p><div class="gallery-grid">
 <figure class="gallery-item" data-category="heritage"><img width="1200" height="800" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" loading="lazy" alt="دره بامیان"><figcaption>دره‌ی بامیان</figcaption></figure>
 <figure class="gallery-item" data-category="mountain"><img width="1200" height="800" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan.jpg?width=1000" loading="lazy" alt="کوهستان بامیان"><figcaption>کوهستان بامیان</figcaption></figure>
@@ -647,6 +665,42 @@ body[data-theme="night"] .profile-sheet{background:var(--paper);color:var(--ink)
       });
     }, { rootMargin: '-25% 0px -65% 0px' });
     targets.forEach(target => activeObserver.observe(target));
+  }
+
+
+  // Procedural particle rose bouquet; render only while visible.
+  const roseCanvas=q('#particleRose'), roseStage=q('#flowerStage');
+  if(roseCanvas&&roseStage){
+    const ctx=roseCanvas.getContext('2d',{alpha:true});
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w=0,h=0,dpr=1,angle=0,frame=0,visible=false;
+    const points=[];
+    for(let layer=0;layer<7;layer++){
+      const count=430-layer*28;
+      for(let i=0;i<count;i++){
+        const u=i/count,a=u*Math.PI*2+layer*.53,edge=Math.pow(Math.max(0,Math.sin(u*Math.PI)),.7);
+        const r=20+layer*10+edge*(18+layer*5)+Math.sin(a*5+layer)*4;
+        points.push({x:Math.cos(a)*r,y:Math.sin(a)*r*.68,z:118-layer*12+Math.cos(a*3+layer*.7)*(8+edge*13)-edge*10,hue:326+layer*1.6,size:.75+Math.random()*1.25,alpha:.48+Math.random()*.5,phase:Math.random()*6.28});
+      }
+    }
+    for(let i=0;i<1050;i++){const a=i*.19,r=2.2*Math.sqrt(i);points.push({x:Math.cos(a)*r,y:Math.sin(a)*r*.72,z:143+Math.sin(a*2)*4,hue:333,size:.65+Math.random()*1.1,alpha:.5+Math.random()*.5,phase:Math.random()*6.28})}
+    for(let i=0;i<680;i++){const side=i%2?1:-1,t=(i%340)/340,a=t*Math.PI*5,r=48+Math.sin(a*1.7)*16;points.push({x:side*(r+Math.cos(a)*18),y:Math.sin(a)*34-38,z:35-t*82,hue:150,size:.8+Math.random()*1.35,alpha:.35+Math.random()*.5,phase:Math.random()*6.28,green:true})}
+    for(let stem=0;stem<19;stem++)for(let j=0;j<90;j++){const t=j/89,x=(stem-9)*2.1*(1-t)+Math.sin(t*2.7+stem)*7;points.push({x,y:-55-t*195,z:18-t*30,hue:0,size:.55+Math.random()*.8,alpha:.3+Math.random()*.55,phase:Math.random()*6.28,silver:true})}
+    for(let i=0;i<440;i++){const t=i/440*Math.PI*2,bow=i%2?1:-1;points.push({x:Math.cos(t)*39*bow,y:-165+Math.sin(t)*18,z:10+Math.sin(t*2)*3,hue:0,size:.8+Math.random()*1.1,alpha:.45+Math.random()*.5,phase:Math.random()*6.28,silver:true})}
+    function draw(time){
+      ctx.clearRect(0,0,w,h);const scale=Math.min(w/570,h/510)*.91,cx=w*.5,cy=h*.49,co=Math.cos(angle),si=Math.sin(angle);
+      const glow=ctx.createRadialGradient(cx,cy-100*scale,3,cx,cy-100*scale,175*scale);glow.addColorStop(0,'#e82b8130');glow.addColorStop(1,'#e82b8100');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+      const sorted=points.map(p=>{const x=p.x*co-p.z*si*.17,z=p.x*si+p.z*co,per=520/(520+z);return {...p,sx:cx+x*scale*per,sy:cy-p.y*scale*per+z*.08*scale,depth:z,per}}).sort((a,b)=>a.depth-b.depth);
+      for(const p of sorted){const alpha=p.alpha*(.72+.28*Math.sin(time*.0015+p.phase)),color=p.green?'rgba(57,167,119,'+alpha+')':p.silver?'rgba(235,222,235,'+alpha+')':'hsla('+p.hue+',88%,65%,'+alpha+')';ctx.beginPath();ctx.fillStyle=color;ctx.shadowBlur=p.green?3:7;ctx.shadowColor=color;ctx.arc(p.sx,p.sy,Math.max(.35,p.size*p.per*scale*1.15),0,Math.PI*2);ctx.fill()}
+      ctx.shadowBlur=0;
+      for(let i=0;i<9;i++){const t=time*.00018+i*2.4,x=cx+Math.sin(t)*w*.31,y=cy-80*scale+Math.cos(t*1.4)*125;ctx.save();ctx.translate(x,y);ctx.rotate(t);ctx.fillStyle='#ed6ba477';ctx.beginPath();ctx.ellipse(0,0,3.2,7,0,0,Math.PI*2);ctx.fill();ctx.restore()}
+    }
+    function resize(){const r=roseStage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(window.devicePixelRatio||1,1.5);roseCanvas.width=Math.round(w*dpr);roseCanvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(0)}
+    function tick(t){frame=0;if(!visible)return;if(!reduced)angle+=.0023;draw(t);if(!reduced)frame=requestAnimationFrame(tick)}
+    function start(){if(visible&&!frame){if(reduced)draw(0);else frame=requestAnimationFrame(tick)}}
+    if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)start();else if(frame){cancelAnimationFrame(frame);frame=0}},{rootMargin:'100px'});observer.observe(roseStage)}else{visible=true;start()}
+    if('ResizeObserver'in window)new ResizeObserver(resize).observe(roseStage);else window.addEventListener('resize',resize,{passive:true});
+    resize();
   }
 
   const year = q('#year');
