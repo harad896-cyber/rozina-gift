@@ -5,6 +5,9 @@
 <meta name="theme-color" content="#172d25">
 <meta name="description" content="روایت خانواده امینی؛ ریشه‌هایی از بامیان، خاطره‌هایی از راه‌های دور و پیوندی از مهر.">
 <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="خانواده امینی | روایت ریشه‌ها و مهر"><meta property="og:description" content="از بامیان تا جهان؛ خانه‌ای برای روایت خانواده امینی."><meta property="og:url" content="https://harad896-cyber.github.io/rozina-gift/">
+<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="خانواده امینی | خانه‌ی مهر"><meta name="twitter:description" content="از بامیان تا جهان؛ خانه‌ای برای روایت خانواده امینی.">
+<link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" fetchpriority="high">
 <title>خانواده امینی | خانه‌ی مهر</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -140,7 +143,29 @@ img.image-fallback{object-fit:cover}
 @media(max-width:780px){.hero-stats{margin:26px auto 0}.story-path{padding:12px;gap:6px}.story-connector{width:12px;flex-basis:12px}}
 @media(max-width:520px){.hero-stats{gap:11px;padding:11px 12px}.hero-stats b{font-size:20px}.hero-stats span{font-size:8px}.story-path{align-items:flex-start;flex-direction:column;gap:8px}.story-node{width:100%}.story-connector{height:10px;width:1px;flex:0 0 10px;border-top:0;border-right:1px dashed #d1b87b77;margin-right:14px}}
 
-</style>
+
+/* بخش پرسش‌های راهنما و تکمیل جزئیات تجربه */
+.faq{padding:105px 0;background:#eee9dc}
+.faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:start}
+.faq-intro{position:sticky;top:125px}
+.faq-intro h2{font-size:clamp(25px,3vw,38px);line-height:1.55;margin:10px 0;color:#203b2d}
+.faq-intro p{font-size:12px;color:#778177;max-width:330px;line-height:2.2}
+.faq-link{display:inline-flex;align-items:center;gap:12px;margin-top:18px;color:#8a7047;font-size:11px;font-weight:800;border-bottom:1px solid #c9b486;padding-bottom:7px}
+.faq-link span{font-size:18px;transition:transform .2s}.faq-link:hover span{transform:translateX(-4px)}
+.faq-list{display:grid;gap:11px}
+.faq-item{background:#fffdf8;border:1px solid #e3dac7;border-radius:17px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item[open]{border-color:#c6ad7c;box-shadow:0 12px 30px #213c2b0b}
+.faq-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:35px 1fr 25px;align-items:center;gap:12px;padding:17px 19px;font-size:12px;font-weight:800;color:#304536}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-number{font-size:10px;color:#a38b5d;font-weight:700}
+.faq-item summary>b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f1eddf;color:#8c7449;font-size:15px;transition:transform .2s}
+.faq-item[open] summary>b{transform:rotate(45deg);background:#e8eddf}
+.faq-answer{padding:0 66px 19px 24px;color:#748075;font-size:11px;line-height:2.2;animation:faqIn .25s ease}
+@keyframes faqIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.faq-item summary:focus-visible{outline-offset:-4px!important;border-radius:14px}
+@media(max-width:780px){.faq{padding:75px 0}.faq-layout{grid-template-columns:1fr;gap:25px}.faq-intro{position:static}.faq-intro p{max-width:520px}}
+@media(max-width:420px){.faq-item summary{grid-template-columns:26px 1fr 23px;gap:8px;padding:14px 12px;font-size:11px}.faq-answer{padding:0 46px 16px 15px;font-size:10px}}
+\n</style>
 </head>
 <body>
 <a class="skip-link" href="#home">رفتن به محتوای اصلی</a>
@@ -148,7 +173,7 @@ img.image-fallback{object-fit:cover}
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark">❧</span><span><b>خانواده امینی</b><small>خانه‌ی مهر · ریشه در بامیان</small></span></a>
 <nav id="mainNav" aria-label="فهرست سایت">
-<a href="#home" class="active">خانه</a><a href="#story">داستان ما</a><a href="#roots">ریشه‌ها</a><a href="#journey">سفرها</a><a href="#members">اعضا</a><a href="#arts">هنرها</a><a href="#gallery">گالری</a><a href="#values">ارزش‌ها</a><a href="#letter">یادداشت مهر</a>
+<a href="#home" class="active">خانه</a><a href="#story">داستان ما</a><a href="#roots">ریشه‌ها</a><a href="#journey">سفرها</a><a href="#members">اعضا</a><a href="#arts">هنرها</a><a href="#gallery">گالری</a><a href="#faq">پرسش‌ها</a><a href="#values">ارزش‌ها</a><a href="#letter">یادداشت مهر</a>
 </nav>
 <div class="nav-tools"><div class="theme-wrap" id="themeWrap"><button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false">◈ قالب نمایش⌄</button><div class="theme-menu"><button class="theme-choice" data-theme="classic" aria-pressed="true"><span>زمرد و عاج</span><span>✓</span></button><button class="theme-choice" data-theme="royal" aria-pressed="false"><span>طلایی سلطنتی</span><span>✓</span></button><button class="theme-choice" data-theme="night" aria-pressed="false"><span>شب زمردی</span><span>✓</span></button></div></div><button class="menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-controls="mainNav" aria-expanded="false">☰</button></div>
 </div></header>
@@ -185,12 +210,18 @@ img.image-fallback{object-fit:cover}
 <figure class="gallery-item" data-category="land"><img decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ploughed%20field%20and%20Kuchi%20tents%20in%20the%20Bamiyan%20Valley.jpg?width=900" loading="lazy" alt="زمین‌های کشاورزی و چادرها در دره بامیان"><figcaption>زندگی در دره</figcaption></figure>
 <figure class="gallery-item" data-category="mountain"><img decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Irrigation%20channel%20and%20cliffs%20in%20the%20Bamiyan%20Valley.jpg?width=900" loading="lazy" alt="جوی آب و صخره‌های بامیان"><figcaption>آب و صخره</figcaption></figure>
 </div></div></section>
+<section class="faq section" id="faq"><div class="wrap faq-layout"><div class="faq-intro"><div class="eyebrow">پرسش‌های کوتاه</div><h2>چند نکته درباره این روایت</h2><p>برای اینکه داستان خانواده و تصویرهای این صفحه روشن و درست فهمیده شوند.</p><a class="faq-link" href="#letter">رفتن به یادداشت آراد <span>←</span></a></div><div class="faq-list">
+<details class="faq-item"><summary><span class="faq-number">۰۱</span><span>ریشه خانواده امینی از کجاست؟</span><b>＋</b></summary><div class="faq-answer">ریشه خانوادگی که در این سایت روایت می‌شود به بامیان و پیشینه هزاره پیوند دارد؛ سرزمینی که بخشی از هویت و خاطره‌های خانواده است.</div></details>
+<details class="faq-item"><summary><span class="faq-number">۰۲</span><span>آیا تصویرهای اعضای خانواده در سایت واقعی‌اند؟</span><b>＋</b></summary><div class="faq-answer">خیر؛ تا زمانی که عکس واقعی هر عضو در اختیارمان قرار نگیرد، از تصویر ساختگی به‌عنوان پرتره او استفاده نمی‌کنیم. تصویرهای بخش هنر، نمونه‌های موضوعی‌اند و عکس‌های گالری، چشم‌اندازهای بامیان را نشان می‌دهند.</div></details>
+<details class="faq-item"><summary><span class="faq-number">۰۳</span><span>اعضای خانواده در کدام سرزمین‌ها زندگی کرده‌اند؟</span><b>＋</b></summary><div class="faq-answer">افغانستان خانه و محل زندگی بیشتر اعضاست. در روایت سفرها نام پاکستان، هند، ایران و ترکیه نیز آمده و فرهاد در سوئیس زندگی می‌کند.</div></details>
+<details class="faq-item"><summary><span class="faq-number">۰۴</span><span>چرا این وب‌سایت ساخته شده است؟</span><b>＋</b></summary><div class="faq-answer">این صفحه یادگاری دیجیتال برای نگهداری روایت ریشه‌ها، معرفی هنرها و ثبت پیوندهای خانواده امینی است؛ تا خاطره‌ها در یک جای مرتب و ماندگار کنار هم بمانند.</div></details>
+</div></div></section>
 <section class="values section" id="values"><div class="wrap"><div class="section-head"><div class="eyebrow">پیوندهای ماندگار</div><span class="index">ارزش‌های خانوادگی</span><h2>چیزهایی که از فاصله‌ها قوی‌ترند</h2><p>خانه با توجه، احترام و همراهی ساخته می‌شود؛ هر روز و در هر نقطه‌ای از جهان.</p></div><div class="value-grid">
 <article class="value"><div class="icon">♡</div><h3>مهر و محبت</h3><p>حضور در دل یکدیگر، حتی از راه دور.</p></article><article class="value"><div class="icon">✧</div><h3>احترام</h3><p>دیدن ارزش و تفاوت‌های هر عضو خانواده.</p></article><article class="value"><div class="icon">⌂</div><h3>ریشه‌ها</h3><p>زنده نگه‌داشتن فرهنگ، زبان و خاطره‌ها.</p></article><article class="value"><div class="icon">∞</div><h3>همراهی</h3><p>پشتیبانی از تلاش‌ها و روزهای دشوار.</p></article>
 </div></div></section>
 <section class="letter" id="letter"><div class="wrap"><div class="letter-card"><div class="eyebrow" style="justify-content:center">یادداشتی از آراد</div><blockquote>«خانواده یعنی ریشه‌هایی که ما را به هم پیوند می‌دهند؛ حتی اگر شاخه‌ها دور از هم باشند، مهر در دل‌ها جاری می‌ماند.»</blockquote><p>برای سلامتی، آرامش و روزهایی روشن برای همه عزیزان خانواده امینی.</p><div class="letter-sign">با مهر و احترام · آراد</div></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-main"><div class="footer-brand">خانواده امینی<small>خانه‌ای برای خاطره‌ها و پیوندها</small></div><div class="footer-links"><a href="#home">خانه</a><a href="#roots">ریشه‌ها</a><a href="#members">اعضا</a><a href="#gallery">گالری</a><a href="#letter">یادداشت مهر</a></div></div><div class="footer-bottom"><span>خانواده امینی · روایت ریشه‌ها و مهر</span><span>با مهر، از طرف آراد © <span id="year"></span></span><span>تصویر بامیان: <a href="https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg" target="_blank" rel="noopener noreferrer">Wendy Tanner</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">مجوز CC BY 2.0</a></span></div></div></footer>
+<footer><div class="wrap"><div class="footer-main"><div class="footer-brand">خانواده امینی<small>خانه‌ای برای خاطره‌ها و پیوندها</small></div><div class="footer-links"><a href="#home">خانه</a><a href="#roots">ریشه‌ها</a><a href="#members">اعضا</a><a href="#faq">پرسش‌ها</a><a href="#gallery">گالری</a><a href="#letter">یادداشت مهر</a></div></div><div class="footer-bottom"><span>خانواده امینی · روایت ریشه‌ها و مهر</span><span>با مهر، از طرف آراد © <span id="year"></span></span><span>تصویر بامیان: <a href="https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg" target="_blank" rel="noopener noreferrer">Wendy Tanner</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">مجوز CC BY 2.0</a></span></div></div></footer>
 <button class="to-top" id="toTop" aria-label="بازگشت به بالای صفحه">↑</button>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش تصویر گالری" tabindex="-1"><button class="close" type="button" aria-label="بستن پنجره تصویر">×</button><button class="prev" type="button" aria-label="تصویر قبلی">›</button><img decoding="async" alt=""><button class="next" type="button" aria-label="تصویر بعدی">‹</button></div>
 <script>
