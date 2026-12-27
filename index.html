@@ -534,6 +534,39 @@ footer{background:#142f23;color:#e0e4d8;border:0;padding:35px 0}
 @media(max-width:600px){.gallery-toolbar{gap:7px}.gallery-filter{padding:8px 12px;font-size:11px}.gallery-photo img{min-height:190px}#photoLightbox .lightbox-prev{right:8px}#photoLightbox .lightbox-next{left:8px}#photoLightbox .lightbox-close{top:10px;left:10px}}
 @media(prefers-reduced-motion:reduce){.gallery-filter,.gallery-photo{transition:none!important}}
 
+
+/* Mother of the family — a gentle Milky Way signature */
+.people-grid .mother-feature{grid-column:1/-1;position:relative;isolation:isolate;overflow:hidden;min-height:320px;padding:35px 22px 26px;border:1px solid #c9ad72;border-radius:26px;background:radial-gradient(ellipse at 50% 5%,#fff7df 0,#fffaf0 34%,#f4efe2 72%,#e8eee6 100%);box-shadow:0 18px 55px #6b59301c}
+.mother-feature:before{content:"";position:absolute;inset:12px;border:1px solid #c8ae7955;border-radius:19px;pointer-events:none}
+.mother-feature:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;top:-150px;left:calc(50% - 135px);background:#f4dfaa55;filter:blur(35px);z-index:-1}
+.mother-cosmos{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.cosmos-orbit{position:absolute;left:50%;top:48px;width:230px;height:92px;border:1px solid #c3a15b66;border-radius:50%;transform:translateX(-50%) rotate(-12deg);animation:orbitGlow 5s ease-in-out infinite}
+.cosmos-orbit.orbit-two{width:300px;height:125px;top:31px;transform:translateX(-50%) rotate(18deg);border-color:#9baf9c55;animation-delay:-2.5s}
+.cosmos-star{position:absolute;color:#b58a3d;text-shadow:0 0 12px #d6b66b99;animation:starTwinkle 2.8s ease-in-out infinite}
+.star-a{top:38px;right:calc(50% - 142px);font-size:21px}
+.star-b{top:100px;left:calc(50% - 150px);font-size:17px;animation-delay:-.8s}
+.star-c{top:21px;left:calc(50% + 118px);font-size:13px;animation-delay:-1.4s}
+.star-d{top:122px;right:calc(50% - 165px);font-size:32px;animation-delay:-.5s}
+.cosmos-moon{position:absolute;top:23px;right:calc(50% - 158px);font-size:27px;color:#a98548;filter:drop-shadow(0 0 9px #dfc27a);animation:moonDrift 9s ease-in-out infinite}
+.mother-feature .avatar{position:relative;z-index:1;width:82px;height:82px;border-radius:50%;font-size:34px;background:linear-gradient(145deg,#fff3d4,#e8eadc);border:1px solid #c9a65e;box-shadow:0 0 0 7px #c7a96819,0 0 32px #c7a96855;margin-bottom:15px}
+.mother-feature .person-kicker{position:relative;z-index:1;letter-spacing:.04em;color:#9a783c}
+.mother-name{position:relative;z-index:1!important;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:clamp(23px,3vw,31px)!important;color:#38513e!important;margin:2px 0 7px!important}
+.name-galaxy{position:relative;display:inline-block;width:38px;height:38px;vertical-align:middle}
+.name-galaxy i,.name-galaxy b,.name-galaxy em{position:absolute;font-style:normal;font-weight:400;left:50%;top:50%;transform-origin:-3px -3px}
+.name-galaxy i{color:#b48b3e;font-size:17px;animation:nameOrbit 4s linear infinite}
+.name-galaxy b{color:#a98b55;font-size:19px;animation:nameOrbit 6s linear infinite reverse}
+.name-galaxy em{color:#d1ad61;font-size:13px;animation:nameOrbit 3s linear infinite}
+.mother-feature>p{position:relative;z-index:1;font-size:13px!important}
+.mother-feature .mother-dedication{color:#68775f;font-size:14px!important;margin-top:8px}
+.mother-caption{position:relative;z-index:1;margin:13px auto 0;color:#927443;font-size:11px;letter-spacing:.02em}
+.mother-caption span{padding:0 7px;color:#b58d45}
+.mother-feature .member-menu{position:relative;z-index:1;width:min(460px,100%);margin:18px auto 0;text-align:right}
+@keyframes nameOrbit{from{transform:rotate(0deg) translateX(14px) rotate(0deg)}to{transform:rotate(360deg) translateX(14px) rotate(-360deg)}}
+@keyframes starTwinkle{0%,100%{opacity:.42;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes moonDrift{0%,100%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(-9px,7px) rotate(8deg)}}
+@keyframes orbitGlow{0%,100%{opacity:.35;filter:blur(.2px)}50%{opacity:.85;filter:blur(1px)}}
+@media(max-width:600px){.people-grid .mother-feature{min-height:300px;padding:30px 16px 22px}.cosmos-orbit{width:190px;height:80px}.cosmos-orbit.orbit-two{width:250px;height:108px}.mother-feature .avatar{width:74px;height:74px}.mother-name{font-size:25px!important}.star-a{right:calc(50% - 119px)}.star-b{left:calc(50% - 128px)}.cosmos-moon{right:calc(50% - 135px)}}
+@media(prefers-reduced-motion:reduce){.cosmos-orbit,.cosmos-star,.cosmos-moon,.name-galaxy i,.name-galaxy b,.name-galaxy em{animation:none!important}}
 </style>
 </head>
 <body>
@@ -635,7 +668,7 @@ footer{background:#142f23;color:#e0e4d8;border:0;padding:35px 0}
 <section class="section container" id="members">
  <div class="section-head"><div class="eyebrow">FAMILY PORTRAITS</div><span class="section-index">۰۴ / چهره‌های خانواده</span><h2>هرکدام، دنیایی از هنر و مهر</h2><p>هر عضو بخشی از هویت این خانواده است؛ با کارت‌ها آشنا شو و جزئیات هنر و مسیر هرکدام را بخوان.</p></div>
  <div class="people-grid">
-  <article class="person person-rose" id="rozinah"><div class="avatar">🍲</div><span class="person-kicker">مادر خانواده</span><h3>خاله روزینا</h3><p>افغانستان · هنرمند آشپزی</p><p>دست‌پختی با طعم‌هایی که فراموش نمی‌شوند.</p><details class="member-menu"><summary>منوی اختصاصی روزینا <span>＋</span></summary><div class="member-menu-content"><b>هنر و ویژگی</b><p>آشپزی او با طعم‌های به‌یادماندنی شناخته می‌شود. در این روایت، روزینا نماد گرمای خانه، سلیقه در آشپزی و مهربانی‌ای است که در دورهمی‌های خانوادگی معنا پیدا می‌کند. عطر غذا گاهی خودش یک خاطره‌ی ماندگار است.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
+  <article class="person person-rose mother-feature" id="rozinah"><div class="mother-cosmos" aria-hidden="true"><span class="cosmos-star star-a">✦</span><span class="cosmos-star star-b">✧</span><span class="cosmos-star star-c">✦</span><span class="cosmos-star star-d">·</span><span class="cosmos-moon">☾</span><span class="cosmos-orbit orbit-one"></span><span class="cosmos-orbit orbit-two"></span></div><div class="avatar">🍲</div><span class="person-kicker">مادر و ستاره‌ی خانه</span><h3 class="mother-name"><span>خاله روزینا</span><span class="name-galaxy" aria-hidden="true"><i>✦</i><b>☾</b><em>✧</em></span></h3><p>افغانستان · هنرمند آشپزی</p><p class="mother-dedication">گرمای خانه، در مهر و دست‌پختی که فراموش نمی‌شود.</p><div class="mother-caption"><span>☼</span> قلب تپنده‌ی خانواده امینی <span>✧</span></div><details class="member-menu"><summary>منوی اختصاصی روزینا <span>＋</span></summary><div class="member-menu-content"><b>هنر و ویژگی</b><p>آشپزی او با طعم‌های به‌یادماندنی شناخته می‌شود. در این روایت، روزینا نماد گرمای خانه، سلیقه در آشپزی و مهربانی‌ای است که در دورهمی‌های خانوادگی معنا پیدا می‌کند. عطر غذا گاهی خودش یک خاطره‌ی ماندگار است.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
   <article class="person person-lilac" id="fereshteh"><div class="avatar">💅</div><span class="person-kicker">هنر و خلاقیت</span><h3>فرشته</h3><p>۱۷ ساله · افغانستان</p><p>یوتیوبر در زمینه کاشت ناخن · متولد ۱۸ شهریور</p><details class="member-menu"><summary>منوی اختصاصی فرشته <span>＋</span></summary><div class="member-menu-content"><b>هنر و فعالیت</b><p>فرشته در حوزه کاشت ناخن محتوا تولید می‌کند و مسیر خلاقیتش را در یوتیوب دنبال می‌کند. این کار به دقت، تمرین، سلیقه بصری و ارتباط با مخاطب نیاز دارد. هر تجربه تازه می‌تواند فرصتی برای بهترشدن باشد.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
   <article class="person person-sand" id="nemat"><div class="avatar">✂️</div><span class="person-kicker">هنر آرایشگری</span><h3>نعمت</h3><p>۱۵ ساله · افغانستان</p><p>آرایشگر</p><details class="member-menu"><summary>منوی اختصاصی نعمت <span>＋</span></summary><div class="member-menu-content"><b>هنر و فعالیت</b><p>نعمت در افغانستان به آرایشگری مشغول است. این حرفه با مهارت دست، شناخت سلیقه افراد، رعایت نظم و بهداشت و تمرین مداوم پیشرفت می‌کند. تلاش و یادگیری، بخش مهمی از مسیر حرفه‌ای اوست.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
   <article class="person person-blue" id="farhad"><div class="avatar">🧵</div><span class="person-kicker">هنر خیاطی</span><h3>فرهاد</h3><p>سوئیس · خیاط</p><p>با هنر دوخت‌ودوز، رد ظرافت را در پارچه‌ها می‌نشاند.</p><details class="member-menu"><summary>منوی اختصاصی فرهاد <span>＋</span></summary><div class="member-menu-content"><b>هنر و محل زندگی</b><p>فرهاد در سوئیس زندگی می‌کند و حرفه‌اش خیاطی است. خیاطی هنری دقیق است؛ از انتخاب پارچه و اندازه‌گیری تا برش و دوخت نهایی. زندگی در کشوری دور، او را از ریشه‌ها و پیوند خانوادگی جدا نمی‌کند.</p><a href="#journey">مسیر خانواده ←</a></div></details></article>
