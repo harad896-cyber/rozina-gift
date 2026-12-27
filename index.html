@@ -605,7 +605,7 @@ body[data-theme="night"] .profile-sheet{background:var(--paper);color:var(--ink)
   };
   qa('.person[id^="person-"]').forEach(card => {
     card.tabIndex=0;
-    card.setAttribute('role','button');
+    card.setAttribute('role','group');
     card.setAttribute('aria-haspopup','dialog');
     card.setAttribute('aria-label','باز کردن صفحه معرفی '+(memberProfiles[card.id]?.name || 'عضو خانواده'));
     card.addEventListener('click',event => {
@@ -616,6 +616,14 @@ body[data-theme="night"] .profile-sheet{background:var(--paper);color:var(--ink)
       if ((event.key==='Enter'||event.key===' ') && !event.target.closest('summary,details')) {
         event.preventDefault();openMemberProfile(card);
       }
+    });
+  });
+  qa('.planet[href^="#person-"]').forEach(starLink => {
+    starLink.addEventListener('click',event => {
+      const card=q(starLink.getAttribute('href'));
+      if(!card || !memberProfiles[card.id])return;
+      event.preventDefault();
+      openMemberProfile(card);
     });
   });
   if(profileClose) profileClose.addEventListener('click',closeMemberProfile);
