@@ -621,6 +621,54 @@ footer{background:#142f23;color:#e0e4d8;border:0;padding:35px 0}
 @media(max-width:600px){.member-orbit{width:185px;height:76px}.member-orbit.orbit-y{width:220px;height:94px}.member-planet{font-size:15px}#fereshteh .avatar{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){.member-orbit,.member-planet,.member-spark,#fereshteh .avatar,.daughter-crown{animation:none!important}}
 
+
+/* Premium family universe and editorial member-card redesign */
+.family-universe{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:26px;align-items:center;min-height:320px;margin:0 0 34px;padding:28px 34px;overflow:hidden;border:1px solid #cdb77f;border-radius:30px;background:radial-gradient(ellipse at 75% 45%,#344c3d 0%,#1d352a 52%,#15291f 100%);box-shadow:0 24px 70px #1c332622,inset 0 0 0 5px #ffffff08;color:#fff8e9}
+.family-universe:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 17%,#f3dca5 98%,transparent),radial-gradient(1px 1px at 65% 82%,#fff 98%,transparent),radial-gradient(1px 1px at 38% 30%,#f3dca5 98%,transparent),radial-gradient(2px 2px at 91% 67%,#fff 98%,transparent),radial-gradient(1px 1px at 22% 78%,#fff 98%,transparent);background-size:230px 190px;opacity:.7;animation:starFieldDrift 35s linear infinite}
+.family-universe:after{content:"";position:absolute;width:420px;height:220px;right:35%;top:50%;transform:translate(50%,-50%);background:radial-gradient(ellipse,#c3a45b25,transparent 70%);filter:blur(15px);pointer-events:none}
+.universe-copy{position:relative;z-index:2;max-width:330px}
+.universe-copy>span{font-size:9px;letter-spacing:2.5px;color:#d9bd7d;font-weight:800}
+.universe-copy h3{font-size:clamp(23px,3vw,34px);line-height:1.5;margin:10px 0;color:#fff5da}
+.universe-copy p{font-size:12px;line-height:2.3;color:#d5ddcf;margin:0;max-width:300px}
+.universe-sky{position:relative;z-index:1;min-height:250px;display:grid;place-items:center;isolation:isolate}
+.universe-ring{position:absolute;left:50%;top:50%;width:310px;height:118px;border:1px solid #d5bd7c77;border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg);animation:universeTurn 24s linear infinite}
+.universe-ring.ring-b{width:360px;height:150px;transform:translate(-50%,-50%) rotate(31deg);border-color:#dbe4d055;animation-duration:32s;animation-direction:reverse}
+.universe-ring.ring-c{width:240px;height:190px;transform:translate(-50%,-50%) rotate(70deg);border-color:#d5bd7c44;animation-duration:40s}
+.universe-sun{position:relative;z-index:3;width:108px;height:108px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #f3dba0;background:radial-gradient(circle at 35% 30%,#fff6d8 0,#e5c77f 22%,#98713b 66%,#4c4a34 100%);box-shadow:0 0 0 9px #e6ca8b18,0 0 36px #e6ca8b99,0 0 90px #e6ca8b44;animation:universeBreath 4s ease-in-out infinite}
+.universe-sun b{font-size:21px;color:#fff9e9}.universe-sun small{font-size:9px;color:#fff0c4}
+.universe-node{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:76px;color:#fff8e9;text-shadow:0 2px 9px #091a11}
+.universe-node>span{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e6cb8c;border-radius:50%;background:#fff7dc18;color:#f5d992;font-size:19px;box-shadow:0 0 18px #e5c47b66;animation:nodePulse 3s ease-in-out infinite}
+.universe-node b{font-size:12px}.universe-node small{font-size:8px;color:#d7dfd1}
+.node-rozina{top:0;left:calc(50% - 38px)}.node-fereshteh{right:1%;top:calc(50% - 22px)}.node-nemat{bottom:0;left:calc(50% - 38px)}.node-farhad{left:1%;top:calc(50% - 22px)}
+.node-fereshteh>span{border-color:#e8c9ef;color:#f3d8f6;box-shadow:0 0 22px #d4a9df88}
+.people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.people-grid .person{min-height:340px;padding:34px 25px 24px;border-radius:25px;box-shadow:0 12px 38px #273c2b0d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.people-grid .person:hover{transform:translateY(-8px);box-shadow:0 25px 55px #273c2b1c;border-color:#c8aa69}
+.people-grid .person>.avatar{width:82px;height:82px;margin:12px auto 16px}
+.people-grid .person>h3{font-size:22px}
+.people-grid .person>p{font-size:12px;line-height:2.2}
+.people-grid .person>.member-menu{max-width:480px;margin:18px auto 0}
+#fereshteh{grid-column:1/-1;min-height:285px;padding:28px 34px 24px;display:grid;grid-template-columns:170px 1fr;grid-template-rows:auto auto auto auto 1fr;column-gap:24px;align-content:center;text-align:right}
+#fereshteh .member-sky{inset:0 0 0 30%;opacity:1}
+#fereshteh .avatar{grid-column:1;grid-row:1/5;width:130px;height:130px;align-self:center;justify-self:center;margin:0;font-size:54px}
+#fereshteh .person-kicker{grid-column:2;grid-row:1;margin-top:8px}
+#fereshteh h3{grid-column:2;grid-row:2;justify-content:flex-start;font-size:30px!important}
+#fereshteh>p{grid-column:2;margin:3px 0}
+#fereshteh .member-menu{grid-column:1/-1;width:100%;margin-top:17px}
+#fereshteh .daughter-crown{width:34px;height:34px;font-size:19px}
+#fereshteh .member-orbit{left:16%;top:50%;width:190px;height:90px;transform:translate(-50%,-50%) rotate(-24deg)}
+#fereshteh .member-orbit.orbit-y{width:220px;height:120px;transform:translate(-50%,-50%) rotate(40deg)}
+#fereshteh .member-planet{left:16%;top:50%}
+#fereshteh .member-spark.spark-a{top:12%;right:19%}
+#fereshteh .member-spark.spark-b{bottom:12%;left:18%;top:auto}
+@keyframes universeTurn{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes universeBreath{0%,100%{transform:scale(.96);box-shadow:0 0 0 9px #e6ca8b18,0 0 28px #e6ca8b77,0 0 70px #e6ca8b33}50%{transform:scale(1.05);box-shadow:0 0 0 13px #e6ca8b20,0 0 46px #e6ca8bba,0 0 100px #e6ca8b55}}
+@keyframes nodePulse{0%,100%{transform:scale(.92);filter:brightness(.92)}50%{transform:scale(1.12);filter:brightness(1.25)}}
+@keyframes starFieldDrift{from{background-position:0 0,0 0}to{background-position:230px 190px,-230px -190px}}
+@media(max-width:800px){.family-universe{grid-template-columns:1fr;padding:25px 22px;gap:8px}.universe-copy{text-align:center;margin:auto}.universe-copy p{margin:auto}.universe-sky{min-height:235px}.people-grid{grid-template-columns:1fr 1fr}.people-grid .person{padding:26px 17px 20px;min-height:330px}#fereshteh{grid-column:1/-1;grid-template-columns:130px 1fr;min-height:260px}#fereshteh .avatar{width:106px;height:106px}}
+@media(max-width:520px){.family-universe{border-radius:23px;padding:22px 14px}.universe-sky{min-height:215px;transform:scale(.9);margin:-7px -12px}.universe-ring{width:255px;height:100px}.universe-ring.ring-b{width:290px;height:122px}.universe-ring.ring-c{width:205px;height:160px}.universe-sun{width:84px;height:84px}.universe-sun b{font-size:18px}.universe-node b{font-size:11px}.node-fereshteh{right:-2%}.node-farhad{left:-2%}.people-grid{grid-template-columns:1fr;gap:16px}.people-grid .person{min-height:0;padding:27px 19px 21px}#fereshteh{grid-column:auto;grid-template-columns:1fr;grid-template-rows:auto;gap:0;text-align:center;padding:27px 19px 21px}#fereshteh .avatar{grid-column:1;grid-row:auto;width:104px;height:104px;margin:7px auto 15px}#fereshteh .person-kicker,#fereshteh h3,#fereshteh>p,#fereshteh .member-menu{grid-column:1;grid-row:auto;text-align:center}#fereshteh h3{justify-content:center;font-size:27px!important}#fereshteh .member-menu{text-align:right}#fereshteh .member-sky{inset:0}#fereshteh .member-orbit{left:50%;top:90px;width:190px;height:82px;transform:translateX(-50%) rotate(-24deg)}#fereshteh .member-orbit.orbit-y{width:225px;height:105px;transform:translateX(-50%) rotate(40deg)}#fereshteh .member-planet{left:50%;top:90px}}
+@media(prefers-reduced-motion:reduce){.family-universe:before,.universe-ring,.universe-sun,.universe-node>span{animation:none!important}.people-grid .person{transition:none}}
+
 </style>
 </head>
 <body>
@@ -722,6 +770,18 @@ footer{background:#142f23;color:#e0e4d8;border:0;padding:35px 0}
 </section>
 <section class="section container" id="members">
  <div class="section-head"><div class="eyebrow">FAMILY PORTRAITS</div><span class="section-index">۰۴ / چهره‌های خانواده</span><h2>هرکدام، دنیایی از هنر و مهر</h2><p>هر عضو بخشی از هویت این خانواده است؛ با کارت‌ها آشنا شو و جزئیات هنر و مسیر هرکدام را بخوان.</p></div>
+ <div class="family-universe" aria-label="نقشه ستاره‌ای اعضای خانواده امینی">
+  <div class="universe-copy"><span>AMINI FAMILY CONSTELLATION</span><h3>چهار ستاره، یک آسمان</h3><p>هرکس در مسیر خودش می‌درخشد؛ اما نور خانواده از کنار هم بودن ماست.</p></div>
+  <div class="universe-sky" aria-hidden="true">
+   <i class="universe-ring ring-a"></i><i class="universe-ring ring-b"></i><i class="universe-ring ring-c"></i>
+   <i class="universe-star u-star-a">✦</i><i class="universe-star u-star-b">✧</i><i class="universe-star u-star-c">✦</i><i class="universe-star u-star-d">✧</i><i class="universe-star u-star-e">·</i>
+   <div class="universe-sun"><b>امینی</b><small>یک خانواده</small></div>
+   <div class="universe-node node-rozina"><span>✦</span><b>روزینا</b><small>مادر خانواده</small></div>
+   <div class="universe-node node-fereshteh"><span>✧</span><b>فرشته</b><small>تنها دختر خانواده</small></div>
+   <div class="universe-node node-nemat"><span>☼</span><b>نعمت</b><small>هنر و تلاش</small></div>
+   <div class="universe-node node-farhad"><span>☾</span><b>فرهاد</b><small>هنر و ظرافت</small></div>
+  </div>
+ </div>
  <div class="people-grid">
   <article class="person person-rose mother-feature" id="rozinah"><div class="mother-cosmos" aria-hidden="true"><span class="cosmos-star star-a">✦</span><span class="cosmos-star star-b">✧</span><span class="cosmos-star star-c">✦</span><span class="cosmos-star star-d">·</span><span class="cosmos-moon">☾</span><span class="cosmos-orbit orbit-one"></span><span class="cosmos-orbit orbit-two"></span></div><div class="avatar">🍲</div><span class="person-kicker">مادر و ستاره‌ی خانه</span><h3 class="mother-name"><span>خاله روزینا</span><span class="name-galaxy" aria-hidden="true"><i>✦</i><b>☾</b><em>✧</em></span></h3><p>افغانستان · هنرمند آشپزی</p><p class="mother-dedication">گرمای خانه، در مهر و دست‌پختی که فراموش نمی‌شود.</p><div class="mother-caption"><span>☼</span> قلب تپنده‌ی خانواده امینی <span>✧</span></div><details class="member-menu"><summary>منوی اختصاصی روزینا <span>＋</span></summary><div class="member-menu-content"><b>هنر و ویژگی</b><p>آشپزی او با طعم‌های به‌یادماندنی شناخته می‌شود. در این روایت، روزینا نماد گرمای خانه، سلیقه در آشپزی و مهربانی‌ای است که در دورهمی‌های خانوادگی معنا پیدا می‌کند. عطر غذا گاهی خودش یک خاطره‌ی ماندگار است.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
   <article class="person person-lilac daughter-feature" id="fereshteh"><div class="member-sky daughter-sky" aria-hidden="true"><span class="member-orbit orbit-x"></span><span class="member-orbit orbit-y"></span><span class="member-planet planet-a">✦</span><span class="member-planet planet-b">✧</span><span class="member-planet planet-c">☾</span><span class="member-planet planet-d">·</span><span class="member-spark spark-a">✧</span><span class="member-spark spark-b">✦</span></div><div class="avatar">💅</div><span class="person-kicker daughter-kicker">✧ تنها دختر خانواده ✧</span><h3 class="daughter-name">فرشته <span class="daughter-crown" aria-hidden="true">✦</span></h3><p>۱۷ ساله · افغانستان</p><p>یوتیوبر در زمینه کاشت ناخن · متولد ۱۸ شهریور</p><details class="member-menu"><summary>منوی اختصاصی فرشته <span>＋</span></summary><div class="member-menu-content"><b>هنر و فعالیت</b><p>فرشته در حوزه کاشت ناخن محتوا تولید می‌کند و مسیر خلاقیتش را در یوتیوب دنبال می‌کند. این کار به دقت، تمرین، سلیقه بصری و ارتباط با مخاطب نیاز دارد. هر تجربه تازه می‌تواند فرصتی برای بهترشدن باشد.</p><a href="#message">پیام مهر خانواده ←</a></div></details></article>
