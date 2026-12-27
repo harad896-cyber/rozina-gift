@@ -451,6 +451,159 @@ nav a{color:#d6cbbd}nav a:hover,nav a.active{background:#ffffff0b;color:#f6bf55}
 @media(max-width:780px){.hero{min-height:0;gap:0;padding:16px 14px 52px}.hero-art{grid-row:1;height:min(650px,145vw);min-height:500px;max-width:620px}.hero-copy{grid-row:2;margin-top:8px}}
 @media(max-width:480px){.hero-art{height:560px;min-height:0}.hero-stamp{bottom:32px}.hero-rose-label{bottom:18px}}
 
+
+/* FINAL DESIGN SYSTEM — coherent palettes, uncropped imagery and unclipped shadows */
+:root{
+ --ui-page:#f2efe7;--ui-surface:#fffdf7;--ui-surface-2:#e8ecdf;--ui-text:#26372d;--ui-muted:#6e7a70;
+ --ui-forest:#234331;--ui-accent:#9f7048;--ui-gold:#bc995d;--ui-border:#ded6c4;--ui-deep:#183528;
+ --ui-shadow:0 18px 48px rgba(31,49,37,.13);--ui-shadow-hover:0 27px 68px rgba(31,49,37,.19);
+}
+body{background:var(--ui-page)!important;color:var(--ui-text)!important}
+body[data-theme="royal"]{
+ --ui-page:#eee5d7;--ui-surface:#fff9ef;--ui-surface-2:#e4d8c5;--ui-text:#3d3026;--ui-muted:#78695a;
+ --ui-forest:#503a29;--ui-accent:#a86e40;--ui-gold:#c19a5e;--ui-border:#dfcdb0;--ui-deep:#382c22;
+ --ui-shadow:0 18px 48px rgba(61,44,28,.14);--ui-shadow-hover:0 27px 68px rgba(61,44,28,.22);
+}
+body[data-theme="bami"]{
+ --ui-page:#eee8dd;--ui-surface:#fbf8f1;--ui-surface-2:#e1e4df;--ui-text:#344047;--ui-muted:#707873;
+ --ui-forest:#354b50;--ui-accent:#a9654d;--ui-gold:#bf8b58;--ui-border:#d8d0c2;--ui-deep:#35454a;
+ --ui-shadow:0 18px 48px rgba(43,65,68,.14);--ui-shadow-hover:0 27px 68px rgba(43,65,68,.2);
+}
+body[data-theme="night"]{
+ --ui-page:#0d1712;--ui-surface:#17241d;--ui-surface-2:#203229;--ui-text:#eef0e6;--ui-muted:#b2bdb1;
+ --ui-forest:#e6eadf;--ui-accent:#c7b17b;--ui-gold:#d4b978;--ui-border:#35493c;--ui-deep:#09120e;
+ --ui-shadow:0 18px 48px rgba(0,0,0,.32);--ui-shadow-hover:0 27px 68px rgba(0,0,0,.48);
+}
+body,body *{scrollbar-color:var(--ui-gold) transparent}
+body header{background:color-mix(in srgb,var(--ui-surface) 94%,transparent)!important;border-color:var(--ui-border)!important;box-shadow:0 8px 26px color-mix(in srgb,var(--ui-text) 7%,transparent)}
+body .brand b,body nav a{color:var(--ui-text)}
+body .brand small{color:var(--ui-muted)}
+body .brand-mark{background:linear-gradient(145deg,var(--ui-forest),var(--ui-deep));color:var(--ui-gold);border-color:var(--ui-gold)}
+body nav a:hover,body nav a.active{background:var(--ui-surface-2);color:var(--ui-accent)}
+body .theme-trigger,body .menu-btn{background:var(--ui-surface);color:var(--ui-text);border-color:var(--ui-border)}
+body .theme-menu{background:var(--ui-surface);border-color:var(--ui-border);box-shadow:var(--ui-shadow)}
+body .theme-choice{color:var(--ui-text)}
+body .theme-choice[aria-pressed=true]{background:var(--ui-surface-2);color:var(--ui-accent)}
+body .theme-choice span:first-child small{color:var(--ui-muted)}
+body .section-head h2,body .roots-copy h3,body .person h3,body .value h3,body .faq-intro h2{color:var(--ui-forest)}
+body .section-head p,body .roots-copy p,body .person>p,body .skill-body p,body .value p,body .faq-answer{color:var(--ui-muted)}
+body .topline{background:linear-gradient(90deg,var(--ui-gold),var(--ui-surface),var(--ui-forest),var(--ui-accent))}
+body .progress{background:linear-gradient(90deg,var(--ui-gold),var(--ui-accent))}
+body .intro-band,body .gallery,body footer{background:var(--ui-deep)!important}
+body .journey,body .values{background:var(--ui-surface-2)!important}
+body .members,body .faq,body #arts,body .letter{background:var(--ui-page)!important}
+body .roots-panel,body .country,body .person,body .skill,body .value,body .letter-card,body .faq-item{
+ background:var(--ui-surface)!important;color:var(--ui-text);border-color:var(--ui-border)!important;
+ box-shadow:var(--ui-shadow)!important;
+}
+body .person.mother{background:linear-gradient(145deg,var(--ui-surface),var(--ui-surface-2))!important;border-color:var(--ui-gold)!important}
+body .person.daughter{background:linear-gradient(145deg,var(--ui-surface),var(--ui-surface-2))!important;border-color:var(--ui-accent)!important}
+body .person:before{background:linear-gradient(90deg,transparent,var(--ui-gold),transparent)}
+body .person-tag,body .person-details summary,body .skill-body small{color:var(--ui-accent)}
+body .details-body,body .fact-line{background:var(--ui-surface-2)!important;color:var(--ui-muted)!important}
+body .country .flag,body .value .icon{background:var(--ui-surface-2);color:var(--ui-accent)}
+body .letter-card blockquote,body .profile-heading h2,body .profile-story h3,body .profile-craft h3{color:var(--ui-forest)}
+body .letter-card p,body .profile-heading p,body .profile-story p,body .profile-craft p{color:var(--ui-muted)}
+body .filter{color:#f4ead7;border-color:color-mix(in srgb,var(--ui-gold) 55%,transparent)}
+body .filter.active,body .filter:hover{background:var(--ui-gold);color:var(--ui-deep);border-color:var(--ui-gold)}
+body .to-top{background:var(--ui-surface);color:var(--ui-forest);border-color:var(--ui-gold);box-shadow:var(--ui-shadow)}
+body .btn-dark{background:linear-gradient(135deg,var(--ui-forest),var(--ui-deep));color:#fffaf0}
+body .btn-light{background:var(--ui-surface);border-color:var(--ui-gold);color:var(--ui-forest)}
+body[data-theme="night"] .members .section-head h2,body[data-theme="night"] .section-head h2,body[data-theme="night"] .roots-copy h3,
+body[data-theme="night"] .person h3,body[data-theme="night"] .value h3,body[data-theme="night"] .faq-intro h2{color:var(--ui-text)}
+body[data-theme="night"] .members .section-head p,body[data-theme="night"] .section-head p,body[data-theme="night"] .person>p,
+body[data-theme="night"] .roots-copy p,body[data-theme="night"] .skill-body p,body[data-theme="night"] .value p{color:var(--ui-muted)}
+body[data-theme="night"] .theme-choice{color:var(--ui-text)}
+body[data-theme="night"] .faq-item summary,body[data-theme="night"] .faq-answer{color:var(--ui-text)}
+body[data-theme="night"] .profile-sheet{background:var(--ui-surface);color:var(--ui-text)}
+body[data-theme="night"] .profile-heading h2,body[data-theme="night"] .profile-story h3,body[data-theme="night"] .profile-craft h3{color:var(--ui-text)}
+body[data-theme="night"] .profile-story p,body[data-theme="night"] .profile-craft p{color:var(--ui-muted)}
+
+/* Remove paint containment that was cutting card shadows and decorative edges. */
+main>section{content-visibility:visible!important;contain:initial!important;contain-intrinsic-size:auto!important;overflow:visible}
+.hero,.gallery,.journey{overflow:hidden}
+.people,.skills,.value-grid,.country-grid,.gallery-grid,.roots-panel{overflow:visible}
+.person,.skill,.value,.country,.roots-panel,.letter-card,.faq-item{box-shadow:var(--ui-shadow)!important}
+.person:hover,.skill:hover,.value:hover,.country:hover{box-shadow:var(--ui-shadow-hover)!important;transform:translateY(-5px)}
+.person,.skill,.value,.country,.roots-panel,.letter-card,.faq-item{transition:transform .28s ease,box-shadow .3s ease,border-color .3s ease,background-color .3s ease}
+
+/* Show complete source photos instead of cutting their upper/lower halves. */
+img{display:block;max-width:100%;height:auto}
+.roots-art{background:var(--ui-surface-2);min-height:360px;display:grid;place-items:center}
+.roots-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:center;background:var(--ui-surface-2);padding:10px}
+.skill{overflow:hidden;border-radius:20px}
+.skill img{width:100%;height:190px;object-fit:contain!important;object-position:center;background:var(--ui-surface-2);padding:8px}
+.gallery-item{background:var(--ui-deep);overflow:hidden}
+.gallery-item img{width:100%;height:100%;object-fit:contain!important;object-position:center;background:var(--ui-deep);padding:5px}
+.gallery-item:first-child{min-width:0}
+.hero-art{box-shadow:0 24px 80px rgba(0,0,0,.42),0 0 0 1px #d8b46b33!important;border-radius:30px}
+.hero-art:after{display:none!important}
+.hero-art canvas{z-index:1}
+.hero-art-frame{z-index:3;pointer-events:none}
+.hero-rose-label,.hero-stamp{z-index:4}
+.hero-art{overflow:hidden}
+
+/* Restore consistent spacing and keep every section visually distinct. */
+.section{position:relative}
+.section-head{margin-bottom:38px}
+.section-head .index{background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-accent)}
+.roots-panel{padding:18px;border-radius:28px}
+.person{border-radius:24px;padding:26px}
+.skill{border-radius:20px}
+.value,.country,.faq-item{border-radius:20px}
+.intro-band{color:#f8f0dc}
+.intro-band .intro-copy h2{color:#fff2d6}
+.intro-band .intro-copy p{color:#d2dbcf}
+.gallery .section-head h2{color:#fff2df}
+.gallery .section-head p{color:#d1d9ce}
+.gallery .gallery-status{color:#dfcfad}
+.footer-main,.footer-bottom{color:#d8dfd3}
+.profile-sheet{box-shadow:0 35px 100px rgba(0,0,0,.45)}
+.profile-fact{background:var(--ui-surface);border-color:var(--ui-border)}
+.profile-note{background:var(--ui-surface-2);color:var(--ui-text)}
+
+/* More graceful navigation before the narrow-phone breakpoint. */
+@media(max-width:1100px){
+ .nav{gap:10px}
+ .menu-btn{display:block}
+ nav{display:none;position:absolute;top:78px;right:18px;left:18px;padding:12px;background:var(--ui-surface);border:1px solid var(--ui-border);border-radius:18px;box-shadow:var(--ui-shadow);flex-direction:column;align-items:stretch}
+ nav.open{display:flex}
+ nav a{font-size:12px;padding:10px 13px}
+}
+@media(max-width:780px){
+ header .nav{height:68px}
+ nav{top:68px}
+ .hero{grid-template-columns:1fr;gap:8px;padding:16px 14px 52px;min-height:0}
+ .hero-art{grid-row:1;width:100%;height:min(650px,145vw);min-height:500px;max-width:620px;margin:0 auto}
+ .hero-copy{grid-row:2;margin:8px auto 0;text-align:center}
+ .hero-copy .eyebrow,.hero-actions,.hero-flourish{justify-content:center}
+ .hero-stats{margin:26px auto 0}
+ .hero h1{font-size:clamp(44px,12vw,60px)}
+ .people{grid-template-columns:1fr}
+ .roots-art{min-height:280px}
+ .skill img{height:155px}
+}
+@media(max-width:520px){
+ .hero-art{height:560px;min-height:0}
+ .hero-stats{gap:10px;padding:11px 12px}
+ .hero-stats b{font-size:20px}.hero-stats span{font-size:8px}
+ .person{padding:20px}
+ .skill img{height:140px}
+ .roots-art{min-height:240px}
+ .gallery-grid{grid-auto-rows:160px}
+ .section-head{margin-bottom:28px}
+}
+@media(max-width:390px){
+ .theme-trigger{max-width:125px;min-width:0}
+ .brand small{display:none}
+ .hero-art{height:500px}
+ .hero-stats{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .person:hover,.skill:hover,.value:hover,.country:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -762,7 +915,7 @@ nav a{color:#d6cbbd}nav a:hover,nav a.active{background:#ffffff0b;color:#f6bf55}
     }
     function draw(t){
       ctx.clearRect(0,0,w,h);
-      const unit=Math.min(w/560,h/560),cx=w*.5,top=h*.12;
+      const unit=Math.min(w/560,h/700),cx=w*.5,top=h*.10;
       const back=ctx.createRadialGradient(cx,h*.34,5,cx,h*.4,h*.58);back.addColorStop(0,'#51132f88');back.addColorStop(.58,'#21102066');back.addColorStop(1,'#08090d00');ctx.fillStyle=back;ctx.fillRect(0,0,w,h);
       // A tied fan of silver-green stems, clearly converging at the knot.
       const knotY=top+unit*365;
