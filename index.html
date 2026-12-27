@@ -441,6 +441,16 @@ nav a{color:#d6cbbd}nav a:hover,nav a.active{background:#ffffff0b;color:#f6bf55}
 @media(max-width:480px){.hero-art{height:400px}.hero h1{font-size:48px}.hero-stats{gap:10px;padding:12px}.hero-stats span{font-size:8px}.hero-stats b{font-size:20px}.hero-art-frame{inset:8px;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){.hero-art canvas{animation:none}}
 
+
+/* Rebuild the hero artwork around a legible, complete rose bouquet. */
+.hero{min-height:790px;grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr);gap:2vw;padding-top:35px;padding-bottom:75px}
+.hero-art{height:690px;min-height:620px;max-width:900px;background:radial-gradient(ellipse at 50% 34%,#45102c 0%,#1b0d1b 48%,#08090d 78%)}
+.hero-art-frame{inset:12px;border-color:#e3c37a45}
+.hero-rose-label{bottom:42px}
+.hero-stamp{bottom:52px}
+@media(max-width:780px){.hero{min-height:0;gap:0;padding:16px 14px 52px}.hero-art{grid-row:1;height:min(650px,145vw);min-height:500px;max-width:620px}.hero-copy{grid-row:2;margin-top:8px}}
+@media(max-width:480px){.hero-art{height:560px;min-height:0}.hero-stamp{bottom:32px}.hero-rose-label{bottom:18px}}
+
 </style>
 </head>
 <body>
@@ -712,38 +722,81 @@ nav a{color:#d6cbbd}nav a:hover,nav a.active{background:#ffffff0b;color:#f6bf55}
   }
 
 
-  // Procedural particle rose bouquet; render only while visible.
+  // Clearly recognizable animated bouquet: three layered roses, foliage, stems and ribbon.
   const roseCanvas=q('#particleRose'), roseStage=q('#heroRoseStage');
   if(roseCanvas&&roseStage){
-    const ctx=roseCanvas.getContext('2d',{alpha:true});
+    const ctx=roseCanvas.getContext('2d');
     const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w=0,h=0,dpr=1,angle=0,frame=0,visible=false;
-    const points=[];
-    for(let layer=0;layer<7;layer++){
-      const count=430-layer*28;
-      for(let i=0;i<count;i++){
-        const u=i/count,a=u*Math.PI*2+layer*.53,edge=Math.pow(Math.max(0,Math.sin(u*Math.PI)),.7);
-        const r=20+layer*10+edge*(18+layer*5)+Math.sin(a*5+layer)*4;
-        points.push({x:Math.cos(a)*r,y:Math.sin(a)*r*.68,z:118-layer*12+Math.cos(a*3+layer*.7)*(8+edge*13)-edge*10,hue:326+layer*1.6,size:.75+Math.random()*1.25,alpha:.48+Math.random()*.5,phase:Math.random()*6.28});
+    let w=0,h=0,dpr=1,frame=0,visible=false,clock=0;
+    const sparkle=Array.from({length:190},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*1.5,p:Math.random()*6.28}));
+    function pathPetal(x,y,rx,ry,rotation,fill,stroke){
+      ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();
+      ctx.moveTo(0,ry*.72);ctx.bezierCurveTo(-rx*1.35,ry*.12,-rx*.88,-ry*1.1,0,-ry);
+      ctx.bezierCurveTo(rx*.9,-ry*1.05,rx*1.35,ry*.1,0,ry*.72);
+      ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();ctx.restore();
+    }
+    function rose(cx,cy,r,phase){
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(clock*.0005+phase)*.035);
+      const glow=ctx.createRadialGradient(0,0,r*.08,0,0,r*1.8);
+      glow.addColorStop(0,'#ff7ebc55');glow.addColorStop(1,'#ed2b8700');
+      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,r*1.8,0,Math.PI*2);ctx.fill();
+      // Outer cupped petals.
+      for(let i=0;i<11;i++){const a=i*Math.PI*2/11;pathPetal(Math.cos(a)*r*.34,Math.sin(a)*r*.25,r*.49,r*.82,a+Math.PI/2,'#9f174e','#f36b9d')}
+      // Middle petals overlap into a natural spiral.
+      for(let i=0;i<9;i++){const a=i*Math.PI*2/9+.28;pathPetal(Math.cos(a)*r*.2,Math.sin(a)*r*.16,r*.37,r*.62,a+Math.PI/2,'#d72c70','#ff8eb6')}
+      for(let i=0;i<7;i++){const a=i*Math.PI*2/7+.55;pathPetal(Math.cos(a)*r*.11,Math.sin(a)*r*.09,r*.27,r*.43,a+Math.PI/2,'#f34c91','#ffb0ca')}
+      // Tight curled center.
+      ctx.beginPath();ctx.arc(0,0,r*.25,0,Math.PI*2);ctx.fillStyle='#ff78ad';ctx.fill();
+      ctx.beginPath();ctx.strokeStyle='#ffd0df';ctx.lineWidth=Math.max(1,r*.025);
+      for(let t=0;t<Math.PI*4;t+=.08){const rr=r*.018+t*r*.018;const x=Math.cos(t)*rr,y=Math.sin(t)*rr*.75;if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
+      // Fine luminous grains around the petal edges.
+      for(let i=0;i<100;i++){const a=i*2.399,rr=r*(.72+(i%13)/48);ctx.beginPath();ctx.fillStyle=i%3?'#ffc2d8aa':'#fff0f7';ctx.arc(Math.cos(a)*rr,Math.sin(a)*rr*.68,.7+(i%3)*.35,0,Math.PI*2);ctx.fill()}
+      ctx.restore();
+    }
+    function leaf(x,y,angle,len){
+      ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(0,0);
+      ctx.quadraticCurveTo(len*.5,-len*.55,len,0);ctx.quadraticCurveTo(len*.48,len*.52,0,0);
+      const g=ctx.createLinearGradient(0,-len*.4,len,len*.3);g.addColorStop(0,'#9ad18b');g.addColorStop(.45,'#287d50');g.addColorStop(1,'#0c382c');
+      ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#a5d69a88';ctx.lineWidth=1.2;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(2,0);ctx.quadraticCurveTo(len*.48,0,len,0);ctx.strokeStyle='#c2e2a688';ctx.stroke();ctx.restore();
+    }
+    function draw(t){
+      ctx.clearRect(0,0,w,h);
+      const unit=Math.min(w/560,h/560),cx=w*.5,top=h*.12;
+      const back=ctx.createRadialGradient(cx,h*.34,5,cx,h*.4,h*.58);back.addColorStop(0,'#51132f88');back.addColorStop(.58,'#21102066');back.addColorStop(1,'#08090d00');ctx.fillStyle=back;ctx.fillRect(0,0,w,h);
+      // A tied fan of silver-green stems, clearly converging at the knot.
+      const knotY=top+unit*365;
+      for(let i=0;i<23;i++){
+        const spread=(i-11)*unit*5.2,topX=cx+(i-11)*unit*12;
+        ctx.beginPath();ctx.moveTo(topX,top+unit*190);ctx.quadraticCurveTo(cx+spread*.55,knotY-unit*75,cx+spread*.38,knotY+unit*145);
+        ctx.strokeStyle=i%3?'#a6b8a788':'#e6d9d4bb';ctx.lineWidth=1.3*unit;ctx.shadowColor='#d7d0d6';ctx.shadowBlur=5;ctx.stroke();
+      }ctx.shadowBlur=0;
+      // Leaves frame the flower heads and fan out around the stems.
+      for(let i=0;i<12;i++){
+        const side=i%2?1:-1, yy=top+unit*(205+Math.floor(i/2)*19),xx=cx+side*unit*(45+Math.floor(i/2)*9);
+        leaf(xx,yy,side*(.35+i%4*.18),unit*(52+(i%3)*12));
       }
+      // Three distinct rose heads make the bouquet immediately readable.
+      rose(cx,top+unit*105,unit*92,0);
+      rose(cx-unit*132,top+unit*165,unit*61,1.8);
+      rose(cx+unit*132,top+unit*165,unit*61,3.4);
+      // A broad satin bow with two loops and two long ribbon tails.
+      const by=knotY+unit*3;
+      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.beginPath();ctx.moveTo(cx,by);ctx.bezierCurveTo(cx-unit*75,by-unit*68,cx-unit*126,by-unit*35,cx-unit*99,by+unit*8);ctx.bezierCurveTo(cx-unit*72,by+unit*47,cx-unit*34,by+unit*14,cx,by);
+      ctx.moveTo(cx,by);ctx.bezierCurveTo(cx+unit*75,by-unit*68,cx+unit*126,by-unit*35,cx+unit*99,by+unit*8);ctx.bezierCurveTo(cx+unit*72,by+unit*47,cx+unit*34,by+unit*14,cx,by);
+      ctx.strokeStyle='#e7d8e5';ctx.lineWidth=unit*10;ctx.shadowColor='#fff';ctx.shadowBlur=14;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(cx-unit*4,by+unit*9);ctx.quadraticCurveTo(cx-unit*53,by+unit*105,cx-unit*55,by+unit*190);ctx.moveTo(cx+unit*4,by+unit*9);ctx.quadraticCurveTo(cx+unit*53,by+unit*105,cx+unit*55,by+unit*190);
+      ctx.strokeStyle='#c9b9cd';ctx.lineWidth=unit*12;ctx.stroke();ctx.shadowBlur=0;
+      ctx.fillStyle='#f6dce9';ctx.beginPath();ctx.ellipse(cx,by,unit*15,unit*20,.15,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
+      // Tiny floating lights drift around the whole bouquet.
+      sparkle.forEach(p=>{const x=p.x*w+Math.sin(t*.00035+p.p)*10,y=((p.y*h-t*.012*(.3+p.r))%(h+10)+h+10)%(h+10);ctx.beginPath();ctx.fillStyle='rgba(255,194,221,'+(.25+.55*(.5+.5*Math.sin(t*.002+p.p)))+')';ctx.shadowColor='#ff6ca8';ctx.shadowBlur=7;ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill()});ctx.shadowBlur=0;
     }
-    for(let i=0;i<1050;i++){const a=i*.19,r=2.2*Math.sqrt(i);points.push({x:Math.cos(a)*r,y:Math.sin(a)*r*.72,z:143+Math.sin(a*2)*4,hue:333,size:.65+Math.random()*1.1,alpha:.5+Math.random()*.5,phase:Math.random()*6.28})}
-    for(let i=0;i<680;i++){const side=i%2?1:-1,t=(i%340)/340,a=t*Math.PI*5,r=48+Math.sin(a*1.7)*16;points.push({x:side*(r+Math.cos(a)*18),y:Math.sin(a)*34-38,z:35-t*82,hue:150,size:.8+Math.random()*1.35,alpha:.35+Math.random()*.5,phase:Math.random()*6.28,green:true})}
-    for(let stem=0;stem<19;stem++)for(let j=0;j<90;j++){const t=j/89,x=(stem-9)*2.1*(1-t)+Math.sin(t*2.7+stem)*7;points.push({x,y:-55-t*195,z:18-t*30,hue:0,size:.55+Math.random()*.8,alpha:.3+Math.random()*.55,phase:Math.random()*6.28,silver:true})}
-    for(let i=0;i<440;i++){const t=i/440*Math.PI*2,bow=i%2?1:-1;points.push({x:Math.cos(t)*39*bow,y:-165+Math.sin(t)*18,z:10+Math.sin(t*2)*3,hue:0,size:.8+Math.random()*1.1,alpha:.45+Math.random()*.5,phase:Math.random()*6.28,silver:true})}
-    function draw(time){
-      ctx.clearRect(0,0,w,h);const scale=Math.min(w/570,h/510)*.91,cx=w*.5,cy=h*.49,co=Math.cos(angle),si=Math.sin(angle);
-      const glow=ctx.createRadialGradient(cx,cy-100*scale,3,cx,cy-100*scale,175*scale);glow.addColorStop(0,'#e82b8130');glow.addColorStop(1,'#e82b8100');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
-      const sorted=points.map(p=>{const x=p.x*co-p.z*si*.17,z=p.x*si+p.z*co,per=520/(520+z);return {...p,sx:cx+x*scale*per,sy:cy-p.y*scale*per+z*.08*scale,depth:z,per}}).sort((a,b)=>a.depth-b.depth);
-      for(const p of sorted){const alpha=p.alpha*(.72+.28*Math.sin(time*.0015+p.phase)),color=p.green?'rgba(57,167,119,'+alpha+')':p.silver?'rgba(235,222,235,'+alpha+')':'hsla('+p.hue+',88%,65%,'+alpha+')';ctx.beginPath();ctx.fillStyle=color;ctx.shadowBlur=p.green?3:7;ctx.shadowColor=color;ctx.arc(p.sx,p.sy,Math.max(.35,p.size*p.per*scale*1.15),0,Math.PI*2);ctx.fill()}
-      ctx.shadowBlur=0;
-      for(let i=0;i<9;i++){const t=time*.00018+i*2.4,x=cx+Math.sin(t)*w*.31,y=cy-80*scale+Math.cos(t*1.4)*125;ctx.save();ctx.translate(x,y);ctx.rotate(t);ctx.fillStyle='#ed6ba477';ctx.beginPath();ctx.ellipse(0,0,3.2,7,0,0,Math.PI*2);ctx.fill();ctx.restore()}
-    }
-    function resize(){const r=roseStage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(window.devicePixelRatio||1,1.5);roseCanvas.width=Math.round(w*dpr);roseCanvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(0)}
-    function tick(t){frame=0;if(!visible)return;if(!reduced)angle+=.0023;draw(t);if(!reduced)frame=requestAnimationFrame(tick)}
-    function start(){if(visible&&!frame){if(reduced)draw(0);else frame=requestAnimationFrame(tick)}}
-    if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)start();else if(frame){cancelAnimationFrame(frame);frame=0}},{rootMargin:'100px'});observer.observe(roseStage)}else{visible=true;start()}
-    if('ResizeObserver'in window)new ResizeObserver(resize).observe(roseStage);else window.addEventListener('resize',resize,{passive:true});
+    function resize(){const r=roseStage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.5);roseCanvas.width=Math.round(w*dpr);roseCanvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(clock)}
+    function tick(t){frame=0;if(!visible)return;clock=t;draw(t);if(!reduced)frame=requestAnimationFrame(tick)}
+    function start(){if(visible&&!frame){if(reduced)draw(clock);else frame=requestAnimationFrame(tick)}}
+    if('IntersectionObserver'in window){const obs=new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible)start();else if(frame){cancelAnimationFrame(frame);frame=0}});obs.observe(roseStage)}else{visible=true;start()}
+    if('ResizeObserver'in window)new ResizeObserver(resize).observe(roseStage);else addEventListener('resize',resize,{passive:true});
     resize();
   }
 
