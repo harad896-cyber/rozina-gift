@@ -9,6 +9,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="خانواده امینی | خانه‌ی مهر"><meta name="twitter:description" content="از بامیان تا جهان؛ خانه‌ای برای روایت خانواده امینی.">
 <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" fetchpriority="high">
 <title>خانواده امینی | خانه‌ی مهر</title>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="dns-prefetch" href="//commons.wikimedia.org">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +38,11 @@ footer{background:#142c22;color:#d8dfd3;padding:35px 0 22px}.footer-main{display
 .progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#d9c18c,#9b7843);z-index:100}.to-top{position:fixed;bottom:22px;left:22px;width:43px;height:43px;border-radius:14px;border:1px solid #c5a36a;background:#fffdf4;color:#765a30;font-size:20px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;z-index:40}.to-top.show{opacity:1;pointer-events:auto;transform:none}
 .lightbox{position:fixed;inset:0;z-index:100;background:#08150feF;display:none;align-items:center;justify-content:center;padding:35px}.lightbox.open{display:flex}.lightbox img{max-width:min(100%,1050px);max-height:85vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 70px #0008}.lightbox button{position:absolute;border:1px solid #fff5;background:#fff2;color:white;width:44px;height:44px;border-radius:50%;font-size:25px}.lightbox .close{top:20px;left:20px}.lightbox .prev{right:20px;top:50%}.lightbox .next{left:20px;top:50%}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
-@keyframes orbit{to{transform:rotate(335deg)}}@keyframes bob{50%{transform:translateY(5px)}}@keyframes drop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@keyframes orbit{to{transform:rotate(335deg)}}
+/* Skip off-screen section rendering until it approaches the viewport. */
+main>section{content-visibility:auto;contain-intrinsic-size:auto 760px}
+/* Keep decorative orbital motion paused until the family constellation is visible. */
+.orbit{animation-play-state:paused}.constellation.orbit-active .orbit{animation-play-state:running}@keyframes bob{50%{transform:translateY(5px)}}@keyframes drop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 body[data-theme="royal"]{--cream:#f1e8d8;--paper:#fff9ed;--ink:#3b3024;--forest:#594027;--forest2:#85633c;--line:#e2d0ad;--gold:#bd914d}
 body[data-theme="royal"] .hero h1,body[data-theme="royal"] .section-head h2{color:#624a2d}body[data-theme="royal"] .intro-band,body[data-theme="royal"] .gallery,body[data-theme="royal"] footer{background:#3d3024}
 body[data-theme="night"]{--cream:#101d19;--paper:#1b2c25;--ink:#edf0e7;--muted:#b5c1b4;--line:#3a4b3e}
@@ -180,7 +185,7 @@ img.image-fallback{object-fit:cover}
 <main>
 <section class="wrap hero" id="home">
 <div class="hero-copy reveal"><div class="eyebrow">از بامیان تا جهان · روایت یک خانواده</div><h1>ریشه در بامیان؛<br><span>دل در کنار هم</span></h1><p>هر خانواده قصه‌ای دارد؛ قصه‌ی ما از کوهستان‌های بامیان و پیوندهای هزاره آغاز می‌شود. راه زندگی اعضای خانواده امینی از سرزمین‌های گوناگون گذشته، اما مهر و خاطره، خانه‌ی مشترک ما مانده است.</p><div class="hero-actions"><a class="btn btn-dark" href="#members">آشنایی با اعضای خانواده ←</a><a class="btn btn-light" href="#story">خواندن داستان ما</a></div><div class="hero-stats" aria-label="خلاصه خانواده"><div><b>۴</b><span>ستاره خانواده</span></div><i></i><div><b>۶</b><span>سرزمین در مسیر زندگی</span></div><i></i><div><b>۱</b><span>ریشه مشترک</span></div></div></div>
-<div class="hero-art reveal"><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" alt="چشم‌انداز دره و کوهستان بامیان" fetchpriority="high"><div class="hero-art-frame"></div><div class="hero-sun"></div><div class="hero-stamp"><b>بامیان · افغانستان</b>سرزمین ریشه‌های ما</div><div class="hero-caption"><small>خانواده امینی · ریشه‌های ما</small><b>یک ریشه، هزار خاطره</b></div></div>
+<div class="hero-art reveal"><img loading="eager" width="1200" height="800" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" alt="چشم‌انداز دره و کوهستان بامیان" fetchpriority="high"><div class="hero-art-frame"></div><div class="hero-sun"></div><div class="hero-stamp"><b>بامیان · افغانستان</b>سرزمین ریشه‌های ما</div><div class="hero-caption"><small>خانواده امینی · ریشه‌های ما</small><b>یک ریشه، هزار خاطره</b></div></div>
 <div class="scroll-cue">برای دیدن روایت پایین برو<span>⌄</span></div>
 </section>
 <section class="intro-band section" id="story"><div class="wrap intro-grid"><div class="intro-number">۰۱<small>یک خانواده · یک پیوند</small></div><div class="intro-copy"><div class="eyebrow">داستان خانواده ما</div><h2>فاصله‌ها راه را دور می‌کنند، نه دل‌ها را</h2><p>زندگی همیشه در یک نقطه نمی‌ماند. اعضای خانواده ممکن است در شهرها و کشورهایی متفاوت زندگی کنند؛ با کارها، تجربه‌ها و روزمرگی‌های خود. آنچه این مسیرها را به هم وصل می‌کند، ریشه‌های مشترک، خاطره‌های خانه و توجهی است که برای یکدیگر نگه می‌داریم.</p><div class="intro-quote">«خانه فقط یک نشانی نیست؛ گاهی نام‌هایی است که با شنیدن‌شان دل آرام می‌گیرد.»</div><div class="story-path" aria-label="سه بخش از روایت خانواده"><div class="story-node"><span>۱</span><strong>ریشه‌ها</strong><small>بامیان و هویت مشترک</small></div><div class="story-connector"></div><div class="story-node"><span>۲</span><strong>راه‌ها</strong><small>سفرها و تجربه‌های زندگی</small></div><div class="story-connector"></div><div class="story-node"><span>۳</span><strong>پیوند</strong><small>مهر و همراهی خانواده</small></div></div></div></div></section>
@@ -197,16 +202,16 @@ img.image-fallback{object-fit:cover}
 <article class="person reveal" id="person-farhad"><div class="person-head"><div class="avatar">⌁</div><div><div class="person-tag">هنر خیاطی</div><h3>فرهاد</h3><div class="person-sub">سوئیس · خیاط</div></div></div><p>فرهاد در سوئیس زندگی می‌کند و با هنر خیاطی، از اندازه‌گیری و انتخاب پارچه تا برش و دوخت، ظرافت را به کار می‌گیرد.</p><details class="person-details"><summary>گشودن روایت فرهاد <span>＋</span></summary><div class="details-body">خیاطی هنری است که دقت و صبر را کنار هم می‌نشاند. زندگی در کشوری دور، پیوند او را با ریشه‌ها و خانواده از میان نمی‌برد.</div></details></article>
 </div></div></section>
 <section class="section wrap" id="arts"><div class="section-head"><div class="eyebrow">هنر و مهارت</div><span class="index">هنرها و توانایی‌ها</span><h2>هر هنر، رنگی از شخصیت صاحب آن</h2><p>تصاویر این بخش نمونه‌های موضوعی از حرفه‌ها هستند و پرتره‌ی واقعی اعضای خانواده نیستند.</p></div><div class="skills">
-<article class="skill reveal"><img decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="آشپزی و آماده‌سازی غذا"><div class="skill-body"><small>آشپزی و خانه</small><h3>هنر خاله روزینا</h3><p>سلیقه، صبر و طعمی که خاطره می‌سازد.</p></div></article>
-<article class="skill reveal"><img decoding="async" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="هنر طراحی ناخن"><div class="skill-body"><small>زیبایی و خلاقیت</small><h3>مسیر هنری فرشته</h3><p>طراحی، کاشت ناخن و تولید محتوای خلاقانه.</p></div></article>
-<article class="skill reveal"><img decoding="async" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="فضای حرفه آرایشگری"><div class="skill-body"><small>آرایشگری</small><h3>مهارت نعمت</h3><p>دقت دست، سلیقه و تمرین روزانه.</p></div></article>
-<article class="skill reveal"><img decoding="async" src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="پارچه و ابزار خیاطی"><div class="skill-body"><small>دوخت و طراحی</small><h3>هنر فرهاد</h3><p>ظرافت در اندازه‌گیری، برش و دوخت.</p></div></article>
+<article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="آشپزی و آماده‌سازی غذا"><div class="skill-body"><small>آشپزی و خانه</small><h3>هنر خاله روزینا</h3><p>سلیقه، صبر و طعمی که خاطره می‌سازد.</p></div></article>
+<article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="هنر طراحی ناخن"><div class="skill-body"><small>زیبایی و خلاقیت</small><h3>مسیر هنری فرشته</h3><p>طراحی، کاشت ناخن و تولید محتوای خلاقانه.</p></div></article>
+<article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="فضای حرفه آرایشگری"><div class="skill-body"><small>آرایشگری</small><h3>مهارت نعمت</h3><p>دقت دست، سلیقه و تمرین روزانه.</p></div></article>
+<article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="پارچه و ابزار خیاطی"><div class="skill-body"><small>دوخت و طراحی</small><h3>هنر فرهاد</h3><p>ظرافت در اندازه‌گیری، برش و دوخت.</p></div></article>
 </div></section>
 <section class="gallery section" id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">بامیان در قاب تصویر</div><span class="index">گالری تصویری</span><h2>چشم‌اندازهایی از سرزمین ریشه‌ها</h2><p>قاب‌هایی از دره، کوهستان و طبیعت بامیان؛ عکس‌ها برای معرفی مکان‌اند.</p></div><div class="gallery-tools"><button class="filter active" data-filter="all" aria-pressed="true">همه قاب‌ها</button><button class="filter" data-filter="mountain" aria-pressed="false">کوهستان</button><button class="filter" data-filter="heritage" aria-pressed="false">میراث تاریخی</button><button class="filter" data-filter="land" aria-pressed="false">طبیعت و زندگی</button></div><p class="gallery-status" id="galleryStatus" aria-live="polite">۶ قاب تصویری</p><div class="gallery-grid">
-<figure class="gallery-item" data-category="heritage"><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" loading="lazy" alt="دره بامیان"><figcaption>دره‌ی بامیان</figcaption></figure>
+<figure class="gallery-item" data-category="heritage"><img width="1200" height="800" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" loading="lazy" alt="دره بامیان"><figcaption>دره‌ی بامیان</figcaption></figure>
 <figure class="gallery-item" data-category="mountain"><img decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan.jpg?width=1000" loading="lazy" alt="کوهستان بامیان"><figcaption>کوهستان بامیان</figcaption></figure>
 <figure class="gallery-item" data-category="land"><img decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan%20field.jpg?width=1000" loading="lazy" alt="دشت‌های بامیان"><figcaption>دشت‌های بامیان</figcaption></figure>
-<figure class="gallery-item" data-category="heritage"><img decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" loading="lazy" alt="دره بامیان از کنار طاقچه‌های تاریخی"><figcaption>چشم‌انداز میراث تاریخی</figcaption></figure>
+<figure class="gallery-item" data-category="heritage"><img width="1200" height="800" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" loading="lazy" alt="دره بامیان از کنار طاقچه‌های تاریخی"><figcaption>چشم‌انداز میراث تاریخی</figcaption></figure>
 <figure class="gallery-item" data-category="land"><img decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ploughed%20field%20and%20Kuchi%20tents%20in%20the%20Bamiyan%20Valley.jpg?width=900" loading="lazy" alt="زمین‌های کشاورزی و چادرها در دره بامیان"><figcaption>زندگی در دره</figcaption></figure>
 <figure class="gallery-item" data-category="mountain"><img decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Irrigation%20channel%20and%20cliffs%20in%20the%20Bamiyan%20Valley.jpg?width=900" loading="lazy" alt="جوی آب و صخره‌های بامیان"><figcaption>آب و صخره</figcaption></figure>
 </div></div></section>
@@ -319,7 +324,14 @@ img.image-fallback{object-fit:cover}
     if (progress) progress.style.width = (maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0) + '%';
     if (toTop) toTop.classList.toggle('show', window.scrollY > 500);
   };
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  let scrollFrame = 0;
+  window.addEventListener('scroll', () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      updateScrollUI();
+    });
+  }, { passive: true });
   updateScrollUI();
   if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
 
@@ -425,6 +437,14 @@ img.image-fallback{object-fit:cover}
       }
     }
   });
+
+  const constellation = q('.constellation');
+  if (constellation && 'IntersectionObserver' in window && !reducedMotion) {
+    const orbitObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => constellation.classList.toggle('orbit-active', entry.isIntersecting));
+    }, { threshold: 0.15 });
+    orbitObserver.observe(constellation);
+  }
 
   if (!reducedMotion) {
     qa('.section-head,.country,.value,.skill,.gallery-item,.letter-card').forEach(element => element.classList.add('reveal'));
