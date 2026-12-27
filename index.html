@@ -333,6 +333,53 @@ body[data-theme="night"] .faq-intro h2{color:var(--ink)}
   .person:hover,.skill:hover,.value:hover,.country:hover{transform:none}
 }
 
+/* صفحه معرفی اختصاصی اعضای خانواده */
+.person{cursor:pointer}
+.person:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.person:after{content:"برای دیدن صفحه معرفی لمس کنید  ↗";display:block;margin-top:15px;padding-top:10px;border-top:1px dashed var(--line);font-size:10px;font-weight:800;color:var(--accent);opacity:.85}
+.person-details{position:relative;z-index:2}
+.profile-overlay{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:20px;background:#0b1712b8;backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease}
+.profile-overlay.open{opacity:1;visibility:visible}
+.profile-sheet{position:relative;width:min(760px,100%);max-height:min(92dvh,900px);overflow:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:28px;box-shadow:0 35px 100px #0005;transform:translateY(22px) scale(.985);transition:transform .32s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.profile-overlay.open .profile-sheet{transform:translateY(0) scale(1)}
+.profile-close{position:absolute;z-index:3;top:15px;left:15px;width:42px;height:42px;border:1px solid #ffffff66;border-radius:50%;background:#10231bcc;color:white;font-size:26px;line-height:1}
+.profile-cover{min-height:190px;padding:35px 30px 28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#fff8e9;background:radial-gradient(circle at 50% 0%,#bca16c88,transparent 58%),linear-gradient(135deg,var(--deep),var(--forest2));position:relative;overflow:hidden}
+.profile-cover:before,.profile-cover:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #e8d5a333;border-radius:50%;pointer-events:none}
+.profile-cover:before{top:-190px;right:-70px}.profile-cover:after{bottom:-220px;left:-80px}
+.profile-cover small{font-size:11px;color:#e8dfc9;position:relative}
+.profile-cover-mark{font-size:22px;color:var(--gold);position:relative}
+.profile-avatar{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#fff8e6,#dfd2b4);color:#435b46;border:3px solid #d5bd85;box-shadow:0 0 0 7px #ffffff18;font-size:35px;position:relative}
+.profile-content{padding:27px 34px 32px}
+.profile-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.profile-tag,.profile-section-label{font-size:10px;font-weight:900;color:var(--accent)}
+.profile-heading h2{margin:4px 0 0;font-size:30px;color:var(--forest)}
+.profile-heading p{margin:1px 0;color:var(--muted);font-size:12px}
+.profile-star{font-size:38px;color:var(--gold)}
+.profile-lead{font-size:14px;line-height:2.2;color:var(--ink);padding:17px 19px;margin:22px 0;background:var(--surface-soft);border-right:3px solid var(--gold);border-radius:14px}
+.profile-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.profile-fact{padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper);min-width:0}
+.profile-fact small{display:block;color:var(--muted);font-size:9px}
+.profile-fact b{display:block;margin-top:3px;color:var(--forest);font-size:12px;overflow-wrap:anywhere}
+.profile-story,.profile-craft{padding:20px 0;border-bottom:1px solid var(--line)}
+.profile-story h3,.profile-craft h3{margin:5px 0 6px;font-size:17px;color:var(--forest)}
+.profile-story p,.profile-craft p{margin:0;color:var(--muted);font-size:12px;line-height:2.25}
+.profile-note{margin-top:19px;padding:15px 17px;border-radius:15px;background:color-mix(in srgb,var(--gold) 13%,var(--paper));color:var(--ink);font-size:11px;line-height:2}
+.profile-back{margin-top:20px;width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 17px;border:1px solid var(--line);border-radius:14px;background:var(--surface-soft);color:var(--forest);font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.profile-back:hover{border-color:var(--gold)}
+body.profile-open{overflow:hidden}
+body[data-theme="night"] .profile-sheet{background:var(--paper);color:var(--ink)}
+@media(max-width:600px){
+ .profile-overlay{padding:8px;align-items:end}
+ .profile-sheet{max-height:94dvh;border-radius:25px 25px 17px 17px}
+ .profile-cover{min-height:160px;padding:24px}
+ .profile-content{padding:20px 18px 24px}
+ .profile-heading h2{font-size:25px}
+ .profile-lead{font-size:12px;padding:14px}
+ .profile-facts{grid-template-columns:1fr 1fr}
+ .profile-fact:last-child{grid-column:span 2}
+}
+@media(prefers-reduced-motion:reduce){.profile-overlay,.profile-sheet{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -364,6 +411,21 @@ body[data-theme="night"] .faq-intro h2{color:var(--ink)}
 <article class="person reveal" id="person-nemat"><div class="person-head"><div class="avatar">✂</div><div><div class="person-tag">هنر آرایشگری</div><h3>نعمت</h3><div class="person-sub">۱۵ ساله · افغانستان</div></div></div><p>نعمت به آرایشگری علاقه و مهارت دارد. این حرفه با تمرین، دقت دست، شناخت سلیقه و توجه به جزئیات بهتر و پخته‌تر می‌شود.</p><details class="person-details"><summary>گشودن روایت نعمت <span>＋</span></summary><div class="details-body">آرایشگری ترکیبی از مهارت فنی، نظم، رعایت بهداشت و ارتباط خوب با دیگران است. پشتکار و یادگیری مداوم، همراهان مهم این مسیر هستند.</div></details></article>
 <article class="person reveal" id="person-farhad"><div class="person-head"><div class="avatar">⌁</div><div><div class="person-tag">هنر خیاطی</div><h3>فرهاد</h3><div class="person-sub">سوئیس · خیاط</div></div></div><p>فرهاد در سوئیس زندگی می‌کند و با هنر خیاطی، از اندازه‌گیری و انتخاب پارچه تا برش و دوخت، ظرافت را به کار می‌گیرد.</p><details class="person-details"><summary>گشودن روایت فرهاد <span>＋</span></summary><div class="details-body">خیاطی هنری است که دقت و صبر را کنار هم می‌نشاند. زندگی در کشوری دور، پیوند او را با ریشه‌ها و خانواده از میان نمی‌برد.</div></details></article>
 </div></div></section>
+<div class="profile-overlay" id="profileOverlay" aria-hidden="true">
+  <section class="profile-sheet" id="profileSheet" role="dialog" aria-modal="true" aria-labelledby="profileName" tabindex="-1">
+    <button class="profile-close" id="profileClose" type="button" aria-label="بستن صفحه معرفی">×</button>
+    <div class="profile-cover"><span class="profile-cover-mark">✦</span><small id="profileKicker">روایت یکی از ستاره‌های خانواده</small><div class="profile-avatar" id="profileAvatar">✿</div></div>
+    <div class="profile-content">
+      <div class="profile-heading"><div><span class="profile-tag" id="profileTag"></span><h2 id="profileName"></h2><p id="profileSub"></p></div><span class="profile-star">✧</span></div>
+      <p class="profile-lead" id="profileLead"></p>
+      <div class="profile-facts" id="profileFacts"></div>
+      <section class="profile-story"><span class="profile-section-label">داستان و مسیر</span><h3 id="profileStoryTitle"></h3><p id="profileStory"></p></section>
+      <section class="profile-craft"><span class="profile-section-label">هنر و مهارت</span><h3 id="profileCraftTitle"></h3><p id="profileCraft"></p></section>
+      <div class="profile-note" id="profileNote"></div>
+      <button class="profile-back" id="profileBack" type="button">بازگشت به ستاره‌های خانواده <span>←</span></button>
+    </div>
+  </section>
+</div>
 <section class="section wrap" id="arts"><div class="section-head"><div class="eyebrow">هنر و مهارت</div><span class="index">هنرها و توانایی‌ها</span><h2>هر هنر، رنگی از شخصیت صاحب آن</h2><p>تصاویر این بخش نمونه‌های موضوعی از حرفه‌ها هستند و پرتره‌ی واقعی اعضای خانواده نیستند.</p></div><div class="skills">
 <article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="آشپزی و آماده‌سازی غذا"><div class="skill-body"><small>آشپزی و خانه</small><h3>هنر خاله روزینا</h3><p>سلیقه، صبر و طعمی که خاطره می‌سازد.</p></div></article>
 <article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="هنر طراحی ناخن"><div class="skill-body"><small>زیبایی و خلاقیت</small><h3>مسیر هنری فرشته</h3><p>طراحی، کاشت ناخن و تولید محتوای خلاقانه.</p></div></article>
@@ -469,6 +531,105 @@ body[data-theme="night"] .faq-intro h2{color:var(--ink)}
     });
   }
 
+
+  // Open a full profile page for each family member.
+  const profileOverlay = q('#profileOverlay');
+  const profileSheet = q('#profileSheet');
+  const profileClose = q('#profileClose');
+  const profileBack = q('#profileBack');
+  const profileFields = {
+    kicker:q('#profileKicker'), avatar:q('#profileAvatar'), tag:q('#profileTag'),
+    name:q('#profileName'), sub:q('#profileSub'), lead:q('#profileLead'),
+    facts:q('#profileFacts'), storyTitle:q('#profileStoryTitle'), story:q('#profileStory'),
+    craftTitle:q('#profileCraftTitle'), craft:q('#profileCraft'), note:q('#profileNote')
+  };
+  const memberProfiles = {
+    'person-rozina': {
+      icon:'✿',tag:'مادر خانواده · ستاره‌ی خانه',name:'خاله روزینا',sub:'افغانستان · هنر آشپزی',
+      lead:'در روایت خانواده امینی، خاله روزینا مادر خانواده و نماد گرمای خانه است؛ کسی که دست‌پخت خوش‌طعم و حضورش در دورهمی‌ها در خاطر می‌ماند.',
+      facts:[['جایگاه در خانواده','مادر خانواده'],['سرزمین','افغانستان'],['هنر شناخته‌شده','آشپزی']],
+      storyTitle:'مهر در کنار سفره',story:'آشپزی روزینا با طعم‌های به‌یادماندنی شناخته می‌شود. در این صفحه، از او با احترام به نقش مادرانه و هنر آشپزی‌اش یاد می‌کنیم؛ بدون ساختن خاطره یا جزئیات تأییدنشده.',
+      craftTitle:'هنر آشپزی',craft:'آشپزی او بخشی از هویت گرم خانه است؛ هنری که با سلیقه، حوصله و توجه به طعم‌ها شناخته می‌شود. غذاهایش برای خانواده یادآور دورهمی و صمیمیت‌اند.',
+      note:'برای تکمیل این صفحه می‌توان بعدها دستور غذاهای مخصوص روزینا، عکس‌های واقعی و خاطراتی که خانواده تأیید می‌کند اضافه کرد.'
+    },
+    'person-fereshteh': {
+      icon:'✧',tag:'تنها دختر خانواده · ستاره‌ی درخشان',name:'فرشته',sub:'افغانستان · کاشت ناخن و یوتیوب',
+      lead:'فرشته تنها دختر خانواده است؛ ۱۷ ساله و متولد ۱۸ شهریور. او در حوزه کاشت ناخن فعالیت می‌کند و در یوتیوب محتوای مرتبط با کار و هنر خود می‌سازد.',
+      facts:[['جایگاه در خانواده','تنها دختر خانواده'],['سن','۱۷ سال'],['تولد','۱۸ شهریور'],['سرزمین','افغانستان'],['حوزه فعالیت','کاشت ناخن'],['رسانه','یوتیوب']],
+      storyTitle:'مسیر خلاقیت و دیده‌شدن',story:'فرشته مسیر خودش را در دنیای زیبایی و تولید محتوا دنبال می‌کند. ترکیب کار عملی و حضور در یوتیوب فرصتی است تا روند یادگیری و سلیقه هنری‌اش را با مخاطبان به اشتراک بگذارد.',
+      craftTitle:'کاشت ناخن و تولید محتوا',craft:'کاشت ناخن به دقت، ظرافت، رعایت بهداشت و تمرین نیاز دارد. تولید ویدئو نیز به انتخاب قاب، نور، توضیح روشن و نشان‌دادن مرحله‌های کار کمک می‌کند.',
+      note:'این بخش برای نمایش نمونه‌کارهای واقعی فرشته آماده است؛ تصاویر نمونه سایت به‌جای نمونه‌کار واقعی او معرفی نمی‌شوند.'
+    },
+    'person-nemat': {
+      icon:'✂',tag:'هنر آرایشگری',name:'نعمت',sub:'۱۵ ساله · افغانستان',
+      lead:'نعمت ۱۵ ساله است و در افغانستان زندگی می‌کند. هنر و مهارت شناخته‌شده او آرایشگری است؛ حرفه‌ای که با تمرین و توجه به جزئیات رشد می‌کند.',
+      facts:[['سن','۱۵ سال'],['سرزمین','افغانستان'],['حوزه فعالیت','آرایشگری']],
+      storyTitle:'یادگیری با تمرین',story:'آرایشگری نیازمند دقت دست، شناخت سلیقه و ارتباط مناسب با مراجعه‌کننده است. این صفحه مسیر هنری نعمت را معرفی می‌کند، بی‌آنکه عنوان یا سابقه‌ای فراتر از اطلاعات خانواده به او نسبت دهد.',
+      craftTitle:'هنر آرایشگری',craft:'نظم، رعایت بهداشت، شناخت ابزار و تمرین اصولی از پایه‌های این حرفه‌اند. توجه به خواسته فرد و اجرای دقیق جزئیات، کیفیت کار را شکل می‌دهد.',
+      note:'در آینده می‌توان عکس‌های واقعی محیط کار، نمونه‌کارهای تأییدشده و توضیح‌های خود نعمت را به این صفحه افزود.'
+    },
+    'person-farhad': {
+      icon:'⌁',tag:'هنر خیاطی',name:'فرهاد',sub:'سوئیس · خیاط',
+      lead:'فرهاد در سوئیس زندگی می‌کند و حرفه‌اش خیاطی است؛ هنری که اندازه‌گیری، شناخت پارچه، برش و دوخت را با دقت و صبر کنار هم قرار می‌دهد.',
+      facts:[['محل زندگی','سوئیس'],['حرفه','خیاطی'],['مهارت‌ها','اندازه‌گیری و دوخت']],
+      storyTitle:'هنر و پیوند با ریشه‌ها',story:'زندگی در سوئیس بخشی از مسیر امروز فرهاد است؛ اما فاصله جغرافیایی، جایگاه او را در منظومه خانواده امینی کم‌رنگ نمی‌کند.',
+      craftTitle:'خیاطی؛ از اندازه تا دوخت',craft:'خیاطی با اندازه‌گیری دقیق، انتخاب پارچه مناسب، الگو، برش و دوخت شکل می‌گیرد. دقت در هر مرحله بر نتیجه نهایی اثر می‌گذارد.',
+      note:'این صفحه می‌تواند بعدها به گالری لباس‌های دوخته‌شده، جزئیات پارچه و عکس‌های واقعی کارهای فرهاد مجهز شود.'
+    }
+  };
+  let profileReturnFocus = null;
+  const openMemberProfile = card => {
+    const data = memberProfiles[card.id];
+    if (!data || !profileOverlay || !profileSheet) return;
+    profileReturnFocus = card;
+    Object.entries({kicker:'روایت یکی از ستاره‌های خانواده',avatar:data.icon,tag:data.tag,name:data.name,sub:data.sub,lead:data.lead,storyTitle:data.storyTitle,story:data.story,craftTitle:data.craftTitle,craft:data.craft,note:data.note}).forEach(([key,value]) => {
+      if (profileFields[key]) profileFields[key].textContent = value;
+    });
+    profileFields.facts.replaceChildren(...data.facts.map(([label,value]) => {
+      const item=document.createElement('div');item.className='profile-fact';
+      const small=document.createElement('small');small.textContent=label;
+      const strong=document.createElement('b');strong.textContent=value;
+      item.append(small,strong);return item;
+    }));
+    profileOverlay.classList.add('open');
+    profileOverlay.setAttribute('aria-hidden','false');
+    document.body.classList.add('profile-open');
+    profileClose.focus();
+  };
+  const closeMemberProfile = () => {
+    if (!profileOverlay || !profileOverlay.classList.contains('open')) return;
+    profileOverlay.classList.remove('open');
+    profileOverlay.setAttribute('aria-hidden','true');
+    document.body.classList.remove('profile-open');
+    if (profileReturnFocus && document.contains(profileReturnFocus)) profileReturnFocus.focus();
+  };
+  qa('.person[id^="person-"]').forEach(card => {
+    card.tabIndex=0;
+    card.setAttribute('role','button');
+    card.setAttribute('aria-haspopup','dialog');
+    card.setAttribute('aria-label','باز کردن صفحه معرفی '+(memberProfiles[card.id]?.name || 'عضو خانواده'));
+    card.addEventListener('click',event => {
+      if (event.target.closest('a,button,summary,details')) return;
+      openMemberProfile(card);
+    });
+    card.addEventListener('keydown',event => {
+      if ((event.key==='Enter'||event.key===' ') && !event.target.closest('summary,details')) {
+        event.preventDefault();openMemberProfile(card);
+      }
+    });
+  });
+  if(profileClose) profileClose.addEventListener('click',closeMemberProfile);
+  if(profileBack) profileBack.addEventListener('click',closeMemberProfile);
+  if(profileOverlay) profileOverlay.addEventListener('click',event=>{if(event.target===profileOverlay)closeMemberProfile()});
+  if(profileSheet) profileSheet.addEventListener('keydown',event=>{
+    if(event.key!=='Tab')return;
+    const focusable=qa('button:not([disabled])',profileSheet);
+    if(!focusable.length)return;
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  });
+
   const links = qa('nav a');
   const targets = links.map(link => q(link.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
@@ -571,6 +732,7 @@ body[data-theme="night"] .faq-intro h2{color:var(--ink)}
   }
 
   document.addEventListener('keydown', event => {
+    if (profileOverlay && profileOverlay.classList.contains('open') && event.key === 'Escape') { closeMemberProfile(); return; }
     if (nav && nav.classList.contains('open') && event.key === 'Escape') {
       closeNav();
       if (menuBtn) menuBtn.focus();
