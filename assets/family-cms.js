@@ -298,12 +298,16 @@
     cover.append(avatar);
     const content = document.createElement('div');
     content.className = 'profile-content';
-    content.append(
+    const heading = document.createElement('div');
+    heading.className = 'profile-heading';
+    const headingText = document.createElement('div');
+    headingText.append(
       createTextElement('span', 'profile-tag', member.tag || 'عضو خانواده'),
       createTextElement('h2', '', member.name || 'عضو خانواده'),
-      createTextElement('p', '', member.job || ''),
-      createTextElement('p', 'profile-lead', member.bio || '')
+      createTextElement('p', '', member.job || '')
     );
+    heading.append(headingText, createTextElement('span', 'profile-star', '✧'));
+    content.append(heading, createTextElement('p', 'profile-lead', member.bio || ''));
     if (member.storyTitle || member.story) {
       const story = document.createElement('section');
       story.className = 'profile-story';
@@ -347,6 +351,7 @@
   function wireHomeInteractions() {
     document.addEventListener('click', function (event) {
       const card = event.target.closest('[data-cms-person]');
+      if (card && event.target.closest('details,summary')) return;
       if (card && liveState) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -395,6 +400,7 @@
 
     document.addEventListener('keydown', function (event) {
       const card = event.target.closest && event.target.closest('[data-cms-person]');
+      if (card && event.target.closest('details,summary')) return;
       if (card && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         const member = liveState && liveState.members.find(function (item) { return slug(item.id) === card.dataset.cmsPerson; });
