@@ -1887,6 +1887,39 @@ header.is-scrolled{box-shadow:0 12px 34px #142c2214;background:#faf7eff2}
   .person-socials { grid-template-columns: minmax(0,1fr) !important; }
 }
 
+
+/* Calm motion pass: remove floating/lifting and reverse the one-way banner drift. */
+/* Make the top decorative gradient travel in both directions. */
+.topline { animation-direction: alternate-reverse !important; }
+/* No card lift, 3D tilt, or floating movement on the page. */
+.hero-art, .hero-art img, .hero-sun, .hero-stamp,
+.person, .skill, .value, .country,
+.constellation, .roots-panel, .letter-card {
+  animation: none !important;
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+  will-change: auto !important;
+}
+.person, .skill, .value, .country {
+  --lift: 0px !important;
+  --tilt-x: 0deg !important;
+  --tilt-y: 0deg !important;
+  transition: box-shadow .22s ease, border-color .22s ease !important;
+}
+.person:hover, .skill:hover, .value:hover, .country:hover,
+.person:focus-within, .skill:focus-within, .value:focus-within, .country:focus-within {
+  transform: none !important;
+  translate: none !important;
+  rotate: none !important;
+}
+.hero-caption, .hero-copy .eyebrow, .hero-copy h1, .hero-copy > p, .hero-actions,
+.gallery-item figcaption {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
 </style>
 </head>
 <body>
