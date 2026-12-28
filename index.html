@@ -1235,6 +1235,26 @@ footer{padding:29px 0 18px}
  #heroRoseStage:before,.person:after,.value:after,.skill:after,.archive-card:after{transition:none!important}
 }
 
+
+/* High-contrast botanical identity: make the roses unmistakable, not faint ornaments. */
+.hero-art{height:590px!important;min-height:0!important;max-width:760px!important;background:radial-gradient(ellipse at 50% 38%,#68213f 0%,#32162c 43%,#171321 76%,#10131a 100%)!important;border:1px solid #d6a5b8!important;box-shadow:0 28px 75px #31152b55,0 0 0 7px #c77b941c!important}
+.hero-art:after{background:linear-gradient(180deg,#100b1b10 0%,transparent 42%,#100b1b75 100%)!important}
+.hero-art canvas{z-index:2!important;filter:drop-shadow(0 10px 18px #08040a66)}
+.hero-art-frame{inset:13px!important;border:2px solid #f1d4b5a8!important;box-shadow:inset 0 0 0 5px #f4dce31a,0 0 20px #f3c7d522}
+.hero-rose-label{right:25px!important;bottom:25px!important;text-shadow:0 2px 8px #170b16,0 0 20px #170b16}
+.hero-rose-label small{font-size:9px!important;color:#ffe1e9!important;letter-spacing:1px!important}
+.hero-rose-label b{font-size:22px!important;color:#fff8f1!important}
+.hero-stamp{background:#fff8f0f2!important;border:1px solid #e7c4a4!important;color:#744052!important;box-shadow:0 10px 28px #08040a55!important}
+.hero-stamp b{color:#7d3b56!important}
+.person,.skill,.value,.archive-card,.country,.roots-panel,.letter-card{border-color:#d8b7c1!important}
+.person:after,.value:after,.skill:after,.archive-card:after{inset:6px!important;border:1px solid #c47b963d!important;opacity:1!important}
+.person.mother,.person.daughter,.letter-card{background:linear-gradient(145deg,#fffdfa 0%,#f8e9ed 100%)!important}
+.person:before,.skill:before,.value:before,.archive-card:before{content:"✿";position:absolute;top:11px;left:15px;z-index:2;color:#b85b78;font-size:19px;line-height:1;text-shadow:0 2px 8px #b85b7828}
+.section-head .eyebrow:before{background:linear-gradient(90deg,#bd7189,#d8b879)!important}
+.hero-flourish{color:#b85b78!important}
+@media(max-width:780px){.hero-art{height:min(570px,145vw)!important;min-height:460px!important;width:min(520px,100%)!important}}
+@media(max-width:520px){.hero-art{height:500px!important;min-height:0!important}.hero-rose-label b{font-size:18px!important}.hero-stamp{left:18px!important;bottom:23px!important}}
+
 </style>
 </head>
 <body>
@@ -1663,9 +1683,9 @@ footer{padding:29px 0 18px}
         leaf(xx,yy,side*(.35+i%4*.18),unit*(52+(i%3)*12));
       }
       // Three distinct rose heads make the bouquet immediately readable.
-      rose(cx,top+unit*105,unit*92,0);
-      rose(cx-unit*132,top+unit*165,unit*61,1.8);
-      rose(cx+unit*132,top+unit*165,unit*61,3.4);
+      rose(cx,top+unit*112,unit*122,0);
+      rose(cx-unit*150,top+unit*178,unit*82,1.8);
+      rose(cx+unit*150,top+unit*178,unit*82,3.4);
       // A broad satin bow with two loops and two long ribbon tails.
       const by=knotY+unit*3;
       ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
