@@ -1,4 +1,4 @@
-const CACHE_NAME = "amini-family-shell-v5";
+const CACHE_NAME = "amini-family-shell-v6";
 const SHELL_URLS = [
   new URL("./", self.location).href,
   new URL("./index.html", self.location).href,
