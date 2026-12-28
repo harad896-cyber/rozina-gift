@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19372a">
+<title>مدیریت سایت | خانواده امینی</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1d3b2d;--green2:#2e5941;--gold:#bd9a5c;--paper:#fbf8f0;--cream:#f0ecdf;--ink:#28382e;--muted:#758075;--line:#e4ddcd;--white:#fffefa;--danger:#a84646;--shadow:0 18px 55px #18352812}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}button,input,textarea,select{font:inherit}button{cursor:pointer}.page{max-width:1180px;width:calc(100% - 32px);margin:26px auto 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#315b43,#132a20);border:1px solid #d5bd82;display:grid;place-items:center;color:#f0d9a8;font-size:23px}.brand h1{font-size:20px;margin:0;color:var(--green)}.brand p{margin:0;color:var(--muted);font-size:11px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:12px;padding:10px 15px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--green);color:white}.btn-soft{background:var(--white);border-color:var(--line);color:var(--green)}.btn-danger{background:#fff3f1;border-color:#efcfca;color:var(--danger)}.btn:disabled{opacity:.55;cursor:not-allowed}.panel{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.auth{max-width:520px;margin:8vh auto}.auth h2{margin:0 0 7px;font-size:22px;color:var(--green)}.auth p{font-size:12px;color:var(--muted);margin:0 0 19px}.field{display:grid;gap:6px;margin:0 0 14px}.field label{font-size:12px;font-weight:800;color:#526250}.field input,.field textarea,.field select{width:100%;border:1px solid #ddd6c6;background:#fffefa;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none;font-size:13px}.field textarea{min-height:100px;resize:vertical;line-height:2}.field input:focus,.field textarea:focus,.field select:focus{border-color:#b89a64;box-shadow:0 0 0 3px #c5aa6c22}.hint{font-size:10px;color:#8a9185;line-height:1.9}.warning{padding:13px 15px;background:#f7f1df;border:1px solid #e8d8ae;border-radius:13px;color:#77633f;font-size:11px;line-height:2;margin:16px 0}.notice{font-size:12px;min-height:24px;color:var(--green);margin-top:12px}.notice.error{color:var(--danger)}.hidden{display:none!important}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px}.metric b{display:block;color:var(--green);font-size:25px;line-height:1.3}.metric span{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;background:#e8e5d9;padding:7px;border-radius:15px;margin-bottom:18px}.tab{border:0;background:transparent;color:#667267;padding:10px 15px;border-radius:11px;font-size:12px;font-weight:800}.tab.active{background:#fffefa;color:var(--green);box-shadow:0 4px 12px #203b2810}.columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px}.section-title{font-size:18px;color:var(--green);margin:0 0 6px}.section-sub{font-size:11px;color:var(--muted);margin:0 0 18px}.list{display:grid;gap:9px}.list-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:11px;background:#fff}.thumb{width:54px;height:54px;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#f0ebdc;display:grid;place-items:center;font-size:24px;color:#8a7046}.thumb img{width:100%;height:100%;object-fit:cover}.item-copy{min-width:0;flex:1}.item-copy b{display:block;font-size:13px;color:#324a39}.item-copy small{display:block;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.item-actions{display:flex;gap:5px;flex-wrap:wrap}.icon-btn{border:1px solid var(--line);background:#fffdf8;border-radius:9px;padding:6px 9px;color:#526250;font-size:10px;font-weight:800}.icon-btn.delete{color:var(--danger);border-color:#efd3ce}.form-box{background:#f9f7ef;border:1px solid #e9e1d1;border-radius:18px;padding:17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .wide{grid-column:1/-1}.preview{width:94px;height:94px;border:1px dashed #c9b88f;border-radius:22px;background:#f2edde;display:grid;place-items:center;overflow:hidden;font-size:36px;color:#947746;margin:6px 0 12px}.preview img{width:100%;height:100%;object-fit:cover}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.photo-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px}.photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee}.photo-card div{padding:9px}.photo-card b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo-card small{display:block;color:var(--muted);font-size:9px}.photo-card button{margin-top:7px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.muted{color:var(--muted)}.footer-note{text-align:center;color:#899184;font-size:10px;margin:24px 0 0}.inline-help{font-size:10px;color:#7a8378}
+@media(max-width:760px){.page{width:calc(100% - 20px);margin-top:14px}.top{align-items:flex-start}.brand h1{font-size:16px}.top-actions .btn{padding:8px 10px}.panel{padding:15px;border-radius:18px}.dashboard{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.form-grid,.two-col{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}.item-actions{flex-direction:column}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tab{padding:9px 5px;font-size:11px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="brand"><div class="brand-mark">✦</div><div><h1>پنل مدیریت خانواده امینی</h1><p>مدیریت اعضا، پروفایل‌ها، گالری و نوشته‌های سایت</p></div></div>
+    <div class="top-actions"><a class="btn btn-soft" href="./index.html">مشاهده سایت ↗</a><button class="btn btn-soft hidden" id="logoutBtn" type="button">خروج از پنل</button></div>
+  </header>
+
+  <section class="panel auth" id="authPanel">
+    <h2 id="authTitle">ورود به پنل مدیریت</h2>
+    <p id="authDescription">برای ویرایش محتوای سایت، رمز مدیریت را وارد کن.</p>
+    <form id="loginForm">
+      <div class="field"><label for="passwordInput">رمز مدیریت</label><input id="passwordInput" type="password" autocomplete="current-password" minlength="8" required placeholder="رمز ورود"></div>
+      <div class="field hidden" id="confirmField"><label for="confirmInput">تکرار رمز</label><input id="confirmInput" type="password" autocomplete="new-password" minlength="8" placeholder="رمز را دوباره وارد کن"></div>
+      <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%">ورود به مدیریت</button>
+    </form>
+    <div class="warning">این پنل در نسخه‌ی فعلی روی همین مرورگر و همین دستگاه ذخیره می‌کند. قفل رمز، قفل محلی است و جایگزین ورود امنِ سروری نیست. برای نمایش تغییرات روی گوشی دیگر و برای همه‌ی بازدیدکنندگان، باید بعداً فضای ذخیره‌سازی آنلاین جداگانه راه‌اندازی شود.</div>
+    <p class="notice" id="authStatus" role="status" aria-live="polite"></p>
+  </section>
+
+  <main id="manager" class="hidden">
+    <div class="dashboard">
+      <div class="metric"><b id="memberCount">۰</b><span>اعضای خانواده</span></div>
+      <div class="metric"><b id="photoCount">۰</b><span>عکس‌های گالری</span></div>
+      <div class="metric"><b id="textCount">۰</b><span>بخش‌های قابل ویرایش</span></div>
+      <div class="metric"><b>✓</b><span>ذخیره‌سازی این دستگاه فعال است</span></div>
+    </div>
+    <nav class="tabs" aria-label="بخش‌های مدیریت">
+      <button class="tab active" data-tab="members" type="button">اعضای خانواده</button>
+      <button class="tab" data-tab="photos" type="button">گالری عکس</button>
+      <button class="tab" data-tab="texts" type="button">متن‌های سایت</button>
+      <button class="tab" data-tab="backup" type="button">پشتیبان‌گیری</button>
+    </nav>
+
+    <section class="panel admin-section" data-panel="members">
+      <div class="bar"><div><h2 class="section-title">مدیریت اعضای خانواده</h2><p class="section-sub">برای هر عضو، پروفایل مستقل با عکس، شغل، معرفی و داستان جداگانه بساز.</p></div><button class="btn btn-primary" type="button" id="newMemberBtn">＋ افزودن عضو جدید</button></div>
+      <div class="columns">
+        <div><h3 class="section-title" style="font-size:14px">فهرست اعضا</h3><div class="list" id="memberList"></div></div>
+        <div class="form-box">
+          <h3 class="section-title" id="memberFormTitle" style="font-size:15px">افزودن عضو خانواده</h3>
+          <p class="section-sub">اطلاعاتی که وارد می‌کنی در کارت و صفحه‌ی پروفایل عضو نمایش داده می‌شود.</p>
+          <form id="memberForm">
+            <div class="field"><label for="memberName">نام عضو</label><input id="memberName" maxlength="70" required placeholder="نام و نام خانوادگی"></div>
+            <div class="form-grid">
+              <div class="field"><label for="memberTag">نسبت یا عنوان</label><input id="memberTag" maxlength="90" placeholder="مثلاً مادر خانواده"></div>
+              <div class="field"><label for="memberJob">شغل و محل زندگی</label><input id="memberJob" maxlength="120" placeholder="مثلاً آشپزی · آلمان"></div>
+              <div class="field wide"><label for="memberEmoji">نماد پروفایل در صورت نداشتن عکس</label><input id="memberEmoji" maxlength="8" value="✿" placeholder="🌹"></div>
+              <div class="field wide"><label for="memberAvatar">عکس پروفایل جداگانه</label><input id="memberAvatar" type="file" accept="image/*"><div class="preview" id="avatarPreview">✿</div><span class="hint">تصویر به اندازه‌ی مناسب فشرده می‌شود؛ حداکثر حجم فایل خام ۱۲ مگابایت.</span><button class="icon-btn" type="button" id="clearAvatarBtn">پاک کردن عکس پروفایل</button></div>
+              <div class="field wide"><label for="memberBio">معرفی کوتاه</label><textarea id="memberBio" maxlength="1000" placeholder="متن کوتاه روی کارت عضو"></textarea></div>
+              <div class="field wide"><label for="memberStoryTitle">عنوان داستان و مسیر</label><input id="memberStoryTitle" maxlength="100" placeholder="داستان و مسیر زندگی"></div>
+              <div class="field wide"><label for="memberStory">داستان و توضیحات</label><textarea id="memberStory" maxlength="2500"></textarea></div>
+              <div class="field wide"><label for="memberCraftTitle">عنوان شغل یا مهارت</label><input id="memberCraftTitle" maxlength="100" placeholder="هنر و مهارت"></div>
+              <div class="field wide"><label for="memberCraft">توضیح شغل یا مهارت</label><textarea id="memberCraft" maxlength="2500"></textarea></div>
+              <div class="field wide"><label for="memberNote">یادداشت تکمیلی (اختیاری)</label><textarea id="memberNote" maxlength="1000"></textarea></div>
+            </div>
+            <div class="top-actions"><button class="btn btn-primary" type="submit" id="saveMemberBtn">ذخیره عضو</button><button class="btn btn-soft" type="button" id="cancelMemberBtn">پاک‌کردن فرم</button></div>
+            <p class="notice" id="memberStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel admin-section hidden" data-panel="photos">
+      <h2 class="section-title">مدیریت گالری خانوادگی</h2><p class="section-sub">عکس تازه اضافه کن، برایش عنوان و دسته انتخاب کن یا عکس‌های قبلی را حذف کن.</p>
+      <div class="columns">
+        <div><div class="photo-grid" id="photoList"></div></div>
+        <div class="form-box">
+          <h3 class="section-title" style="font-size:15px">افزودن عکس جدید</h3>
+          <form id="photoForm">
+            <div class="field"><label for="photoFile">انتخاب عکس</label><input id="photoFile" type="file" accept="image/*" required></div>
+            <div class="field"><label for="photoCaption">عنوان عکس</label><input id="photoCaption" maxlength="100" required placeholder="مثلاً دورهمی خانوادگی"></div>
+            <div class="field"><label for="photoCategory">دسته‌بندی</label><select id="photoCategory"><option value="family">خانواده</option><option value="heritage">میراث و بامیان</option><option value="mountain">کوهستان</option><option value="land">طبیعت</option><option value="craft">هنر و مهارت</option></select></div>
+            <div class="field"><label for="photoAlt">توضیح عکس برای دسترس‌پذیری</label><input id="photoAlt" maxlength="160" placeholder="توضیح کوتاه تصویر"></div>
+            <button class="btn btn-primary" type="submit">افزودن عکس به گالری</button>
+            <p class="hint">تصویرها فشرده و در حافظه‌ی همین مرورگر نگهداری می‌شوند.</p>
+            <p class="notice" id="photoStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel admin-section hidden" data-panel="texts">
+      <h2 class="section-title">ویرایش نوشته‌های سایت</h2><p class="section-sub">متن‌ها را تغییر بده و ذخیره کن؛ در بارگذاری بعدی صفحه‌ی اصلی هم همین نوشته‌ها نشان داده می‌شوند.</p>
+      <form id="textForm">
+        <div class="two-col">
+          <div class="field"><label for="txtHeroEyebrow">عبارت کوچک بالای صفحه اول</label><input id="txtHeroEyebrow" maxlength="100"></div>
+          <div class="field"><label for="txtHeroLine1">خط اول تیتر صفحه اول</label><input id="txtHeroLine1" maxlength="100"></div>
+          <div class="field"><label for="txtHeroLine2">خط دوم تیتر صفحه اول</label><input id="txtHeroLine2" maxlength="100"></div>
+          <div class="field"><label for="txtStoryEyebrow">عنوان کوچک بخش داستان</label><input id="txtStoryEyebrow" maxlength="100"></div>
+          <div class="field wide"><label for="txtHeroBody">متن معرفی صفحه اول</label><textarea id="txtHeroBody" maxlength="1600"></textarea></div>
+          <div class="field"><label for="txtStoryHeading">تیتر بخش داستان خانواده</label><input id="txtStoryHeading" maxlength="160"></div>
+          <div class="field"><label for="txtRootsHeading">تیتر بخش ریشه‌ها</label><input id="txtRootsHeading" maxlength="160"></div>
+          <div class="field wide"><label for="txtStoryBody">متن داستان خانواده</label><textarea id="txtStoryBody" maxlength="2200"></textarea></div>
+          <div class="field wide"><label for="txtRootsBody">متن بخش ریشه‌ها</label><textarea id="txtRootsBody" maxlength="2200"></textarea></div>
+          <div class="field"><label for="txtMembersHeading">تیتر اعضای خانواده</label><input id="txtMembersHeading" maxlength="160"></div>
+          <div class="field"><label for="txtArtsHeading">تیتر هنرها و مهارت‌ها</label><input id="txtArtsHeading" maxlength="160"></div>
+          <div class="field wide"><label for="txtMembersBody">توضیح بخش اعضای خانواده</label><textarea id="txtMembersBody" maxlength="1600"></textarea></div>
+          <div class="field wide"><label for="txtArtsBody">توضیح بخش هنرها</label><textarea id="txtArtsBody" maxlength="1600"></textarea></div>
+          <div class="field"><label for="txtGalleryHeading">تیتر گالری</label><input id="txtGalleryHeading" maxlength="160"></div>
+          <div class="field wide"><label for="txtGalleryBody">توضیح گالری</label><textarea id="txtGalleryBody" maxlength="1600"></textarea></div>
+          <div class="field wide"><label for="txtLetterQuote">متن پیام پایانی صفحه</label><textarea id="txtLetterQuote" maxlength="1600"></textarea></div>
+          <div class="field"><label for="txtLetterSign">امضای پیام پایانی</label><input id="txtLetterSign" maxlength="100"></div>
+        </div>
+        <button class="btn btn-primary" type="submit">ذخیره همه نوشته‌ها</button><p class="notice" id="textStatus" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel admin-section hidden" data-panel="backup">
+      <h2 class="section-title">پشتیبان‌گیری و تنظیمات ورود</h2><p class="section-sub">از همه‌ی اعضا، متن‌ها و عکس‌ها یک فایل پشتیبان بگیر تا در همین مرورگر یا مرورگر دیگری بازیابی کنی.</p>
+      <div class="warning">فایل پشتیبان می‌تواند شامل عکس‌های خانوادگی باشد؛ آن را فقط با افراد مورداعتماد به اشتراک بگذار.</div>
+      <div class="top-actions"><button class="btn btn-primary" id="exportBtn" type="button">دریافت نسخه پشتیبان</button><label class="btn btn-soft" for="importFile">بازیابی نسخه پشتیبان</label><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+      <p class="notice" id="backupStatus" role="status"></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
+      <h3 class="section-title" style="font-size:15px">تغییر رمز همین دستگاه</h3>
+      <form id="passwordForm" style="max-width:460px">
+        <div class="field"><label for="oldPassword">رمز فعلی</label><input id="oldPassword" type="password" autocomplete="current-password" required></div>
+        <div class="field"><label for="newPassword">رمز جدید (حداقل ۸ نویسه)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="field"><label for="newPasswordConfirm">تکرار رمز جدید</label><input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button class="btn btn-primary" type="submit">تغییر رمز ورود</button><p class="notice" id="passwordStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <p class="footer-note">خانواده امینی · پنل مدیریت محتوا</p>
+</div>
+
+<script src="./assets/family-cms.js"></script>
+<script>
+(function(){
+'use strict';
+const $=function(id){return document.getElementById(id)};
+const cms=window.AminiFamilyCMS;
+let state=null,editingId=null,pendingAvatar='',authMode='login';
+const textIds={heroEyebrow:'txtHeroEyebrow',heroLine1:'txtHeroLine1',heroLine2:'txtHeroLine2',heroBody:'txtHeroBody',storyEyebrow:'txtStoryEyebrow',storyHeading:'txtStoryHeading',storyBody:'txtStoryBody',rootsHeading:'txtRootsHeading',rootsBody:'txtRootsBody',membersHeading:'txtMembersHeading',membersBody:'txtMembersBody',artsHeading:'txtArtsHeading',artsBody:'txtArtsBody',galleryHeading:'txtGalleryHeading',galleryBody:'txtGalleryBody',letterQuote:'txtLetterQuote',letterSign:'txtLetterSign'};
+function status(id,message,error){const node=$(id);if(!node)return;node.textContent=message||'';node.classList.toggle('error',!!error)}
+function clone(value){return JSON.parse(JSON.stringify(value))}
+function escapeText(value){return String(value||'')}
+function setHidden(node,hidden){if(node)node.classList.toggle('hidden',!!hidden)}
+function toFa(value){return new Intl.NumberFormat('fa-IR').format(Number(value)||0)}
+async function loadSeed(){
+  const response=await fetch('./index.html?cms-seed='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('خواندن اطلاعات اولیه‌ی سایت ممکن نشد.');
+  const html=await response.text();
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  return cms.extractDefaults(doc);
+}
+function showAuth(mode){
+  authMode=mode;
+  $('authTitle').textContent=mode==='setup'?'ساخت رمز مدیریت':'ورود به پنل مدیریت';
+  $('authDescription').textContent=mode==='setup'?'برای بار اول یک رمز شخصی بساز؛ این رمز در همین مرورگر نگهداری می‌شود.':'رمز مدیریت را وارد کن تا بتوانی محتوای سایت را ویرایش کنی.';
+  $('loginBtn').textContent=mode==='setup'?'ساخت رمز و ورود':'ورود به مدیریت';
+  setHidden($('confirmField'),mode!=='setup');
+  $('passwordInput').value='';$('confirmInput').value='';
+  status('authStatus','');
+}
+function openManager(){
+  setHidden($('authPanel'),true);setHidden($('manager'),false);setHidden($('logoutBtn'),false);
+  renderAll();
+}
+function logout(){
+  sessionStorage.removeItem('amini-family-admin-unlocked');
+  setHidden($('manager'),true);setHidden($('logoutBtn'),true);setHidden($('authPanel'),false);
+  $('passwordInput').value='';showAuth('login');
+}
+function activateTab(name){
+  document.querySelectorAll('.tab').forEach(function(button){button.classList.toggle('active',button.dataset.tab===name)});
+  document.querySelectorAll('.admin-section').forEach(function(section){section.classList.toggle('hidden',section.dataset.panel!==name)});
+}
+function renderMetrics(){
+  $('memberCount').textContent=toFa(state.members.length);
+  $('photoCount').textContent=toFa(state.photos.length);
+  $('textCount').textContent=toFa(Object.keys(state.texts||{}).length);
+}
+function renderMembers(){
+  const list=$('memberList');list.replaceChildren();
+  if(!state.members.length){const p=document.createElement('p');p.className='muted';p.textContent='هنوز عضوی ثبت نشده است.';list.append(p)}
+  state.members.forEach(function(member){
+    const row=document.createElement('div');row.className='list-item';
+    const thumb=document.createElement('div');thumb.className='thumb';
+    if(member.avatarImage){const img=document.createElement('img');img.src=member.avatarImage;img.alt='';thumb.append(img)}else thumb.textContent=member.emoji||'✿';
+    const copy=document.createElement('div');copy.className='item-copy';
+    const name=document.createElement('b');name.textContent=member.name;
+    const sub=document.createElement('small');sub.textContent=(member.tag||'عضو خانواده')+(member.job?' · '+member.job:'');
+    copy.append(name,sub);
+    const actions=document.createElement('div');actions.className='item-actions';
+    const edit=document.createElement('button');edit.type='button';edit.className='icon-btn';edit.dataset.action='edit';edit.dataset.id=member.id;edit.textContent='ویرایش';
+    const remove=document.createElement('button');remove.type='button';remove.className='icon-btn delete';remove.dataset.action='delete';remove.dataset.id=member.id;remove.textContent='حذف';
+    actions.append(edit,remove);row.append(thumb,copy,actions);list.append(row);
+  });
+}
+function renderPhotos(){
+  const list=$('photoList');list.replaceChildren();
+  if(!state.photos.length){const p=document.createElement('p');p.className='muted';p.textContent='هنوز تصویری در گالری ثبت نشده است.';list.append(p)}
+  state.photos.forEach(function(photo){
+    const card=document.createElement('article');card.className='photo-card';
+    const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt||photo.caption;img.loading='lazy';
+    const body=document.createElement('div');const title=document.createElement('b');title.textContent=photo.caption;
+    const category=document.createElement('small');category.textContent=photo.category||'خانواده';
+    const remove=document.createElement('button');remove.type='button';remove.className='icon-btn delete';remove.dataset.photoDelete=photo.id;remove.textContent='حذف عکس';
+    body.append(title,category,remove);card.append(img,body);list.append(card);
+  });
+}
+function fillTextForm(){
+  Object.keys(textIds).forEach(function(key){$(textIds[key]).value=escapeText(state.texts && state.texts[key])});
+}
+function renderAll(){renderMetrics();renderMembers();renderPhotos();fillTextForm()}
+function resetMemberForm(){
+  editingId=null;pendingAvatar='';
+  $('memberForm').reset();$('memberEmoji').value='✿';
+  $('memberFormTitle').textContent='افزودن عضو خانواده';$('saveMemberBtn').textContent='ذخیره عضو';
+  $('avatarPreview').textContent='✿';
+  $('memberAvatar').value='';
+}
+function editMember(id){
+  const member=state.members.find(function(item){return item.id===id});if(!member)return;
+  editingId=id;pendingAvatar=member.avatarImage||'';
+  $('memberName').value=member.name||'';$('memberTag').value=member.tag||'';
+  $('memberJob').value=member.job||'';$('memberEmoji').value=member.emoji||'✿';
+  $('memberBio').value=member.bio||'';$('memberStoryTitle').value=member.storyTitle||'';
+  $('memberStory').value=member.story||'';$('memberCraftTitle').value=member.craftTitle||'';
+  $('memberCraft').value=member.craft||'';$('memberNote').value=member.note||'';
+  $('memberFormTitle').textContent='ویرایش پروفایل '+member.name;$('saveMemberBtn').textContent='ذخیره تغییرات';
+  $('memberAvatar').value='';
+  const preview=$('avatarPreview');preview.replaceChildren();
+  if(pendingAvatar){const img=document.createElement('img');img.src=pendingAvatar;preview.append(img)}else preview.textContent=member.emoji||'✿';
+  $('memberFormTitle').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function persist(message,target){
+  await cms.saveContent(state);
+  renderMetrics();
+  status(target||'memberStatus',message||'تغییرات ذخیره شد.');
+}
+async function start(){
+  if(!cms){status('authStatus','ماژول مدیریت بارگذاری نشد؛ صفحه را تازه‌سازی کن.',true);return}
+  try{
+    const saved=await cms.loadContent();
+    state=saved||await loadSeed();
+    renderAll();
+    const has=await cms.hasPassword();
+    if(sessionStorage.getItem('amini-family-admin-unlocked')==='yes')openManager();
+    else showAuth(has?'login':'setup');
+  }catch(error){status('authStatus',error.message||'راه‌اندازی پنل ناموفق بود.',true)}
+}
+$('loginForm').addEventListener('submit',async function(event){
+  event.preventDefault();
+  const password=$('passwordInput').value;
+  try{
+    if(authMode==='setup'){
+      if(password.length<8){status('authStatus','رمز باید دست‌کم ۸ نویسه باشد.',true);return}
+      if(password!==$('confirmInput').value){status('authStatus','دو رمز یکسان نیستند.',true);return}
+      await cms.setPassword(password);
+    }else{
+      const valid=await cms.verifyPassword(password);
+      if(!valid){status('authStatus','رمز واردشده درست نیست.',true);return}
+    }
+    sessionStorage.setItem('amini-family-admin-unlocked','yes');openManager();
+  }catch(error){status('authStatus',error.message||'ورود انجام نشد.',true)}
+});
+$('logoutBtn').addEventListener('click',logout);
+document.querySelectorAll('.tab').forEach(function(button){button.addEventListener('click',function(){activateTab(button.dataset.tab)})});
+$('newMemberBtn').addEventListener('click',function(){resetMemberForm();$('memberName').focus()});
+$('cancelMemberBtn').addEventListener('click',resetMemberForm);
+$('memberAvatar').addEventListener('change',async function(){
+  const file=this.files&&this.files[0];if(!file)return;
+  try{
+    pendingAvatar=await cms.fileToImage(file,700,.86);
+    const preview=$('avatarPreview');const img=document.createElement('img');img.src=pendingAvatar;preview.replaceChildren(img);
+    status('memberStatus','عکس پروفایل آماده شد؛ با ذخیره عضو ثبت می‌شود.');
+  }catch(error){status('memberStatus',error.message,true);this.value=''}
+});
+$('clearAvatarBtn').addEventListener('click',function(){pendingAvatar='';$('memberAvatar').value='';$('avatarPreview').textContent=$('memberEmoji').value||'✿'});
+$('memberEmoji').addEventListener('input',function(){if(!pendingAvatar)$('avatarPreview').textContent=this.value||'✿'});
+$('memberForm').addEventListener('submit',async function(event){
+  event.preventDefault();
+  const name=$('memberName').value.trim();if(!name){status('memberStatus','نام عضو را وارد کن.',true);return}
+  const previous=state.members.find(function(item){return item.id===editingId})||{};
+  const id=editingId||cms.slug(name)+'-'+Date.now().toString(36);
+  const member={
+    id:id,name:name,tag:$('memberTag').value.trim()||'عضو خانواده',
+    job:$('memberJob').value.trim(),bio:$('memberBio').value.trim(),
+    storyTitle:$('memberStoryTitle').value.trim(),story:$('memberStory').value.trim(),
+    craftTitle:$('memberCraftTitle').value.trim(),craft:$('memberCraft').value.trim(),
+    note:$('memberNote').value.trim(),emoji:$('memberEmoji').value.trim()||'✿',
+    avatarImage:pendingAvatar||previous.avatarImage||'',role:previous.role||'member'
+  };
+  if(editingId)state.members=state.members.map(function(item){return item.id===editingId?member:item});
+  else state.members.push(member);
+  try{await persist('پروفایل '+name+' ذخیره شد.');renderMembers();resetMemberForm()}
+  catch(error){status('memberStatus',error.message||'ذخیره انجام نشد.',true)}
+});
+$('memberList').addEventListener('click',async function(event){
+  const button=event.target.closest('button[data-action]');if(!button)return;
+  const id=button.dataset.id;
+  if(button.dataset.action==='edit'){editMember(id);return}
+  if(button.dataset.action==='delete'){
+    const member=state.members.find(function(item){return item.id===id});if(!member)return;
+    if(!confirm('پروفایل «'+member.name+'» حذف شود؟'))return;
+    state.members=state.members.filter(function(item){return item.id!==id});
+    try{await persist('عضو حذف شد.');renderMembers();if(editingId===id)resetMemberForm()}
+    catch(error){status('memberStatus',error.message,true)}
+  }
+});
+$('photoForm').addEventListener('submit',async function(event){
+  event.preventDefault();
+  const file=$('photoFile').files&&$('photoFile').files[0];
+  if(!file){status('photoStatus','یک عکس انتخاب کن.',true);return}
+  try{
+    const src=await cms.fileToImage(file,1800,.84);
+    state.photos.push({id:cms.uniqueId('photo'),caption:$('photoCaption').value.trim(),category:$('photoCategory').value,src:src,alt:$('photoAlt').value.trim()});
+    await cms.saveContent(state);renderPhotos();renderMetrics();$('photoForm').reset();
+    status('photoStatus','عکس به گالری اضافه و ذخیره شد.');
+  }catch(error){status('photoStatus',error.message||'افزودن عکس ناموفق بود.',true)}
+});
+$('photoList').addEventListener('click',async function(event){
+  const button=event.target.closest('[data-photo-delete]');if(!button)return;
+  const photo=state.photos.find(function(item){return item.id===button.dataset.photoDelete});if(!photo)return;
+  if(!confirm('عکس «'+photo.caption+'» از گالری حذف شود؟'))return;
+  state.photos=state.photos.filter(function(item){return item.id!==photo.id});
+  try{await cms.saveContent(state);renderPhotos();renderMetrics();status('photoStatus','عکس حذف شد.')}
+  catch(error){status('photoStatus',error.message,true)}
+});
+$('textForm').addEventListener('submit',async function(event){
+  event.preventDefault();
+  Object.keys(textIds).forEach(function(key){state.texts[key]=$(textIds[key]).value.trim()});
+  try{await cms.saveContent(state);status('textStatus','همه‌ی نوشته‌ها ذخیره شد. صفحه‌ی اصلی را دوباره باز کن تا تغییرات را ببینی.')}
+  catch(error){status('textStatus',error.message||'ذخیره نوشته‌ها ناموفق بود.',true)}
+});
+$('exportBtn').addEventListener('click',function(){
+  const payload={format:'amini-family-site-backup',version:1,exportedAt:new Date().toISOString(),content:state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob);const link=document.createElement('a');
+  link.href=url;link.download='amini-family-site-backup.json';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  status('backupStatus','فایل پشتیبان آماده شد؛ آن را در جای امن نگه دار.');
+});
+$('importFile').addEventListener('change',async function(){
+  const file=this.files&&this.files[0];if(!file)return;
+  if(file.size>80*1024*1024){status('backupStatus','حجم فایل پشتیبان بیش از ۸۰ مگابایت است.',true);this.value='';return}
+  try{
+    const payload=JSON.parse(await file.text());const incoming=payload.content||payload;
+    if(!incoming||incoming.version!==1||!Array.isArray(incoming.members)||!Array.isArray(incoming.photos)||!incoming.texts)throw new Error('ساختار نسخه پشتیبان معتبر نیست.');
+    if(!confirm('اطلاعات فعلی با اطلاعات داخل نسخه پشتیبان جایگزین شود؟')){this.value='';return}
+    state=incoming;await cms.saveContent(state);renderAll();status('backupStatus','نسخه پشتیبان با موفقیت بازیابی شد.');
+  }catch(error){status('backupStatus',error.message||'خواندن فایل پشتیبان ناموفق بود.',true)}
+  this.value='';
+});
+$('passwordForm').addEventListener('submit',async function(event){
+  event.preventDefault();
+  const old=$('oldPassword').value,next=$('newPassword').value;
+  if(next.length<8){status('passwordStatus','رمز جدید باید دست‌کم ۸ نویسه باشد.',true);return}
+  if(next!==$('newPasswordConfirm').value){status('passwordStatus','رمز جدید و تکرارش یکسان نیستند.',true);return}
+  try{
+    if(!await cms.verifyPassword(old)){status('passwordStatus','رمز فعلی درست نیست.',true);return}
+    await cms.setPassword(next);$('passwordForm').reset();status('passwordStatus','رمز مدیریت این دستگاه تغییر کرد.');
+  }catch(error){status('passwordStatus',error.message||'تغییر رمز انجام نشد.',true)}
+});
+start();
+})();
+</script>
+</body>
+</html>
