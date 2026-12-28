@@ -1671,6 +1671,101 @@ header.is-scrolled{box-shadow:0 12px 34px #142c2214;background:#faf7eff2}
   .person-socials { grid-template-columns:1fr !important; }
 }
 
+
+/* Mobile layout stabilization: one centered column, no horizontal drift or scroll-triggered jumps. */
+@media (max-width: 780px) {
+  html {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    scroll-behavior: auto !important;
+    scroll-padding-top: 76px !important;
+  }
+  body {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+  }
+  body > .topline, body > header, body > main, body > footer {
+    display: block !important;
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  body > header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+  }
+  main > section, main > section > .wrap, .wrap, header .nav, footer .wrap {
+    box-sizing: border-box !important;
+    width: calc(100% - 28px) !important;
+    max-width: 560px !important;
+    min-width: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  main > section {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  main > section > .wrap {
+    position: relative !important;
+    inset-inline: auto !important;
+    transform: none !important;
+  }
+  .hero, .intro-grid, .roots-panel, .country-grid, .constellation,
+  .people, .skills, .gallery-grid, .value-grid, .faq-layout {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+  }
+  .hero { grid-template-columns: minmax(0,1fr) !important; }
+  .hero-art { width: min(100%, 420px) !important; max-width: 100% !important; margin-inline: auto !important; }
+  .person, .skill, .country, .value, .gallery-item, .roots-panel, .letter-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  /* Estimated intrinsic sizes can cause sections to resize while scrolling on phones. */
+  main > section { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+  /* Keep the page still: no reveal, tilt, float or scroll-linked transform on touch devices. */
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+  }
+  .reveal, .reveal.visible, .hero-art, .hero-art img, .hero-stamp,
+  .hero-caption, .person, .skill, .value, .country, .letter-card,
+  .gallery-item img, .gallery-item figcaption {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  .person:hover, .skill:hover, .value:hover, .country:hover,
+  .letter-card:hover { transform: none !important; }
+  .person:after, .skill:after, .value:after { display: none !important; }
+}
+@media (max-width: 520px) {
+  .nav { width: calc(100% - 24px) !important; gap: 7px !important; }
+  .brand { flex: 0 1 auto !important; }
+  .nav-tools { flex: 0 0 auto !important; }
+  .section { padding-block: 54px !important; }
+  .hero { padding-top: 28px !important; }
+  .hero-art { height: min(86vw, 350px) !important; }
+  .country-grid, .skills, .value-grid, .gallery-grid { gap: 9px !important; }
+}
+
 </style>
 </head>
 <body>
