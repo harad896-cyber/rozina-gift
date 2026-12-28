@@ -2782,6 +2782,97 @@ footer{background:linear-gradient(125deg,#10251c,#1c3b2b 62%,#122a20)}
   #members .constellation .sky.family-solar-system .planet-body{animation:none!important}
 }
 </style>
+<style id="amini-premium-visual-refresh">
+:root{--ink:#24392e;--muted:#69786d;--forest:#18382a;--forest2:#315942;--gold:#bd995b;--cream:#f3f0e7;--paper:#fffdf8;--line:#e4ddcd;--shadow:0 24px 70px #1a30231a;--radius:24px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:#f4f1e8;color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:2}
+.wrap{width:min(1160px,calc(100% - 44px))}
+header{background:#fbf9f2ee;border-color:#e4dccb;box-shadow:0 5px 25px #19342608}
+.nav{height:76px;gap:14px}
+nav{gap:1px}
+nav a{font-size:11px;padding:8px 10px}
+nav a.admin-link{background:#e8eddf;color:#244a35;border:1px solid #d6dfcd}
+.hero-premium{min-height:670px;grid-template-columns:1fr .94fr;gap:clamp(28px,5vw,68px);padding:56px 0 74px}
+.hero-premium .hero-copy{position:relative;z-index:4}
+.hero-premium .hero-copy .eyebrow{font-size:11px;color:#987442;letter-spacing:0}
+.hero-premium .hero-copy h1{font-size:clamp(48px,6.3vw,78px);font-weight:950;line-height:1.28;letter-spacing:-1.6px;color:#193a2b;margin:15px 0 14px}
+.hero-premium .hero-copy h1 span{color:#a67c3c}
+.hero-premium .hero-copy>p{max-width:570px;font-size:14px;line-height:2.55;color:#68776c}
+.hero-premium .hero-flourish{margin-top:20px;color:#a27f46;font-size:11px}
+.hero-premium .hero-actions{gap:9px;margin-top:22px}
+.hero-premium .btn{font-size:11px;padding:12px 16px}
+.hero-premium .btn-dark{background:linear-gradient(135deg,#315b43,#183729);box-shadow:0 9px 22px #214c3326}
+.hero-premium .btn-light{background:#fffdf8;border:1px solid #d9c9a8}
+.hero-premium .hero-stats{display:flex;align-items:center;gap:19px;margin-top:30px}
+.hero-premium .hero-stats div{display:grid;gap:1px}
+.hero-premium .hero-stats b{font-size:25px;line-height:1.3;color:#31543d}
+.hero-premium .hero-stats span{font-size:10px;color:#7a8277}
+.hero-premium .hero-stats i{width:1px;height:34px;background:#d6c9ac}
+.hero-art-premium{height:520px;min-height:520px;width:100%;border-radius:34px 34px 110px 34px;overflow:hidden;isolation:isolate;position:relative;background:#111713;box-shadow:0 30px 75px #1c33272a;border:1px solid #c5a36a}
+.hero-art-premium>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center center;opacity:1;filter:saturate(1.06) contrast(1.04);z-index:-2}
+.hero-art-premium:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#07130b08 42%,#07170dc9 100%)}
+.hero-art-premium:after{content:"";position:absolute;inset:14px;border:1px solid #fff4d078;border-radius:26px 26px 94px 26px;pointer-events:none}
+.hero-art-frame{position:absolute;inset:0;border:0;z-index:2;pointer-events:none}
+.hero-art-orbit{position:absolute;z-index:0;border:1px solid #f4d49277;border-radius:50%;pointer-events:none}
+.hero-art-orbit-one{width:83%;height:52%;left:8%;top:20%;transform:rotate(-24deg);animation:aminiOrbit 22s linear infinite}
+.hero-art-orbit-two{width:75%;height:63%;left:11%;top:17%;border-color:#f6e1bb4d;transform:rotate(38deg);animation:aminiOrbitReverse 30s linear infinite}
+.hero-rose-label{right:30px;bottom:44px;z-index:4;text-align:right;display:grid;gap:4px}
+.hero-rose-label small{font-size:8px;letter-spacing:1.6px;color:#f0d7a1}
+.hero-rose-label b{font-size:clamp(19px,2.4vw,27px);line-height:1.6;color:#fff8e9;text-shadow:0 2px 15px #0008}
+.hero-image-credit{position:absolute;left:25px;bottom:21px;z-index:5;font-size:9px;color:#f4dfb9aa;text-decoration:underline;text-underline-offset:3px}
+.hero-stamp{top:26px;right:auto;left:27px;z-index:4;transform:rotate(-5deg);background:#10251cce;border:1px solid #e6ca8b;color:#f5dcaa;border-radius:13px;padding:11px 15px;box-shadow:0 12px 28px #0003}
+.hero-stamp b{font-size:12px;color:#fff0d1}
+.hero-stamp span{font-size:9px;color:#e3cda5}
+.hero-petal{position:absolute;width:15px;height:25px;border-radius:90% 15% 90% 15%;background:linear-gradient(135deg,#fff1d2,#c75a70);z-index:3;opacity:.85;box-shadow:0 3px 14px #0003;animation:aminiPetalFloat 6s ease-in-out infinite}
+.hero-petal-one{top:18%;right:22%;transform:rotate(35deg)}
+.hero-petal-two{top:40%;left:13%;animation-delay:-2.2s;transform:rotate(85deg) scale(.75)}
+.hero-petal-three{top:61%;right:13%;animation-delay:-4s;transform:rotate(15deg) scale(.62)}
+@keyframes aminiOrbit{to{transform:rotate(336deg)}}@keyframes aminiOrbitReverse{to{transform:rotate(-322deg)}}@keyframes aminiPetalFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:12px -18px;rotate:32deg}}
+.hero-premium .scroll-cue{color:#8e8063}
+.section{padding:82px 0}
+.section-head{max-width:760px;margin:0 auto 38px}
+.section-head h2{color:#244532;font-size:clamp(28px,3.6vw,42px);font-weight:900;letter-spacing:-.4px}
+.section-head p{font-size:13px;line-height:2.45;color:#6b786d}
+.intro-band{padding:80px 0;background:linear-gradient(120deg,#193a2a,#294b37)}
+.intro-copy h2{font-weight:900}
+.roots-panel,.person,.skill,.value,.letter-card,.country{box-shadow:0 10px 35px #243d2b0d}
+.roots-panel{border-radius:28px}
+.country{min-height:112px}
+.person{border-radius:22px}
+.person h3{font-weight:900}
+.avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.gallery-grid{gap:14px;grid-auto-rows:205px}
+.gallery-item{border-radius:18px}
+.gallery-item img{transition:transform .65s cubic-bezier(.2,.8,.2,1),filter .65s}
+.gallery-item:hover img{transform:scale(1.055);filter:saturate(1.12)}
+.faq-item,.mother-letter{border-radius:16px}
+.value{border-radius:20px}
+footer{padding-top:40px}
+.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{transform:translateY(0)}
+@media(max-width:900px){.hero-premium{min-height:0;grid-template-columns:1fr .9fr;gap:25px;padding:46px 0 70px}.hero-art-premium{height:450px;min-height:450px}.hero-premium .hero-copy h1{font-size:clamp(42px,6vw,58px)}}
+@media(max-width:680px){
+ .wrap{width:min(100% - 30px,540px)}
+ .hero-premium{display:flex;flex-direction:column;gap:24px;padding:32px 0 62px}
+ .hero-premium .hero-copy{order:1;text-align:right;width:100%}
+ .hero-art-premium{order:0;align-self:stretch;width:100%;height:auto;min-height:0;aspect-ratio:1/1;border-radius:28px 28px 70px 28px}
+ .hero-premium .hero-copy h1{font-size:clamp(42px,11vw,57px);margin:12px 0}
+ .hero-premium .hero-copy>p{font-size:13px;line-height:2.45}
+ .hero-premium .hero-actions{display:grid;grid-template-columns:1fr 1fr}
+ .hero-premium .hero-actions .btn:first-child{grid-column:1/-1}
+ .hero-premium .hero-stats{justify-content:center;gap:13px}
+ .hero-premium .hero-stats b{font-size:21px}
+ .hero-stamp{top:20px;left:20px}
+ .hero-rose-label{right:25px;bottom:38px}
+ .hero-image-credit{bottom:13px;left:18px;font-size:8px}
+ .section{padding:60px 0}
+ .section-head{margin-bottom:28px}
+ .section-head h2{font-size:29px;line-height:1.55}
+ .gallery-grid{grid-auto-rows:155px;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.hero-art-orbit,.hero-petal{animation:none!important}.reveal{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#home">رفتن به محتوای اصلی</a>
@@ -2789,7 +2880,7 @@ footer{background:linear-gradient(125deg,#10251c,#1c3b2b 62%,#122a20)}
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="brand-mark" aria-label="نشان خانواده امینی"><svg viewBox="0 0 64 64" role="img" aria-hidden="true"><defs><linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b7"/><stop offset=".48" stop-color="#d5aa58"/><stop offset="1" stop-color="#8f642c"/></linearGradient></defs><path d="M32 5 54 14v16c0 14-9 23-22 29C19 53 10 44 10 30V14Z" fill="#102c21" stroke="url(#crestGold)" stroke-width="2.4"/><path d="m15 35 11-14 7 9 6-7 11 12" fill="none" stroke="#f1dfb2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 39q15-8 30 0" fill="none" stroke="#d3a75a" stroke-width="2"/><g fill="#f8dfa0"><path d="m21 14 1.6 3.2 3.5.5-2.5 2.4.6 3.5-3.2-1.7-3.1 1.7.6-3.5-2.6-2.4 3.6-.5Z"/><path d="m32 10 1.7 3.5 3.8.5-2.8 2.7.7 3.7-3.4-1.8-3.4 1.8.7-3.7-2.8-2.7 3.8-.5Z"/><path d="m43 14 1.6 3.2 3.5.5-2.5 2.4.6 3.5-3.2-1.7-3.1 1.7.6-3.5-2.6-2.4 3.6-.5Z"/></g><path d="M32 34c-6-5-10 2-4 6 2 2 4 3 4 3s2-1 4-3c6-4 2-11-4-6Z" fill="#e7a2a9" stroke="#fff0c8" stroke-width="1"/></svg></span><span><b>خانواده امینی</b><small>خانه‌ی مهر · ریشه در بامیان</small></span></a>
 <nav id="mainNav" aria-label="فهرست سایت">
-<a href="#home" class="active">خانه</a><a href="#story">داستان ما</a><a href="#roots">ریشه‌ها</a><a href="#journey">مسیر خانواده</a><a href="#members">اعضا</a><a href="#treasury">گنجینه</a><a href="#gallery">گالری</a><a href="#letter">نامه مهر</a><a href="./admin.html" class="admin-link">مدیریت سایت</a>
+<a href="#home" class="active">خانه</a><a href="#story">داستان خانواده</a><a href="#members">اعضا</a><a href="#arts">هنرها</a><a href="#gallery">گالری تصاویر</a><a href="#journey">مسیر خانواده</a><a href="#roots">ریشه‌ها</a><a href="#values">ارزش‌ها</a><a href="#letter">نامه مهر</a><a href="./admin.html" class="admin-link">پنل مدیریت</a>
 </nav>
 <div class="nav-tools"><button class="search-trigger" id="searchToggle" type="button" aria-label="جست‌وجو در سایت" title="جست‌وجو">⌕</button><button class="install-app" id="installAppBtn" type="button" hidden>نصب سایت</button><div class="theme-wrap" id="themeWrap"><button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="تغییر رنگ و قالب سایت">◈ <span id="themeCurrent" aria-live="polite">سبز زیتونی</span>⌄</button><div class="theme-menu" id="themeMenu" role="group" aria-label="انتخاب یکی از چهار قالب رنگی"><button class="theme-choice" data-theme="family" aria-pressed="true"><span><b>خانه‌ی خانوادگی</b><small>کرم گرم · سبز زیتونی · صورتی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="classic" aria-pressed="false"><span><b>سبز زیتونی و کتان</b><small>زمینه روشن · طلایی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="royal" aria-pressed="false"><span><b>سنگ و برنز</b><small>خاکی گرم · قهوه‌ای عمیق</small></span><span>✓</span></button><button class="theme-choice" data-theme="bami" aria-pressed="false"><span><b>خاک بامیان</b><small>شن روشن · سنگ آبی · اخرایی</small></span><span>✓</span></button><button class="theme-choice" data-theme="night" aria-pressed="false"><span><b>شب جنگلی</b><small>سبز تیره · نور طلایی</small></span><span>✓</span></button></div></div><button class="menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-controls="mainNav" aria-expanded="false">☰</button></div>
 </div></header>
@@ -2804,10 +2895,37 @@ footer{background:linear-gradient(125deg,#10251c,#1c3b2b 62%,#122a20)}
   </div>
 </div>
 <main id="mainContent" tabindex="-1">
-<section class="wrap hero" id="home">
-<div class="hero-copy reveal"><div class="eyebrow">از دلِ مادر · برای فرزندانم</div><h1>فرزندانم،<br><span>جانِ دلم</span></h1><p>من روزینا هستم و این خانه را برای فرشته، نعمت و فرهاد ساخته‌ام؛ تا هر جا که زندگی آن‌ها را می‌برد، یادشان بماند ریشه‌هایشان در بامیان است و دعای مادر همیشه همراهشان. اینجا یادگار کوچکی از عشق من به فرزندانم است؛ برای روزهای دوری، امید و شروع‌های تازه.</p><div class="hero-flourish">✦ <span>سه فرزند، یک دلِ مادر</span> ✦</div><div class="hero-actions"><a class="btn btn-dark" href="#members">آشنایی با اعضای خانواده <span>✧</span></a><a class="btn btn-light" href="#story">داستان خانواده</a><button class="btn btn-glass" id="shareSiteBtn" type="button">اشتراک‌گذاری خانه <span>↗</span></button></div><p class="share-status" id="shareStatus" role="status" aria-live="polite"></p><div class="hero-stats" aria-label="خلاصه خانواده"><div><b>۴</b><span>ستاره خانواده</span></div><i></i><div><b>۶</b><span>سرزمین در مسیر زندگی</span></div><i></i><div><b>۱</b><span>ریشه مشترک</span></div></div></div>
-<div class="hero-art reveal" id="heroRoseStage"><canvas id="particleRose" role="img" aria-label="دسته‌گل رز صورتی سه‌بعدی از ذرات نور، با برگ‌های سبز و روبان نقره‌ای"></canvas><div class="hero-art-frame"></div><div class="hero-rose-label"><small>AMINI FAMILY · FOREVER IN BLOOM</small><b>برای عزیزان این خانه</b></div><div class="hero-stamp"><b>با مهر، همیشه تازه</b><span>✦ بامیان · افغانستان ✦</span></div></div>
-<div class="scroll-cue">برای دیدن روایت پایین برو<span>⌄</span></div>
+<section class="wrap hero hero-premium" id="home">
+  <div class="hero-copy reveal">
+    <div class="eyebrow">خانه‌ای برای عشق، هنر و خاطره</div>
+    <h1>خانواده<br><span>امینی</span></h1>
+    <p>اینجا روایت ریشه‌های بامیان، معرفی اعضا، هنرها، عکس‌ها و خاطره‌هایی است که خانواده را در هر فاصله کنار هم نگه می‌دارد؛ خانه‌ای دیجیتال برای دیدن، شناختن و به یاد سپردن.</p>
+    <div class="hero-flourish">✦ <span>چهار روایت · یک ریشه · یک خانواده</span> ✦</div>
+    <div class="hero-actions">
+      <a class="btn btn-dark" href="#members">آشنایی با اعضای خانواده <span>✧</span></a>
+      <a class="btn btn-light" href="#gallery">تماشای گالری تصاویر</a>
+      <button class="btn btn-glass" id="shareSiteBtn" type="button">اشتراک‌گذاری خانه <span>↗</span></button>
+    </div>
+    <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+    <div class="hero-stats" aria-label="خلاصه خانه خانوادگی">
+      <div><b>۴</b><span>عضو خانواده</span></div><i></i>
+      <div><b>۱</b><span>ریشه مشترک</span></div><i></i>
+      <div><b>∞</b><span>خاطره برای ثبت</span></div>
+    </div>
+  </div>
+  <div class="hero-art hero-art-premium reveal" id="heroRoseStage">
+    <img id="heroRoseImage" src="https://images.unsplash.com/photo-1588350350703-fddbfc5cfaf6?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="دسته‌گل باکیفیت رزهای سرخ و صورتی در کنار برگ‌های سبز" width="1400" height="1400" fetchpriority="high" decoding="async">
+    <span class="hero-art-orbit hero-art-orbit-one" aria-hidden="true"></span>
+    <span class="hero-art-orbit hero-art-orbit-two" aria-hidden="true"></span>
+    <span class="hero-petal hero-petal-one" aria-hidden="true"></span>
+    <span class="hero-petal hero-petal-two" aria-hidden="true"></span>
+    <span class="hero-petal hero-petal-three" aria-hidden="true"></span>
+    <div class="hero-art-frame"></div>
+    <div class="hero-rose-label"><small>AMINI FAMILY · A HOME OF MEMORIES</small><b>ریشه‌ها، مهر و خاطره‌ها</b></div>
+    <a class="hero-image-credit" href="https://unsplash.com/photos/pink-and-white-rose-bouquet-J4MX4aiXjmI" target="_blank" rel="noopener noreferrer">عکس گل: Valentina Locatelli · Unsplash</a>
+    <div class="hero-stamp"><b>با مهر، همیشه تازه</b><span>✦ بامیان · افغانستان ✦</span></div>
+  </div>
+  <div class="scroll-cue">برای دیدن روایت پایین برو<span>⌄</span></div>
 </section>
 <section class="intro-band section" id="story"><div class="wrap intro-grid"><div class="intro-number">۰۱<small>یک مادر · سه فرزند · یک پیوند</small></div><div class="intro-copy"><div class="eyebrow">داستان من و فرزندانم</div><h2>هرکدام در راهی، اما همیشه در دلِ من</h2><p>من روزینا هستم. زندگی، هر کدام از ما را به راهی برده است؛ بیشتر اعضای خانواده در افغانستان‌اند و فرهاد در سوئیس زندگی می‌کند. نام پاکستان، هند، ایران و ترکیه هم در مسیر سفرها و تجربه‌های ما آمده است. اما برای من، خانه فقط یک نشانی نیست؛ فرزندانم هر جا باشند، در دل من کنار هم‌اند.</p><div class="intro-quote">«مادر همیشه برای فرزندانش خانه‌ای در دل دارد؛ خانه‌ای که فاصله راهی به آن ندارد.»</div><div class="story-path" aria-label="سه بخش از روایت خانواده"><div class="story-node"><span>۱</span><strong>ریشه‌ها</strong><small>بامیان و هویت مشترک</small></div><div class="story-connector"></div><div class="story-node"><span>۲</span><strong>راه‌ها</strong><small>سفرها و تجربه‌های زندگی</small></div><div class="story-connector"></div><div class="story-node"><span>۳</span><strong>پیوند</strong><small>مهر و همراهی خانواده</small></div></div></div></div></section>
 <section class="section wrap" id="roots"><div class="section-head"><div class="eyebrow">بامیان · میراث هزاره</div><span class="index">ریشه‌ها و هویت</span><h2>بامیان؛ جایی که قصه‌ی ما ریشه دارد</h2><p>بامیان برای خانواده امینی نامی ساده روی نقشه نیست؛ ریشه‌ای فرهنگی و بخشی از پیشینه‌ی هزاره است. این بخش با احترام به تاریخ و مردم این سرزمین، جایگاه بامیان را در روایت خانوادگی یادآوری می‌کند.</p></div><div class="roots-panel"><div class="roots-art"><img width="1200" height="800" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Landscape%20of%20Bamiyan.jpg?width=1200" loading="lazy" alt="چشم‌انداز کوهستانی بامیان"><div class="roots-art-label"><b>بامیان، سرزمین خاطره‌ها</b><small>افغانستان · ریشه‌های هزاره</small></div></div><div class="roots-copy"><div class="eyebrow">OUR HERITAGE</div><h3>ریشه‌ای که در حافظه می‌ماند</h3><p>هویت بامیانی و پیشینه‌ی هزاره بخشی از داستان این خانواده است. فرهنگ هر سرزمین در زبان، رسم‌ها، خوراک، هنر، خاطره‌ها و شیوه‌ی کنار هم بودن مردمش زنده می‌ماند. این نوشته ادعای ثبت همه‌ی تاریخ بامیان را ندارد؛ فقط می‌خواهد ریشه‌ای را که برای خانواده عزیز است، با احترام در مرکز روایت نگه دارد.</p><p>این صفحه می‌خواهد یادآور ارزش ریشه‌ها باشد؛ بی‌آنکه داستان خانواده را به چند تصویر یا چند واژه محدود کند.</p><div class="fact-line">بامیان در قلب افغانستان؛ بخشی از تاریخ و فرهنگ پربار این سرزمین.</div></div></div></section>
@@ -2928,7 +3046,7 @@ footer{background:linear-gradient(125deg,#10251c,#1c3b2b 62%,#122a20)}
 </div></div></section>
 <section class="letter" id="letter"><div class="wrap"><div class="section-head"><div class="eyebrow">قدردانی از عزیزترین‌های زندگی‌ام</div><span class="index">سپاس از خانواده</span><h2>برای فرزندانم؛ با عشق و قدردانی</h2><p>من روزینا هستم. این چند خط را برای سپاس از فرشته، نعمت و فرهاد نوشته‌ام؛ برای هنر، تلاش، تفاوت‌های دوست‌داشتنی و سهم ارزشمند هر کدامشان در زندگی و خانواده‌مان.</p></div><div class="mother-letters"><article class="mother-letter daughter-letter"><span class="letter-symbol">✿</span><small>قدردانی از دخترم</small><h3>فرشته جان</h3><p>دخترم، از ذوق و دقتی که در هنر کاشت ناخن به کار می‌بری و از شوقی که برای آموختن و ساختن داری، سپاسگزارم. دیدن اینکه سلیقه و خلاقیت خودت را در کارت نشان می‌دهی برایم شادی‌آور است. ممنونم که با حضور و تلاش‌هایت بخشی از زیبایی خانواده‌ای. به راهت ادامه بده؛ من به تو افتخار می‌کنم.</p><b>با افتخار و مهر، مادرت روزینا.</b></article><article class="mother-letter son-letter"><span class="letter-symbol">✦</span><small>قدردانی از پسرم</small><h3>نعمت جان</h3><p>پسرم، از علاقه و هنری که در آرایشگری دنبال می‌کنی و از وقتی که برای یادگیری و بهتر شدن می‌گذاری، قدردانی می‌کنم. تلاش تو برای ساختن مهارت خودت ارزشمند است. ممنونم که با حضور و کوشش‌هایت به زندگی خانواده‌مان رنگ امید می‌دهی. امیدوارم همیشه با دقت، پاکیزگی و مهربانی کارت را پیش ببری.</p><b>سپاسگزارم که پسر منی، نعمت جان.</b></article><article class="mother-letter son-letter"><span class="letter-symbol">🧵</span><small>قدردانی از پسرم</small><h3>فرهاد جان</h3><p>پسر عزیزم، از صبر، دقت و هنری که در خیاطی داری سپاسگزارم. هر بار که از هنر دستت یاد می‌کنم، به ظرافت و حوصله‌ای فکر می‌کنم که در این کار لازم است. دوری جغرافیایی از ارزش پیوند ما کم نمی‌کند؛ تو همیشه جای خودت را در دل و خانواده‌ات داری. سلامت و سربلند باشی.</p><b>با مهر و قدردانی، مادرت روزینا.</b></article><article class="mother-letter all-children-letter"><span class="letter-symbol">♡</span><small>سپاس از هر سه فرزندم</small><h3>فرشته، نعمت و فرهاد عزیزم</h3><p>فرزندانم، از هر سه‌ی شما برای آنچه هستید، برای هنر و تلاش‌هایتان و برای سهمی که در زندگی من دارید، سپاسگزارم. لازم نیست شبیه هم باشید؛ تفاوت‌ها و توانایی‌های هر کدامتان خانواده‌ی ما را زیباتر می‌کند. از لحظه‌های کنار هم بودن، از مهربانی‌ها و از خاطره‌هایی که می‌سازیم قدردانم. شما بخش ارزشمند زندگی من هستید و به داشتن‌تان افتخار می‌کنم.</p><b>با عشق و سپاس؛ مادرتان، روزینا.</b></article></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-main"><div class="footer-brand">خانواده امینی<small>روایت ریشه‌ها، آدم‌ها و هنرهای خانواده</small></div><div class="footer-links"><a href="#home">خانه</a><a href="#roots">ریشه‌ها</a><a href="#members">اعضا</a><a href="#faq">پرسش‌ها</a><a href="#gallery">گالری</a><a href="#letter">یادداشت مهر</a><a href="./admin.html">مدیریت سایت</a></div></div><div class="footer-bottom"><span>خانواده امینی · روایت ریشه‌ها و مهر</span><span>با مهر © <span id="year"></span></span><span>تصویر بامیان: <a href="https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg" target="_blank" rel="noopener noreferrer">Wendy Tanner</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">مجوز CC BY 2.0</a></span></div></div></footer>
+<footer><div class="wrap"><div class="footer-main"><div class="footer-brand">خانواده امینی<small>روایت ریشه‌ها، آدم‌ها و هنرهای خانواده</small></div><div class="footer-links"><a href="#home">خانه</a><a href="#story">داستان</a><a href="#members">اعضا</a><a href="#arts">هنرها</a><a href="#gallery">گالری</a><a href="#faq">پرسش‌ها</a><a href="#letter">یادداشت مهر</a><a href="./admin.html">پنل مدیریت</a></div></div><div class="footer-bottom"><span>خانواده امینی · روایت ریشه‌ها و مهر</span><span>با مهر © <span id="year"></span></span><span>تصویر بامیان: <a href="https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg" target="_blank" rel="noopener noreferrer">Wendy Tanner</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">مجوز CC BY 2.0</a></span></div></div></footer>
 <div class="site-search" id="siteSearch" aria-hidden="true">
   <div class="site-search-panel" role="dialog" aria-modal="true" aria-labelledby="siteSearchTitle" tabindex="-1">
     <div class="site-search-head"><div><span class="archive-kicker">جست‌وجوی هوشمند در همین صفحه</span><h2 id="siteSearchTitle">دنبال چه می‌گردی؟</h2></div><button id="searchClose" type="button" aria-label="بستن جست‌وجو">×</button></div>
