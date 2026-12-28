@@ -203,17 +203,28 @@
   function renderPlanets(members) {
     const sky = document.querySelector('#members .sky');
     if (!sky) return;
-    const planets = Array.from(sky.querySelectorAll('.planet'));
+    const planets = Array.from(sky.querySelectorAll('.planet-node')).sort(function (a, b) {
+      return Number((a.className.match(/\\bp(\\d)\\b/) || [0, 0])[1]) - Number((b.className.match(/\\bp(\\d)\\b/) || [0, 0])[1]);
+    });
+    const preferred = ['fereshteh', 'nemat', 'farhad', 'rozina'];
+    const ordered = preferred.map(function (id) {
+      return members.find(function (item) { return slug(item.id) === id; });
+    }).filter(Boolean);
+    members.forEach(function (item) {
+      if (!ordered.some(function (current) { return slug(current.id) === slug(item.id); }) && ordered.length < 4) ordered.push(item);
+    });
     planets.forEach(function (planet, index) {
-      const member = members[index];
+      const member = ordered[index];
       if (!member) { planet.hidden = true; return; }
       planet.hidden = false;
       planet.href = '#person-' + slug(member.id);
       planet.setAttribute('aria-label', 'نمایش پروفایل ' + clean(member.name, 80));
-      const icon = planet.querySelector('i');
+      const icon = planet.querySelector('.planet-body i');
+      const name = planet.querySelector('.planet-body b');
+      const job = planet.querySelector('.planet-body small');
       if (icon) icon.textContent = member.emoji || '✿';
-      const label = planet.querySelector('span') || planet.lastElementChild;
-      if (label) label.textContent = member.name || 'عضو خانواده';
+      if (name) name.textContent = member.name || 'عضو خانواده';
+      if (job) job.textContent = clean(member.job || member.tag, 50);
     });
   }
 
@@ -343,7 +354,7 @@
         if (member) openCmsProfile(member);
         return;
       }
-      const planet = event.target.closest('.planet[href^="#person-"]');
+      const planet = event.target.closest('.planet-node[href^="#person-"]');
       if (planet && liveState) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -429,6 +440,12 @@
     renderPlanets(state.members || []);
     renderPhotos(state.photos || []);
     refreshGalleryFilters();
+    const avatarStyles = document.createElement('style');
+    avatarStyles.id = 'family-cms-image-styles';
+    avatarStyles.textContent = '.person .avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.gallery-item[hidden]{display:none!important}';
+    if (!document.getElementById(avatarStyles.id)) document.head.append(avatarStyles);
+    const galleryStatus = document.querySelector('#galleryStatus');
+    if (galleryStatus) galleryStatus.textContent = new Intl.NumberFormat('fa-IR').format((state.photos || []).length) + ' قاب تصویری';
     wireHomeInteractions();
   }
 
@@ -490,6 +507,11 @@
   }
   async function saveContent(state) {
     await putRecord('site-content', state);
+    if ('BroadcastChannel' in window) {
+      const channel = new BroadcastChannel('amini-family-content-sync');
+      channel.postMessage(state);
+      channel.close();
+    }
     return true;
   }
 
@@ -506,13 +528,21 @@
   };
 
   if (document.querySelector('#mainContent')) {
-    document.addEventListener('DOMContentLoaded', async function () {
+    const bootHome = async function () {
       try {
         const saved = await loadContent();
         if (saved && saved.version === 1) await applyToHome(saved);
       } catch (error) {
         console.warn('Family content could not be loaded:', error);
       }
-    });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootHome, { once: true });
+    else bootHome();
+    if ('BroadcastChannel' in window) {
+      const channel = new BroadcastChannel('amini-family-content-sync');
+      channel.addEventListener('message', function (event) {
+        if (event.data && event.data.version === 1) applyToHome(event.data);
+      });
+    }
   }
 })();
