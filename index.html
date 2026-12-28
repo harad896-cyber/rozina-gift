@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172d25">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="خانواده امینی">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icon.svg">
 <meta name="description" content="خانه دیجیتال خانواده امینی؛ معرفی اعضا، ریشه‌های بامیان، هنرها، گالری، یادگاری‌ها و روایت مسیر خانواده.">
 <meta property="og:type" content="website"><meta property="og:locale" content="fa_IR"><meta property="og:title" content="خانواده امینی | روایت ریشه‌ها و مهر"><meta property="og:description" content="روایت اعضا، ریشه‌ها، هنرها و یادگاری‌های خانواده امینی در یک خانه دیجیتال."><meta property="og:url" content="https://harad896-cyber.github.io/rozina-gift/">
 <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg">
@@ -2453,6 +2458,326 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
 @media(max-width:780px){body[data-theme="family"] .person,body[data-theme="family"] .skill,body[data-theme="family"] .value,body[data-theme="family"] .country{border-radius:19px!important}}
 </style>
 
+
+<style id="amini-four-star-family-orbit">
+/* Four family names orbit the central family star; labels counter-rotate to stay readable. */
+#members .constellation .sky.family-solar-system{height:410px!important;width:min(100%,440px)!important}
+#members .constellation .sky.family-solar-system .family-orbit-ring{width:min(82vw,340px)!important}
+#members .constellation .sky.family-solar-system .solar-orbit-track{
+ width:min(82vw,340px)!important;
+ animation:aminiFourStarOrbit 38s linear infinite!important;
+ transform-style:preserve-3d!important;
+}
+@keyframes aminiFourStarOrbit{
+ from{transform:translate(-50%,-50%) rotateX(56deg) rotateZ(0deg)}
+ to{transform:translate(-50%,-50%) rotateX(56deg) rotateZ(360deg)}
+}
+#members .constellation .sky.family-solar-system .planet-node.p1{left:50%!important;top:-5%!important}
+#members .constellation .sky.family-solar-system .planet-node.p2{left:96%!important;top:50%!important}
+#members .constellation .sky.family-solar-system .planet-node.p3{left:50%!important;top:95%!important}
+#members .constellation .sky.family-solar-system .planet-node.p4{left:4%!important;top:50%!important}
+#members .constellation .sky.family-solar-system .planet-body{
+ animation:aminiFourStarCounter 38s linear infinite!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:2px!important;
+ width:100%!important;height:100%!important;
+}
+@keyframes aminiFourStarCounter{
+ from{transform:rotateZ(0deg) rotateX(-56deg)}
+ to{transform:rotateZ(-360deg) rotateX(-56deg)}
+}
+#members .constellation .sky.family-solar-system .planet-body i{
+ width:42px!important;height:42px!important;display:grid!important;place-items:center!important;
+ margin:0 auto 2px!important;font-size:20px!important;
+ background:radial-gradient(circle,#fff4d8 0%,#d4b36d 75%)!important;
+ color:#36513b!important;border:1px solid #f3dfaa!important;
+ box-shadow:0 0 20px #f4d99b88!important;
+}
+#members .constellation .sky.family-solar-system .planet-body b{
+ color:#fff6dc!important;font-size:13px!important;text-shadow:0 2px 8px #081b11!important;
+}
+#members .constellation .sky.family-solar-system .planet-body small{
+ color:#e4e9d8!important;font-size:9px!important;text-shadow:0 2px 7px #081b11!important;
+}
+#members .constellation .sky.family-solar-system .mother-sun{
+ clip-path:none!important;border-radius:50%!important;
+ width:142px!important;height:142px!important;min-width:142px!important;min-height:142px!important;
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ background:radial-gradient(circle at 35% 25%,#fffbe0 0%,#e9c977 48%,#b07b36 100%)!important;
+ border:2px solid #fff0bd!important;
+ box-shadow:0 0 0 9px #f5dc9a22,0 0 48px #f1d28c99!important;
+}
+#members .constellation .sky.family-solar-system .mother-sun .mother-sun-flower:before{content:"✦";font-size:24px;color:#fff9df}
+#members .constellation .sky.family-solar-system .mother-sun b{font-size:18px!important;line-height:1.35!important}
+#members .constellation .sky.family-solar-system .mother-sun small{font-size:15px!important;font-weight:900!important;color:#49351e!important}
+@media(max-width:680px){
+ #members .constellation .sky.family-solar-system{height:365px!important;width:100%!important}
+ #members .constellation .sky.family-solar-system .solar-orbit-track,
+ #members .constellation .sky.family-solar-system .family-orbit-ring{width:min(78vw,290px)!important}
+ #members .constellation .sky.family-solar-system .mother-sun{width:116px!important;height:116px!important;min-width:116px!important;min-height:116px!important}
+ #members .constellation .sky.family-solar-system .planet-node{width:72px!important;height:72px!important;min-width:72px!important}
+ #members .constellation .sky.family-solar-system .planet-body i{width:34px!important;height:34px!important;font-size:17px!important}
+ #members .constellation .sky.family-solar-system .planet-body b{font-size:11px!important}
+ #members .constellation .sky.family-solar-system .planet-body small{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #members .constellation .sky.family-solar-system .solar-orbit-track,
+ #members .constellation .sky.family-solar-system .planet-body{animation:none!important}
+}
+</style>
+<style id="amini-center-and-rozina-label">
+#members .constellation .sky.family-solar-system .mother-sun b{
+ font-size:16px!important;white-space:nowrap!important;letter-spacing:-.4px!important;
+}
+#members .constellation .sky.family-solar-system .planet-node.p4{
+ width:112px!important;min-width:112px!important;height:76px!important;
+}
+#members .constellation .sky.family-solar-system .planet-node.p4 .planet-body b{
+ font-size:10px!important;white-space:nowrap!important;letter-spacing:-.35px!important;
+}
+@media(max-width:680px){
+ #members .constellation .sky.family-solar-system .mother-sun b{font-size:14px!important}
+ #members .constellation .sky.family-solar-system .planet-node.p4{
+  width:104px!important;min-width:104px!important;height:72px!important;
+ }
+ #members .constellation .sky.family-solar-system .planet-node.p4 .planet-body b{font-size:9px!important}
+}
+</style>
+<style id="amini-center-text-compact-v2">
+#members .constellation .sky.family-solar-system .mother-sun b{
+  font-size:13px!important;
+  line-height:1.2!important;
+  letter-spacing:-.5px!important;
+}
+#members .constellation .sky.family-solar-system .mother-sun small{
+  font-size:11px!important;
+  line-height:1.15!important;
+}
+@media(max-width:680px){
+  #members .constellation .sky.family-solar-system .mother-sun b{font-size:12px!important}
+  #members .constellation .sky.family-solar-system .mother-sun small{font-size:10px!important}
+}
+</style>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<style id="family-premium-refresh-v1">
+:root{
+  --family-forest:#18382a;--family-forest-2:#315942;--family-gold:#c5a363;
+  --family-cream:#f6f2e8;--family-paper:#fffdf8;--family-line:#e4dccb;
+  --family-shadow:0 22px 58px rgba(24,56,42,.12);
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:linear-gradient(180deg,#f8f5ed 0%,#f0ecdf 52%,#f7f3e9 100%);color:#293a30}
+button,a,input,textarea,select{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:3px solid #c39b53;outline-offset:3px
+}
+header{background:rgba(250,248,241,.92);border-bottom-color:#ddd4c2;box-shadow:0 6px 25px rgba(31,53,39,.045)}
+.nav{gap:15px}
+.brand-mark{border-radius:16px;box-shadow:0 8px 20px rgba(23,58,43,.2)}
+nav a{font-size:11.5px}
+.install-app{border:1px solid #cbb98e;background:#f7f1df;color:#506348;border-radius:11px;padding:8px 10px;font-size:10px;font-weight:800}
+.install-app[hidden]{display:none}
+.hero{min-height:680px;gap:clamp(28px,5vw,68px);padding-top:62px;padding-bottom:72px}
+.hero-copy{position:relative;z-index:2}
+.hero h1{line-height:1.32;text-wrap:balance}
+.hero-copy>p{font-size:14px;line-height:2.55}
+.hero-stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:27px;padding:15px 18px;border:1px solid #e4dccb;border-radius:18px;background:rgba(255,253,248,.72);width:max-content;max-width:100%;box-shadow:0 8px 26px rgba(36,55,39,.05)}
+.hero-stats>div{display:grid;gap:0;min-width:52px}
+.hero-stats b{font-size:20px;line-height:1.3;color:#315b43}
+.hero-stats span{font-size:9px;color:#7a8275}
+.hero-stats>i{width:1px;height:30px;background:#d9cfba}
+#heroRoseStage{
+  position:relative!important;height:clamp(440px,47vw,570px)!important;width:100%;
+  border-radius:48% 48% 28px 28px!important;overflow:hidden!important;isolation:isolate;
+  background:radial-gradient(ellipse at 50% 44%,#fffefa 0%,#f8f0e2 51%,#e8eadf 100%)!important;
+  border:1px solid #cdb783!important;
+  box-shadow:0 28px 75px rgba(34,58,40,.16),inset 0 0 0 7px rgba(255,255,255,.52)!important;
+}
+#heroRoseStage:before{
+  content:"";position:absolute;inset:16px;z-index:2;pointer-events:none;
+  border:1px solid rgba(176,143,76,.48);border-radius:48% 48% 20px 20px;
+  box-shadow:inset 0 0 32px rgba(186,156,98,.1);
+}
+#heroRoseStage:after{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  width:78%;height:26%;left:11%;top:13%;border:1px solid rgba(190,151,72,.25);
+  border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 30px rgba(209,174,102,.14);
+  animation:aminiRoseHalo 17s linear infinite;
+}
+#particleRose{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;display:block}
+#heroRoseStage .hero-art-frame{
+  display:block!important;position:absolute;inset:25px!important;z-index:3;
+  border:1px solid rgba(255,255,255,.68)!important;border-radius:48% 48% 18px 18px!important;
+  pointer-events:none;content:normal!important;
+}
+#heroRoseStage .hero-rose-label{
+  display:block!important;position:absolute;z-index:4;right:26px;bottom:22px;
+  padding:10px 15px;border:1px solid rgba(222,207,174,.75);border-radius:13px;
+  color:#334b39;background:rgba(255,253,247,.82);backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px rgba(47,64,43,.08)
+}
+#heroRoseStage .hero-rose-label small{display:block;color:#9b7a42;font-size:8px;letter-spacing:1.2px}
+#heroRoseStage .hero-rose-label b{display:block;font-size:13px;color:#31513a}
+#heroRoseStage .hero-stamp{display:none!important}
+.hero-actions{gap:10px}
+.btn{min-height:45px}
+.btn-glass{background:rgba(255,253,248,.64);border-color:#d6c69f;color:#5e694f;backdrop-filter:blur(8px)}
+.share-status{min-height:20px;margin:6px 0 0;color:#7e765f;font-size:10px}
+.section-head{max-width:760px}
+.section-head h2{letter-spacing:-.4px;text-wrap:balance}
+.section-head p{max-width:650px}
+.intro-band{background:radial-gradient(circle at 85% 22%,#456b4f 0%,transparent 34%),linear-gradient(125deg,#142c22,#1f4632 58%,#152e24)}
+.roots-panel,.person,.skill,.value,.letter-card,.archive-card{box-shadow:0 10px 30px rgba(35,52,38,.055)}
+.roots-panel{border-color:#ddd4c2}
+.country{min-height:88px}
+.constellation{
+  background:radial-gradient(ellipse at 52% 47%,#446c4c 0%,#274c35 42%,#142e23 100%)!important;
+  border:1px solid #c9ad70!important;box-shadow:0 26px 65px rgba(21,46,34,.18)!important;
+}
+.constellation:after{
+  content:"";position:absolute;inset:12px;border:1px solid rgba(239,219,168,.16);
+  border-radius:22px;pointer-events:none
+}
+.constellation-copy h3{line-height:1.55}
+#members .constellation .sky.family-solar-system{
+  position:relative!important;width:min(100%,460px)!important;height:410px!important;
+  transform:none!important;overflow:visible!important;perspective:1100px!important;
+}
+#members .constellation .sky.family-solar-system .family-orbit-ring{
+  left:50%!important;top:50%!important;width:min(82vw,338px)!important;aspect-ratio:1!important;
+  border:1px solid rgba(244,220,165,.68)!important;border-radius:50%!important;
+  transform:translate(-50%,-50%) rotateX(57deg)!important;
+  box-shadow:0 0 24px rgba(224,195,129,.12)!important
+}
+#members .constellation .sky.family-solar-system .solar-orbit-track{
+  left:50%!important;top:50%!important;width:min(82vw,338px)!important;aspect-ratio:1!important;
+  transform:translate(-50%,-50%) rotateX(57deg) rotateZ(0deg)!important;
+  animation:aminiFourStarOrbit 38s linear infinite!important;
+  animation-play-state:paused!important;transform-style:preserve-3d!important;z-index:4!important
+}
+#members .constellation.orbit-active .sky.family-solar-system .solar-orbit-track{animation-play-state:running!important}
+#members .constellation .sky.family-solar-system .planet-node{
+  width:82px!important;height:82px!important;min-width:82px!important;
+  filter:drop-shadow(0 6px 10px rgba(3,19,10,.5))!important
+}
+#members .constellation .sky.family-solar-system .planet-node.p1{left:50%!important;top:0%!important}
+#members .constellation .sky.family-solar-system .planet-node.p2{left:100%!important;top:50%!important}
+#members .constellation .sky.family-solar-system .planet-node.p3{left:50%!important;top:100%!important}
+#members .constellation .sky.family-solar-system .planet-node.p4{left:0%!important;top:50%!important;width:94px!important;min-width:94px!important}
+#members .constellation .sky.family-solar-system .planet-body{
+  animation:aminiFourStarCounter 38s linear infinite!important;
+  background:radial-gradient(circle at 28% 20%,#50785a 0%,#31543a 48%,#173124 100%)!important;
+  border:1px solid #dfc58e!important;box-shadow:inset -7px -8px 16px rgba(2,18,10,.34),0 0 22px rgba(221,192,128,.2)!important
+}
+#members .constellation .sky.family-solar-system .planet-body i{
+  width:38px!important;height:38px!important;border-radius:50%!important;
+  background:radial-gradient(circle at 32% 28%,#fff4d7,#d8bb7e 78%)!important;
+  border:1px solid #f5e2b6!important;color:#33513a!important
+}
+#members .constellation .sky.family-solar-system .planet-body b{
+  color:#fff6df!important;font-size:12px!important;text-shadow:0 2px 8px #081b11!important
+}
+#members .constellation .sky.family-solar-system .planet-body small{
+  color:#e4e6d9!important;font-size:8px!important
+}
+#members .constellation .sky.family-solar-system .mother-sun{
+  width:132px!important;height:132px!important;min-width:132px!important;min-height:132px!important;
+  border:2px solid #fff0bf!important;background:radial-gradient(circle at 35% 25%,#fffbe6 0%,#e7c879 50%,#a97937 100%)!important;
+  box-shadow:0 0 0 9px rgba(242,218,156,.1),0 0 48px rgba(235,204,127,.56)!important
+}
+#members .constellation .sky.family-solar-system .mother-sun b{
+  font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;color:#382b18!important
+}
+#members .constellation .sky.family-solar-system .mother-sun small{font-size:10px!important;color:#4a3921!important}
+.people{gap:18px}
+.person{border-radius:23px;border-color:#e4dccb}
+.person-head{gap:15px}
+.person>p{line-height:2.35}
+.person-socials{gap:9px!important}
+.skill{border-radius:20px}
+.skill img{aspect-ratio:16/10;object-fit:cover}
+.gallery{background:radial-gradient(circle at 80% 6%,#315a40 0%,transparent 35%),linear-gradient(145deg,#142e23,#1c3d2c 60%,#12291f)}
+.gallery-grid{grid-auto-rows:205px}
+.gallery-item{border-color:rgba(219,192,135,.45);border-radius:16px}
+.gallery-item img{filter:saturate(.91) contrast(1.02)}
+.gallery-item figcaption{font-size:11px}
+.gallery-tools .filter{min-height:36px}
+.values{background:linear-gradient(180deg,#ebeee4,#f2eee4)}
+.value{border-radius:19px}
+.letter{background:radial-gradient(circle at 50% 0%,#fffdf6 0%,#f1e8d7 72%)}
+.letter-card{border-radius:27px}
+footer{background:linear-gradient(125deg,#10251c,#1c3b2b 62%,#122a20)}
+.footer-links a:hover{color:#f2d89e}
+.archive-memory{grid-column:1/-1}
+.memory-form{display:grid;gap:11px;margin-top:17px}
+.memory-form-row{display:grid;grid-template-columns:1.25fr .75fr;gap:10px}
+.memory-form label{display:grid;gap:6px;color:#6b725f;font-size:10px;font-weight:800}
+.memory-form input,.memory-form textarea{
+  min-width:0;width:100%;border:1px solid #ded5c3;border-radius:11px;
+  padding:10px 12px;color:#344536;background:#fffefa;font-size:12px;line-height:1.9
+}
+.memory-form textarea{resize:vertical;min-height:92px}
+.memory-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.memory-actions button,.memory-import{
+  min-height:38px;padding:8px 13px;border:1px solid #d6c7a6;border-radius:11px;
+  background:#f7f2e5;color:#5e684f;font-size:10px;font-weight:800;cursor:pointer
+}
+.memory-actions .memory-save{background:#234b35;color:#fff8e9;border-color:#234b35}
+.memory-status{font-size:10px;color:#8a7854;min-height:19px;margin:0}
+.memory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.memory-entry{min-width:0;padding:13px;border-radius:14px;border:1px solid #e6dece;background:#fffdf8}
+.memory-entry-head{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.memory-entry h4{margin:0;color:#31523a;font-size:13px}
+.memory-entry time{flex:none;color:#987b4d;font-size:9px}
+.memory-entry>p{margin:8px 0 10px;color:#647167;font-size:11px;line-height:2.1;white-space:pre-wrap;overflow-wrap:anywhere}
+.memory-entry-actions button{border:0;background:transparent;color:#9c685b;font-size:9px;padding:2px 0}
+.memory-empty{grid-column:1/-1;color:#838779;font-size:11px;text-align:center;margin:8px 0}
+.site-search-result:focus-visible,.archive-card:focus-visible{outline-offset:4px}
+@keyframes aminiRoseHalo{to{transform:rotate(347deg)}}
+@media(max-width:780px){
+  .hero{min-height:0;grid-template-columns:1fr;padding:44px 0 64px;gap:24px}
+  .hero-art{height:400px!important;width:min(100%,460px);margin:0 auto}
+  #heroRoseStage{height:420px!important}
+  .hero-stats{margin-inline:auto;justify-content:center}
+  .intro-grid{gap:20px}
+  #members .constellation .sky.family-solar-system{height:365px!important;width:100%!important}
+  #members .constellation .sky.family-solar-system .solar-orbit-track,
+  #members .constellation .sky.family-solar-system .family-orbit-ring{width:min(78vw,290px)!important}
+  #members .constellation .sky.family-solar-system .mother-sun{width:112px!important;height:112px!important;min-width:112px!important;min-height:112px!important}
+  #members .constellation .sky.family-solar-system .planet-node{width:70px!important;height:70px!important;min-width:70px!important}
+  #members .constellation .sky.family-solar-system .planet-node.p4{width:82px!important;min-width:82px!important}
+  #members .constellation .sky.family-solar-system .planet-body i{width:32px!important;height:32px!important;font-size:15px!important}
+  #members .constellation .sky.family-solar-system .planet-body b{font-size:10px!important}
+  .memory-form-row,.memory-list{grid-template-columns:1fr}
+  .gallery-grid{grid-auto-rows:170px}
+}
+@media(max-width:520px){
+  #heroRoseStage{height:350px!important;border-radius:42% 42% 22px 22px!important}
+  #heroRoseStage .hero-rose-label{right:18px;bottom:16px;padding:8px 11px}
+  #heroRoseStage .hero-rose-label b{font-size:11px}
+  .hero-stats{gap:10px;padding:12px}
+  .hero-stats b{font-size:17px}
+  .hero-stats span{font-size:8px}
+  #members .constellation .sky.family-solar-system{height:335px!important}
+  #members .constellation .sky.family-solar-system .solar-orbit-track,
+  #members .constellation .sky.family-solar-system .family-orbit-ring{width:260px!important}
+  #members .constellation .sky.family-solar-system .mother-sun{width:98px!important;height:98px!important;min-width:98px!important;min-height:98px!important}
+  #members .constellation .sky.family-solar-system .planet-node{width:64px!important;height:64px!important;min-width:64px!important}
+  #members .constellation .sky.family-solar-system .planet-node.p4{width:78px!important;min-width:78px!important}
+  #members .constellation .sky.family-solar-system .planet-body i{width:28px!important;height:28px!important;font-size:14px!important}
+  #members .constellation .sky.family-solar-system .planet-body b{font-size:9px!important}
+  #members .constellation .sky.family-solar-system .planet-body small{font-size:7px!important}
+  .archive-memory{padding:18px 14px}
+  .gallery-grid{grid-auto-rows:145px;gap:8px}
+  .gallery-item{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+  #members .constellation .sky.family-solar-system .solar-orbit-track,
+  #members .constellation .sky.family-solar-system .planet-body{animation:none!important}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#home">رفتن به محتوای اصلی</a>
@@ -2462,7 +2787,7 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
 <nav id="mainNav" aria-label="فهرست سایت">
 <a href="#home" class="active">خانه</a><a href="#story">داستان ما</a><a href="#roots">ریشه‌ها</a><a href="#journey">مسیر خانواده</a><a href="#members">اعضا</a><a href="#treasury">گنجینه</a><a href="#gallery">گالری</a><a href="#letter">نامه مهر</a>
 </nav>
-<div class="nav-tools"><button class="search-trigger" id="searchToggle" type="button" aria-label="جست‌وجو در سایت" title="جست‌وجو">⌕</button><div class="theme-wrap" id="themeWrap"><button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="تغییر رنگ و قالب سایت">◈ <span id="themeCurrent" aria-live="polite">سبز زیتونی</span>⌄</button><div class="theme-menu" id="themeMenu" role="group" aria-label="انتخاب یکی از چهار قالب رنگی"><button class="theme-choice" data-theme="family" aria-pressed="true"><span><b>خانه‌ی خانوادگی</b><small>کرم گرم · سبز زیتونی · صورتی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="classic" aria-pressed="true"><span><b>سبز زیتونی و کتان</b><small>زمینه روشن · طلایی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="royal" aria-pressed="false"><span><b>سنگ و برنز</b><small>خاکی گرم · قهوه‌ای عمیق</small></span><span>✓</span></button><button class="theme-choice" data-theme="bami" aria-pressed="false"><span><b>خاک بامیان</b><small>شن روشن · سنگ آبی · اخرایی</small></span><span>✓</span></button><button class="theme-choice" data-theme="night" aria-pressed="false"><span><b>شب جنگلی</b><small>سبز تیره · نور طلایی</small></span><span>✓</span></button></div></div><button class="menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-controls="mainNav" aria-expanded="false">☰</button></div>
+<div class="nav-tools"><button class="search-trigger" id="searchToggle" type="button" aria-label="جست‌وجو در سایت" title="جست‌وجو">⌕</button><button class="install-app" id="installAppBtn" type="button" hidden>نصب سایت</button><div class="theme-wrap" id="themeWrap"><button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="تغییر رنگ و قالب سایت">◈ <span id="themeCurrent" aria-live="polite">سبز زیتونی</span>⌄</button><div class="theme-menu" id="themeMenu" role="group" aria-label="انتخاب یکی از چهار قالب رنگی"><button class="theme-choice" data-theme="family" aria-pressed="true"><span><b>خانه‌ی خانوادگی</b><small>کرم گرم · سبز زیتونی · صورتی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="classic" aria-pressed="false"><span><b>سبز زیتونی و کتان</b><small>زمینه روشن · طلایی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="royal" aria-pressed="false"><span><b>سنگ و برنز</b><small>خاکی گرم · قهوه‌ای عمیق</small></span><span>✓</span></button><button class="theme-choice" data-theme="bami" aria-pressed="false"><span><b>خاک بامیان</b><small>شن روشن · سنگ آبی · اخرایی</small></span><span>✓</span></button><button class="theme-choice" data-theme="night" aria-pressed="false"><span><b>شب جنگلی</b><small>سبز تیره · نور طلایی</small></span><span>✓</span></button></div></div><button class="menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-controls="mainNav" aria-expanded="false">☰</button></div>
 </div></header>
 <a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
 <div class="reading-tools" id="readingTools" aria-label="تنظیمات خواندن">
@@ -2476,7 +2801,7 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
 </div>
 <main id="mainContent" tabindex="-1">
 <section class="wrap hero" id="home">
-<div class="hero-copy reveal"><div class="eyebrow">از دلِ مادر · برای فرزندانم</div><h1>فرزندانم،<br><span>جانِ دلم</span></h1><p>من روزینا هستم و این خانه را برای فرشته، نعمت و فرهاد ساخته‌ام؛ تا هر جا که زندگی آن‌ها را می‌برد، یادشان بماند ریشه‌هایشان در بامیان است و دعای مادر همیشه همراهشان. اینجا یادگار کوچکی از عشق من به فرزندانم است؛ برای روزهای دوری، امید و شروع‌های تازه.</p><div class="hero-flourish">✦ <span>سه فرزند، یک دلِ مادر</span> ✦</div><div class="hero-actions"><a class="btn btn-dark" href="#members">آشنایی با اعضای خانواده <span>✧</span></a><a class="btn btn-light" href="#story">داستان خانواده</a></div><div class="hero-stats" aria-label="خلاصه خانواده"><div><b>۴</b><span>ستاره خانواده</span></div><i></i><div><b>۶</b><span>سرزمین در مسیر زندگی</span></div><i></i><div><b>۱</b><span>ریشه مشترک</span></div></div></div>
+<div class="hero-copy reveal"><div class="eyebrow">از دلِ مادر · برای فرزندانم</div><h1>فرزندانم،<br><span>جانِ دلم</span></h1><p>من روزینا هستم و این خانه را برای فرشته، نعمت و فرهاد ساخته‌ام؛ تا هر جا که زندگی آن‌ها را می‌برد، یادشان بماند ریشه‌هایشان در بامیان است و دعای مادر همیشه همراهشان. اینجا یادگار کوچکی از عشق من به فرزندانم است؛ برای روزهای دوری، امید و شروع‌های تازه.</p><div class="hero-flourish">✦ <span>سه فرزند، یک دلِ مادر</span> ✦</div><div class="hero-actions"><a class="btn btn-dark" href="#members">آشنایی با اعضای خانواده <span>✧</span></a><a class="btn btn-light" href="#story">داستان خانواده</a><button class="btn btn-glass" id="shareSiteBtn" type="button">اشتراک‌گذاری خانه <span>↗</span></button></div><p class="share-status" id="shareStatus" role="status" aria-live="polite"></p><div class="hero-stats" aria-label="خلاصه خانواده"><div><b>۴</b><span>ستاره خانواده</span></div><i></i><div><b>۶</b><span>سرزمین در مسیر زندگی</span></div><i></i><div><b>۱</b><span>ریشه مشترک</span></div></div></div>
 <div class="hero-art reveal" id="heroRoseStage"><canvas id="particleRose" role="img" aria-label="دسته‌گل رز صورتی سه‌بعدی از ذرات نور، با برگ‌های سبز و روبان نقره‌ای"></canvas><div class="hero-art-frame"></div><div class="hero-rose-label"><small>AMINI FAMILY · FOREVER IN BLOOM</small><b>برای عزیزان این خانه</b></div><div class="hero-stamp"><b>با مهر، همیشه تازه</b><span>✦ بامیان · افغانستان ✦</span></div></div>
 <div class="scroll-cue">برای دیدن روایت پایین برو<span>⌄</span></div>
 </section>
@@ -2551,18 +2876,40 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
       <a class="archive-card" data-archive-kind="people" href="#members"><span class="archive-icon">✧</span><span class="archive-kicker">چهار روایت شخصی</span><h3>اعضای خانواده</h3><p>صفحه‌ی معرفی  روزینا، فرشته، نعمت و فرهاد؛ همراه با اطلاعات و مسیر هنری هرکدام.</p><span class="archive-card-foot"><b data-archive-count="people">۴ عضو</b><span>دیدن معرفی‌ها ←</span></span></a>
       <a class="archive-card" data-archive-kind="places" href="#journey"><span class="archive-icon">⌖</span><span class="archive-kicker">ریشه و راه‌ها</span><h3>سرزمین‌های خانواده</h3><p>بامیان، افغانستان و سرزمین‌هایی که در مسیر سفر و تجربه‌ی خانواده نامشان آمده است.</p><span class="archive-card-foot"><b data-archive-count="places">۶ سرزمین</b><span>دیدن مسیر ←</span></span></a>
       <a class="archive-card" data-archive-kind="crafts" href="#arts"><span class="archive-icon">✿</span><span class="archive-kicker">چهار زمینه‌ی هنری</span><h3>هنرها و مهارت‌ها</h3><p>آشپزی، کاشت ناخن، آرایشگری و خیاطی؛ با توضیح روشن درباره‌ی هر حوزه.</p><span class="archive-card-foot"><b data-archive-count="crafts">۴ هنر</b><span>دیدن هنرها ←</span></span></a>
-      <a class="archive-card" data-archive-kind="photos" href="#gallery"><span class="archive-icon">▧</span><span class="archive-kicker">قاب‌های ثبت‌شده</span><h3>گالری بامیان</h3><p>چشم‌اندازهای دره، کوهستان و طبیعت بامیان؛ این تصاویر پرتره‌ی اعضای خانواده نیستند.</p><span class="archive-card-foot"><b data-archive-count="photos">۶ قاب</b><span>ورود به گالری ←</span></span></a>
+      <a class="archive-card" data-archive-kind="photos" href="#gallery"><span class="archive-icon">▧</span><span class="archive-kicker">قاب‌های ثبت‌شده</span><h3>گالری تصویری خانواده</h3><p>چشم‌اندازهای بامیان و تصویرهای مرجع از چهار زمینه‌ی هنری؛ نه پرتره‌ی ساختگی از اعضای خانواده.</p><span class="archive-card-foot"><b data-archive-count="photos">۶ قاب</b><span>ورود به گالری ←</span></span></a>
       <a class="archive-card" data-archive-kind="words" href="#letter"><span class="archive-icon">❧</span><span class="archive-kicker">یادداشتی با مهر</span><h3>نامه‌ی مهر</h3><p>چند خط برای  روزینا، فرشته، نعمت و فرهاد؛ یادگاری از مهر و آرزوی روزهای روشن.</p><span class="archive-card-foot"><b>یک نامه</b><span>خواندن نامه ←</span></span></a>
-      <article class="archive-card archive-memory" data-archive-kind="words"><span class="archive-icon">✎</span><span class="archive-kicker">جای روایت‌های تازه</span><h3>دفتر خاطرات خانواده</h3><p>این بخش برای خاطرات واقعی، تاریخ و مکان هر یادگار در نظر گرفته شده است. هنوز خاطره‌ی شخصی تأییدشده‌ای در آن ثبت نشده است.</p><span class="archive-card-foot"><b>آماده‌ی تکمیل</b><span>پس از فعال‌شدن پنل ویرایش</span></span></article>
+      <article class="archive-card archive-memory" data-archive-kind="words">
+  <span class="archive-icon">✎</span><span class="archive-kicker">یادگارهای نوشته‌شده</span>
+  <h3>دفتر خاطرات خانواده</h3>
+  <p>خاطره‌ها را با عنوان و تاریخ ثبت کن. یادداشت‌ها در همین مرورگر نگهداری می‌شوند و می‌توانی از آن‌ها نسخه‌ی پشتیبان بگیری.</p>
+  <form class="memory-form" id="memoryForm">
+    <div class="memory-form-row">
+      <label for="memoryTitle">عنوان یادگار<input id="memoryTitle" name="title" type="text" maxlength="72" required placeholder="مثلاً یک روز به‌یادماندنی"></label>
+      <label for="memoryDate">تاریخ خاطره<input id="memoryDate" name="date" type="date"></label>
+    </div>
+    <label for="memoryText">متن خاطره<textarea id="memoryText" name="text" rows="4" maxlength="1800" required placeholder="این خاطره را با جزئیات دلخواهت بنویس…"></textarea></label>
+    <div class="memory-actions">
+      <button class="memory-save" type="submit">ثبت خاطره</button>
+      <button class="memory-export" id="memoryExportBtn" type="button">گرفتن نسخه پشتیبان</button>
+      <label class="memory-import" for="memoryImportFile">بازیابی نسخه پشتیبان</label>
+      <input id="memoryImportFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p class="memory-status" id="memoryStatus" role="status" aria-live="polite">این دفتر روی همین دستگاه ذخیره می‌شود؛ برای انتقال نوشته‌ها، نسخه‌ی پشتیبان بگیر.</p>
+  </form>
+  <div class="memory-list" id="memoryList" aria-live="polite"></div>
+</article>
       <article class="archive-card archive-audio" data-archive-kind="sound"><span class="archive-icon">♫</span><span class="archive-kicker">موسیقی روزانه‌ی خانه</span><h3>نغمه‌ای برای روزهای روشن</h3><p>سه نغمه‌ی پس‌زمینه با حال‌وهوای متفاوت؛ هر روز یک نغمه‌ی تازه یا انتخاب دلخواه خودت.</p><div class="family-music" id="familyMusic"><div class="family-music-heading"><span class="music-disc" aria-hidden="true">♫</span><div><b id="musicTrackTitle">نغمه‌ی امروز</b><small id="musicTrackCredit">موسیقی پس‌زمینه · انتخاب روزانه</small></div></div><label class="music-label" for="musicTrackSelect">انتخاب آهنگ</label><select id="musicTrackSelect" aria-label="انتخاب موسیقی"><option value="0">آرامش خیال</option><option value="1">روشنایی</option><option value="2">گیتارِ خانه</option></select><div class="music-buttons"><button type="button" id="musicPlayButton">پخش موسیقی</button><button type="button" id="musicNextButton">آهنگ بعدی</button></div><label class="music-daily"><input type="checkbox" id="musicDailyMode" checked> هر روز یک آهنگ تازه انتخاب شود</label><audio id="familyMusicAudio" controls loop preload="none" aria-label="پخش موسیقی روزانه"><source src="assets/dreamy-mood.mp3" type="audio/mpeg">مرورگر شما از پخش صوت پشتیبانی نمی‌کند.</audio><p class="music-status" id="musicStatus" role="status">برای آغاز پخش، یک‌بار دکمه‌ی «پخش موسیقی» را لمس کن. در بازدیدهای بعدی، پخش خودکار فقط در صورت اجازه‌ی مرورگر امتحان می‌شود.</p><p class="music-credit-links"><a href="https://pixabay.com/music/ambient-dreamy-mood-130844/" target="_blank" rel="noopener noreferrer">Dreamy Mood · chill_background</a><span> | </span><a href="https://pixabay.com/music/beautiful-plays-reflected-light-147979/" target="_blank" rel="noopener noreferrer">Reflected Light · SergePavkinMusic</a><span> | </span><a href="https://pixabay.com/es/music/intro-outro-pony-trek-guitar-ahmad-mousavipour-13869/" target="_blank" rel="noopener noreferrer">Pony Trek Guitar · Ahmad MousaviPour</a><small>استفاده طبق مجوز محتوای Pixabay</small></p></div></article>
     </div>
   </div>
 </section>
-<section class="gallery section" id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">بامیان در قاب تصویر</div><span class="index">گالری تصویری</span><h2>چشم‌اندازهایی از سرزمین ریشه‌ها</h2><p>قاب‌هایی از دره، کوهستان و طبیعت بامیان؛ عکس‌ها برای معرفی مکان‌اند.</p></div><div class="gallery-tools"><button class="filter active" data-filter="all" aria-pressed="true">همه قاب‌ها</button><button class="filter" data-filter="mountain" aria-pressed="false">کوهستان</button><button class="filter" data-filter="heritage" aria-pressed="false">میراث تاریخی</button><button class="filter" data-filter="land" aria-pressed="false">طبیعت و زندگی</button></div><p class="gallery-status" id="galleryStatus" aria-live="polite">۶ قاب تصویری</p><div class="gallery-grid">
+<section class="gallery section" id="gallery"><div class="wrap"><div class="section-head"><div class="eyebrow">ریشه‌ها و هنرها در قاب تصویر</div><span class="index">گالری تصویری</span><h2>قاب‌هایی از ریشه‌ها و هنرهای خانه</h2><p>چشم‌اندازهای بامیان در کنار تصویرهای مرجع از زمینه‌های هنری خانواده. تصویرهای هنرها نمونه‌اند و به‌عنوان عکس شخصی اعضا معرفی نمی‌شوند.</p></div><div class="gallery-tools"><button class="filter active" data-filter="all" aria-pressed="true">همه قاب‌ها</button><button class="filter" data-filter="mountain" aria-pressed="false">کوهستان</button><button class="filter" data-filter="heritage" aria-pressed="false">میراث تاریخی</button><button class="filter" data-filter="land" aria-pressed="false">طبیعت و زندگی</button><button class="filter" data-filter="craft" aria-pressed="false">هنرهای خانواده</button></div><p class="gallery-status" id="galleryStatus" aria-live="polite">۹ قاب تصویری</p><div class="gallery-grid">
 <figure class="gallery-item" data-category="heritage"><img width="1200" height="800" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" loading="lazy" alt="دره بامیان"><figcaption>دره‌ی بامیان</figcaption></figure>
 <figure class="gallery-item" data-category="mountain"><img width="1200" height="800" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan.jpg?width=1000" loading="lazy" alt="کوهستان بامیان"><figcaption>کوهستان بامیان</figcaption></figure>
 <figure class="gallery-item" data-category="land"><img width="1200" height="800" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Bamyan%20field.jpg?width=1000" loading="lazy" alt="دشت‌های بامیان"><figcaption>دشت‌های بامیان</figcaption></figure>
-<figure class="gallery-item" data-category="heritage"><img width="1200" height="800" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/97/Bamiyan_Valley_from_the_Buddha_niches.jpg" loading="lazy" alt="دره بامیان از کنار طاقچه‌های تاریخی"><figcaption>چشم‌انداز میراث تاریخی</figcaption></figure>
+<figure class="gallery-item" data-category="craft"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=84" loading="lazy" alt="تصویر مرجع از آماده‌سازی غذا و هنر آشپزی"><figcaption>هنر آشپزی · تصویر مرجع</figcaption></figure>
+<figure class="gallery-item" data-category="craft"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=84" loading="lazy" alt="تصویر مرجع از طراحی ناخن"><figcaption>طراحی ناخن · تصویر مرجع</figcaption></figure>
+<figure class="gallery-item" data-category="craft"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=84" loading="lazy" alt="تصویر مرجع از محیط آرایشگری"><figcaption>آرایشگری · تصویر مرجع</figcaption></figure>
+<figure class="gallery-item" data-category="craft"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1752946253753-7cd0b421e081?auto=format&fit=crop&w=900&q=84" loading="lazy" alt="تصویر مرجع از پارچه و ابزار خیاطی"><figcaption>دوخت و خیاطی · تصویر مرجع</figcaption></figure>
 <figure class="gallery-item" data-category="land"><img width="1200" height="800" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ploughed%20field%20and%20Kuchi%20tents%20in%20the%20Bamiyan%20Valley.jpg?width=900" loading="lazy" alt="زمین‌های کشاورزی و چادرها در دره بامیان"><figcaption>زندگی در دره</figcaption></figure>
 <figure class="gallery-item" data-category="mountain"><img width="1200" height="800" decoding="async" src="https://commons.wikimedia.org/wiki/Special:FilePath/Irrigation%20channel%20and%20cliffs%20in%20the%20Bamiyan%20Valley.jpg?width=900" loading="lazy" alt="جوی آب و صخره‌های بامیان"><figcaption>آب و صخره</figcaption></figure>
 </div></div></section>
@@ -2847,8 +3194,8 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
   const roseCanvas=q('#particleRose'), roseStage=q('#heroRoseStage');
   if(roseCanvas&&roseStage){
     const ctx=roseCanvas.getContext('2d',{alpha:true});
-    const reduceRoseMotion=false; // The bouquet's signature animation remains active, including on phones.
-    let w=0,h=0,dpr=1,frame=0,clock=0,lastFrame=0;
+    const reduceRoseMotion=Boolean(reducedMotion); // Respect the visitor's motion preference.
+    let w=0,h=0,dpr=1,frame=0,clock=0,lastFrame=0,roseVisible=true;
     const glints=[];
     function petal(x,y,rx,ry,angle,outer,inner,edge){
       ctx.save();ctx.translate(x,y);ctx.rotate(angle);
@@ -2976,12 +3323,21 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
     function tick(t){
       frame=0;if(!reduceRoseMotion&&t-lastFrame<33){frame=requestAnimationFrame(tick);return}
       lastFrame=t;clock=t;draw(t);
-      if(!reduceRoseMotion)frame=requestAnimationFrame(tick);
+      if(!reduceRoseMotion&&roseVisible&&!document.hidden)frame=requestAnimationFrame(tick);
     }
-    function start(){if(!frame&&!reduceRoseMotion)frame=requestAnimationFrame(tick)}
+    function start(){if(!frame&&!reduceRoseMotion&&roseVisible&&!document.hidden)frame=requestAnimationFrame(tick)}
+    function stop(){if(frame){cancelAnimationFrame(frame);frame=0}}
+    function updateRoseMotion(){if(!reduceRoseMotion&&roseVisible&&!document.hidden)start();else stop()}
     if('ResizeObserver'in window)new ResizeObserver(resize).observe(roseStage);
     else window.addEventListener('resize',resize,{passive:true});
-    resize();start();
+    if('IntersectionObserver'in window){
+      const roseObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{roseVisible=entry.isIntersecting;updateRoseMotion()});
+      },{rootMargin:'100px 0px',threshold:0.01});
+      roseObserver.observe(roseStage);
+    }
+    document.addEventListener('visibilitychange',updateRoseMotion);
+    resize();updateRoseMotion();
   }
 
   // Synchronize a clearly visible family orbit to local time; one revolution lasts 28 seconds.
@@ -2989,7 +3345,7 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
   if(solarOrbit){
     const now=new Date();
     const secondsSinceMidnight=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
-    solarOrbit.style.animationDelay='-'+(secondsSinceMidnight%28)+'s';
+    solarOrbit.style.animationDelay='-'+(secondsSinceMidnight%38)+'s';
   }
 
   // Live Persian calendar date and the visitor's local clock.
@@ -3257,6 +3613,98 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
   archiveFilters.forEach(button=>button.addEventListener('click',()=>applyArchiveFilter(button.dataset.archiveFilter)));
   applyArchiveFilter('all');
 
+  // A local-first family memory journal. Entries stay in this browser unless exported.
+  const memoryForm=q('#memoryForm'),memoryList=q('#memoryList'),memoryStatus=q('#memoryStatus');
+  const memoryTitle=q('#memoryTitle'),memoryText=q('#memoryText'),memoryDate=q('#memoryDate');
+  const memoryExportBtn=q('#memoryExportBtn'),memoryImportFile=q('#memoryImportFile');
+  const memoryStorageKey='amini-family-memories-v1';
+  let familyMemories=[];
+  const localDateValue=()=>{
+    const now=new Date();
+    return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  };
+  if(memoryDate&&!memoryDate.value)memoryDate.value=localDateValue();
+  const safeMemory=value=>({
+    id:String(value.id||('memory-'+Date.now()+'-'+Math.random().toString(36).slice(2,8))).slice(0,90),
+    title:String(value.title||'').trim().slice(0,72),
+    text:String(value.text||'').trim().slice(0,1800),
+    date:/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value.date||''))?String(value.date):localDateValue(),
+    createdAt:String(value.createdAt||new Date().toISOString()).slice(0,40)
+  });
+  const persistMemories=()=>{
+    try{localStorage.setItem(memoryStorageKey,JSON.stringify(familyMemories));return true}
+    catch(error){if(memoryStatus)memoryStatus.textContent='فضای ذخیره‌سازی مرورگر کافی نیست؛ نسخه‌ی پشتیبان بگیر یا چند یادداشت قدیمی را پاک کن.';return false}
+  };
+  const makeMemoryElement=entry=>{
+    const card=document.createElement('article');card.className='memory-entry';
+    const head=document.createElement('div');head.className='memory-entry-head';
+    const title=document.createElement('h4');title.textContent=entry.title;
+    const date=document.createElement('time');date.dateTime=entry.date;
+    try{date.textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric'}).format(new Date(entry.date+'T12:00:00'))}
+    catch(error){date.textContent=entry.date}
+    head.append(title,date);
+    const body=document.createElement('p');body.textContent=entry.text;
+    const actions=document.createElement('div');actions.className='memory-entry-actions';
+    const remove=document.createElement('button');remove.type='button';remove.textContent='حذف این یادگار';remove.setAttribute('aria-label','حذف خاطره: '+entry.title);
+    remove.addEventListener('click',()=>{
+      if(!window.confirm('این یادداشت از همین دستگاه حذف شود؟'))return;
+      familyMemories=familyMemories.filter(item=>item.id!==entry.id);
+      if(persistMemories()){renderMemories();if(memoryStatus)memoryStatus.textContent='یادداشت حذف شد.'}
+    });
+    actions.append(remove);card.append(head,body,actions);return card;
+  };
+  const renderMemories=()=>{
+    if(!memoryList)return;
+    memoryList.replaceChildren();
+    if(!familyMemories.length){
+      const empty=document.createElement('p');empty.className='memory-empty';empty.textContent='هنوز یادداشتی ثبت نشده؛ اولین خاطره را همین‌جا بنویس.';
+      memoryList.append(empty);return;
+    }
+    [...familyMemories].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).forEach(entry=>memoryList.append(makeMemoryElement(entry)));
+  };
+  try{
+    const saved=JSON.parse(localStorage.getItem(memoryStorageKey)||'[]');
+    if(Array.isArray(saved))familyMemories=saved.map(safeMemory).filter(item=>item.title&&item.text).slice(-100);
+  }catch(error){familyMemories=[]}
+  renderMemories();
+  if(memoryForm){
+    memoryForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const entry=safeMemory({id:'memory-'+(crypto.randomUUID?crypto.randomUUID():Date.now()),title:memoryTitle.value,text:memoryText.value,date:memoryDate.value,createdAt:new Date().toISOString()});
+      if(!entry.title||!entry.text){if(memoryStatus)memoryStatus.textContent='عنوان و متن خاطره را کامل کن.';return}
+      familyMemories.push(entry);familyMemories=familyMemories.slice(-100);
+      if(persistMemories()){
+        renderMemories();memoryForm.reset();if(memoryDate)memoryDate.value=localDateValue();
+        if(memoryStatus)memoryStatus.textContent='خاطره با موفقیت روی همین دستگاه ذخیره شد.';
+      }
+    });
+  }
+  if(memoryExportBtn){
+    memoryExportBtn.addEventListener('click',()=>{
+      const payload={format:'amini-family-memories',version:1,exportedAt:new Date().toISOString(),memories:familyMemories};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+      const url=URL.createObjectURL(blob),link=document.createElement('a');
+      link.href=url;link.download='amini-family-memories.json';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+      if(memoryStatus)memoryStatus.textContent='نسخه‌ی پشتیبان آماده شد.';
+    });
+  }
+  if(memoryImportFile){
+    memoryImportFile.addEventListener('change',async()=>{
+      const file=memoryImportFile.files&&memoryImportFile.files[0];if(!file)return;
+      if(file.size>1024*1024){if(memoryStatus)memoryStatus.textContent='حجم فایل پشتیبان بیش از اندازه است.';memoryImportFile.value='';return}
+      try{
+        const data=JSON.parse(await file.text()),incoming=Array.isArray(data)?data:data.memories;
+        if(!Array.isArray(incoming))throw new Error('invalid backup');
+        const cleaned=incoming.map(safeMemory).filter(item=>item.title&&item.text);
+        const keys=new Set(familyMemories.map(item=>item.id));
+        cleaned.forEach(item=>{if(!keys.has(item.id)){familyMemories.push(item);keys.add(item.id)}});
+        familyMemories=familyMemories.slice(-100);
+        if(persistMemories()){renderMemories();if(memoryStatus)memoryStatus.textContent=cleaned.length+' یادداشت از نسخه‌ی پشتیبان بررسی شد.'}
+      }catch(error){if(memoryStatus)memoryStatus.textContent='فایل پشتیبان معتبر نیست یا خوانده نشد.'}
+      memoryImportFile.value='';
+    });
+  }
+
   // Search across people, places, skills, captions, questions and family values.
   const siteSearch=q('#siteSearch'),searchToggle=q('#searchToggle'),searchClose=q('#searchClose'),searchInput=q('#siteSearchInput'),searchResults=q('#siteSearchResults'),searchStatus=q('#siteSearchStatus');
   let searchReturnFocus=null;
@@ -3287,7 +3735,8 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
     searchResults.replaceChildren();
     const term=query.trim().toLocaleLowerCase('fa');
     if(!term){if(searchStatus)searchStatus.textContent='نام یک نفر یا موضوعی از خانواده را وارد کن.';return}
-    const matches=searchRecords.filter(item=>(item.title+' '+item.text+' '+item.type).toLocaleLowerCase('fa').includes(term)).slice(0,12);
+    const savedMemoryRecords=qa('.memory-entry').map(node=>({node,title:q('h4',node)?.textContent||'یادگار',type:'خاطره‌ی ثبت‌شده',text:node.textContent,kind:'memory'}));
+    const matches=[...searchRecords,...savedMemoryRecords].filter(item=>(item.title+' '+item.text+' '+item.type).toLocaleLowerCase('fa').includes(term)).slice(0,12);
     if(searchStatus)searchStatus.textContent=matches.length?matches.length+' نتیجه پیدا شد':'نتیجه‌ای پیدا نشد؛ نام یا عبارت دیگری را امتحان کن.';
     if(!matches.length){
       const empty=document.createElement('div');empty.className='site-search-empty';empty.textContent='برای این عبارت چیزی در محتوای فعلی سایت پیدا نشد.';searchResults.append(empty);return;
@@ -3324,6 +3773,41 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
     if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)&&!document.activeElement?.isContentEditable){event.preventDefault();openSearch()}
   });
 
+  // Share the site using the native share sheet, with a copy fallback.
+  const shareSiteBtn=q('#shareSiteBtn'),shareStatus=q('#shareStatus');
+  if(shareSiteBtn){
+    shareSiteBtn.addEventListener('click',async()=>{
+      const shareData={title:'خانواده امینی | خانه‌ی مهر',text:'روایت ریشه‌ها، هنرها و یادگارهای خانواده امینی',url:location.href.split('?')[0]};
+      try{
+        if(navigator.share)await navigator.share(shareData);
+        else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareData.url);if(shareStatus)shareStatus.textContent='پیوند سایت کپی شد.'}
+        else if(shareStatus)shareStatus.textContent='از گزینه‌ی اشتراک‌گذاری مرورگر برای فرستادن پیوند استفاده کن.';
+      }catch(error){if(error&&error.name!=='AbortError'&&shareStatus)shareStatus.textContent='اشتراک‌گذاری انجام نشد؛ پیوند سایت را از نوار نشانی کپی کن.'}
+    });
+  }
+
+  // Offer installation only in browsers that expose the install prompt.
+  const installAppBtn=q('#installAppBtn');
+  let deferredInstallPrompt=null;
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();deferredInstallPrompt=event;
+    if(installAppBtn)installAppBtn.hidden=false;
+  });
+  if(installAppBtn){
+    installAppBtn.addEventListener('click',async()=>{
+      if(!deferredInstallPrompt)return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt=null;installAppBtn.hidden=true;
+    });
+  }
+  window.addEventListener('appinstalled',()=>{if(installAppBtn)installAppBtn.hidden=true});
+
+  // Keep the published site shell available for a basic offline revisit.
+  if('serviceWorker'in navigator){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+
   document.documentElement.classList.add('js-ready');
 })();
 </script>
@@ -3356,105 +3840,3 @@ body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 
 }
 </style>
 </body></html>
-<style id="amini-four-star-family-orbit">
-/* Four family names orbit the central family star; labels counter-rotate to stay readable. */
-#members .constellation .sky.family-solar-system{height:410px!important;width:min(100%,440px)!important}
-#members .constellation .sky.family-solar-system .family-orbit-ring{width:min(82vw,340px)!important}
-#members .constellation .sky.family-solar-system .solar-orbit-track{
- width:min(82vw,340px)!important;
- animation:aminiFourStarOrbit 38s linear infinite!important;
- transform-style:preserve-3d!important;
-}
-@keyframes aminiFourStarOrbit{
- from{transform:translate(-50%,-50%) rotateX(56deg) rotateZ(0deg)}
- to{transform:translate(-50%,-50%) rotateX(56deg) rotateZ(360deg)}
-}
-#members .constellation .sky.family-solar-system .planet-node.p1{left:50%!important;top:-5%!important}
-#members .constellation .sky.family-solar-system .planet-node.p2{left:96%!important;top:50%!important}
-#members .constellation .sky.family-solar-system .planet-node.p3{left:50%!important;top:95%!important}
-#members .constellation .sky.family-solar-system .planet-node.p4{left:4%!important;top:50%!important}
-#members .constellation .sky.family-solar-system .planet-body{
- animation:aminiFourStarCounter 38s linear infinite!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:center!important;gap:2px!important;
- width:100%!important;height:100%!important;
-}
-@keyframes aminiFourStarCounter{
- from{transform:rotateZ(0deg) rotateX(-56deg)}
- to{transform:rotateZ(-360deg) rotateX(-56deg)}
-}
-#members .constellation .sky.family-solar-system .planet-body i{
- width:42px!important;height:42px!important;display:grid!important;place-items:center!important;
- margin:0 auto 2px!important;font-size:20px!important;
- background:radial-gradient(circle,#fff4d8 0%,#d4b36d 75%)!important;
- color:#36513b!important;border:1px solid #f3dfaa!important;
- box-shadow:0 0 20px #f4d99b88!important;
-}
-#members .constellation .sky.family-solar-system .planet-body b{
- color:#fff6dc!important;font-size:13px!important;text-shadow:0 2px 8px #081b11!important;
-}
-#members .constellation .sky.family-solar-system .planet-body small{
- color:#e4e9d8!important;font-size:9px!important;text-shadow:0 2px 7px #081b11!important;
-}
-#members .constellation .sky.family-solar-system .mother-sun{
- clip-path:none!important;border-radius:50%!important;
- width:142px!important;height:142px!important;min-width:142px!important;min-height:142px!important;
- display:flex!important;flex-direction:column!important;gap:0!important;
- background:radial-gradient(circle at 35% 25%,#fffbe0 0%,#e9c977 48%,#b07b36 100%)!important;
- border:2px solid #fff0bd!important;
- box-shadow:0 0 0 9px #f5dc9a22,0 0 48px #f1d28c99!important;
-}
-#members .constellation .sky.family-solar-system .mother-sun .mother-sun-flower:before{content:"✦";font-size:24px;color:#fff9df}
-#members .constellation .sky.family-solar-system .mother-sun b{font-size:18px!important;line-height:1.35!important}
-#members .constellation .sky.family-solar-system .mother-sun small{font-size:15px!important;font-weight:900!important;color:#49351e!important}
-@media(max-width:680px){
- #members .constellation .sky.family-solar-system{height:365px!important;width:100%!important}
- #members .constellation .sky.family-solar-system .solar-orbit-track,
- #members .constellation .sky.family-solar-system .family-orbit-ring{width:min(78vw,290px)!important}
- #members .constellation .sky.family-solar-system .mother-sun{width:116px!important;height:116px!important;min-width:116px!important;min-height:116px!important}
- #members .constellation .sky.family-solar-system .planet-node{width:72px!important;height:72px!important;min-width:72px!important}
- #members .constellation .sky.family-solar-system .planet-body i{width:34px!important;height:34px!important;font-size:17px!important}
- #members .constellation .sky.family-solar-system .planet-body b{font-size:11px!important}
- #members .constellation .sky.family-solar-system .planet-body small{font-size:8px!important}
-}
-@media(prefers-reduced-motion:reduce){
- #members .constellation .sky.family-solar-system .solar-orbit-track,
- #members .constellation .sky.family-solar-system .planet-body{animation:none!important}
-}
-</style>
-
-<style id="amini-center-and-rozina-label">
-#members .constellation .sky.family-solar-system .mother-sun b{
- font-size:16px!important;white-space:nowrap!important;letter-spacing:-.4px!important;
-}
-#members .constellation .sky.family-solar-system .planet-node.p4{
- width:112px!important;min-width:112px!important;height:76px!important;
-}
-#members .constellation .sky.family-solar-system .planet-node.p4 .planet-body b{
- font-size:10px!important;white-space:nowrap!important;letter-spacing:-.35px!important;
-}
-@media(max-width:680px){
- #members .constellation .sky.family-solar-system .mother-sun b{font-size:14px!important}
- #members .constellation .sky.family-solar-system .planet-node.p4{
-  width:104px!important;min-width:104px!important;height:72px!important;
- }
- #members .constellation .sky.family-solar-system .planet-node.p4 .planet-body b{font-size:9px!important}
-}
-</style>
-
-
-<style id="amini-center-text-compact-v2">
-#members .constellation .sky.family-solar-system .mother-sun b{
-  font-size:13px!important;
-  line-height:1.2!important;
-  letter-spacing:-.5px!important;
-}
-#members .constellation .sky.family-solar-system .mother-sun small{
-  font-size:11px!important;
-  line-height:1.15!important;
-}
-@media(max-width:680px){
-  #members .constellation .sky.family-solar-system .mother-sun b{font-size:12px!important}
-  #members .constellation .sky.family-solar-system .mother-sun small{font-size:10px!important}
-}
-</style>
