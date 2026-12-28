@@ -496,6 +496,22 @@
 
   async function applyToHome(state) {
     if (!document.querySelector('#mainContent')) return;
+    /* Migrate older locally saved profiles so Farhad's current profession is shown. */
+    if (state && Array.isArray(state.members)) {
+      const farhad = state.members.find(function (member) { return slug(member.id) === 'farhad' || clean(member.name, 80) === 'فرهاد'; });
+      if (farhad) {
+        farhad.tag = 'رشته‌ی برق‌کاری';
+        farhad.job = 'سوئیس · برق‌کار';
+        farhad.bio = 'فرهاد در سوئیس زندگی می‌کند و رشته‌اش برق‌کاری است؛ کاری فنی که به دانش، دقت و رعایت اصول ایمنی نیاز دارد.';
+        farhad.story = farhad.bio;
+        farhad.craftTitle = 'برق‌کاری؛ دانش فنی و ایمنی';
+        farhad.craft = 'برق‌کاری شامل شناخت مدارها، سیم‌کشی، نصب و بررسی تجهیزات برقی است. دقت فنی و رعایت استانداردهای ایمنی در این رشته اهمیت اساسی دارد.';
+      }
+      if (state.texts && Array.isArray(state.texts.skills) && state.texts.skills.length >= 4) {
+        const skill = state.texts.skills[state.texts.skills.length - 1];
+        if (skill) { skill.tag = 'فنی و برق'; skill.heading = 'رشته‌ی فرهاد'; skill.body = 'کارهای فنی برق با دقت و رعایت اصول ایمنی.'; }
+      }
+    }
     liveState = state;
     window.AminiFamilyContent = state;
     applyTexts(state.texts || {});
