@@ -2359,6 +2359,66 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
   }
 }
 </style>
+
+<style id="family-orbit-cascade-fix-v3">
+/* Highest-priority correction: the older #members rules were replacing the 3-D orbit keyframes. */
+#members .constellation .sky.family-solar-system .solar-orbit-track{
+  left:50%!important;top:50%!important;
+  width:min(84vw,350px)!important;aspect-ratio:1!important;
+  transform-origin:center center!important;
+  transform-style:preserve-3d!important;
+  animation:familyOrbitCascadeV3 34s linear infinite!important;
+  animation-play-state:running!important;
+  will-change:transform;
+}
+@keyframes familyOrbitCascadeV3{
+  from{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(0deg)}
+  to{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(360deg)}
+}
+#members .constellation .sky.family-solar-system .solar-orbit-track .planet-body{
+  animation:familyOrbitCounterV3 34s linear infinite!important;
+  animation-play-state:running!important;
+  transform-style:preserve-3d!important;
+  will-change:transform;
+}
+@keyframes familyOrbitCounterV3{
+  from{transform:rotateZ(0deg) rotateX(-58deg)}
+  to{transform:rotateZ(-360deg) rotateX(-58deg)}
+}
+#members .constellation .sky.family-solar-system .mother-sun{
+  width:150px!important;height:150px!important;
+  min-width:150px!important;min-height:150px!important;
+  border:0!important;border-radius:0!important;
+  clip-path:polygon(50% 0%,61% 34%,98% 35%,68% 57%,79% 94%,50% 73%,21% 94%,32% 57%,2% 35%,39% 34%)!important;
+  background:radial-gradient(circle at 50% 28%,#fff9d8 0%,#f2d27e 42%,#c99743 76%,#8d652d 100%)!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 7px 10px #07190e88) drop-shadow(0 0 20px #f3d48a77)!important;
+  z-index:12!important;
+}
+#members .constellation .sky.family-solar-system .mother-sun .mother-sun-flower{
+  display:block!important;font-size:0!important;
+}
+#members .constellation .sky.family-solar-system .mother-sun .mother-sun-flower:before{
+  content:"★";font-size:27px;line-height:1;color:#fff8df;
+}
+#members .constellation .sky.family-solar-system .planet-node.p1{left:50%!important;top:0%!important}
+#members .constellation .sky.family-solar-system .planet-node.p2{left:93%!important;top:75%!important}
+#members .constellation .sky.family-solar-system .planet-node.p3{left:7%!important;top:34%!important}
+@media(max-width:680px){
+  #members .constellation .sky.family-solar-system{height:370px!important}
+  #members .constellation .sky.family-solar-system .solar-orbit-track,
+  #members .constellation .sky.family-solar-system .family-orbit-ring{width:min(88vw,318px)!important}
+  #members .constellation .sky.family-solar-system .mother-sun{
+    width:130px!important;height:130px!important;min-width:130px!important;min-height:130px!important;
+  }
+}
+@media(max-width:380px){
+  #members .constellation .sky.family-solar-system .mother-sun{
+    width:120px!important;height:120px!important;min-width:120px!important;min-height:120px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#home">رفتن به محتوای اصلی</a>
