@@ -1255,6 +1255,54 @@ footer{padding:29px 0 18px}
 @media(max-width:780px){.hero-art{height:min(570px,145vw)!important;min-height:460px!important;width:min(520px,100%)!important}}
 @media(max-width:520px){.hero-art{height:500px!important;min-height:0!important}.hero-rose-label b{font-size:18px!important}.hero-stamp{left:18px!important;bottom:23px!important}}
 
+
+/* FINAL REPAIR — contrast, hero rose visibility, image framing and lower-page alignment */
+#heroRoseStage{
+  background:radial-gradient(ellipse at 50% 34%,#702443 0%,#3b172f 43%,#191321 76%,#0b1014 100%)!important;
+  border:1px solid #e6b6c8!important;
+  box-shadow:0 28px 78px #09060d99,0 0 0 6px #d98ba51c!important;
+}
+#heroRoseStage:before{border-color:#f5dce7a8!important}
+#particleRose{background:transparent!important;opacity:1!important;filter:drop-shadow(0 7px 14px #120611aa) saturate(1.35) contrast(1.12)}
+#heroRoseStage .hero-stamp{background:#160d18ed!important;border-color:#e2b9c9!important;color:#ffe8ef!important}
+#heroRoseStage .hero-stamp b,#heroRoseStage .hero-stamp span{color:#ffe8ef!important}
+#heroRoseStage .hero-rose-label b{color:#fff5f7!important}
+#heroRoseStage .hero-rose-label small{color:#f4c5d5!important}
+/* Keep text readable on pale surfaces, regardless of selected palette. */
+body .person,body .skill,body .value,body .country,body .roots-panel,body .letter-card,body .faq-item,body .archive-card{color:var(--ui-text)!important}
+body .person p,body .skill-body p,body .value p,body .country small,body .roots-copy p,body .faq-answer,body .archive-card p,body .letter-card p{color:var(--ui-muted)!important;opacity:1!important}
+body .person h3,body .skill-body h3,body .value h3,body .country b,body .roots-copy h3,body .archive-card h3{color:var(--ui-forest)!important}
+body .person-tag,body .skill-body small,body .person-details summary{color:var(--ui-accent)!important}
+/* Dark sections use a separate light-text palette so muted body rules cannot wash them out. */
+body .intro-band,body .intro-band .intro-copy,body .intro-band .intro-copy h2,body .intro-band .intro-copy p,body .intro-band .intro-quote,body .intro-band .story-path,body .gallery,body .gallery .section-head h2,body .gallery .section-head p,body .gallery .gallery-status,body footer,body footer p,body footer a,body footer small{color:#f1e8dc!important}
+body .intro-band .intro-copy p,body .intro-band .intro-quote{color:#d8d0c7!important}
+body .gallery .section-head p,body .gallery .gallery-status{color:#d4d9d0!important}
+body footer p,body footer small{color:#c6d0c5!important}
+body footer a:hover{color:#f4d28e!important}
+body .letter-card blockquote{color:#453044!important}
+/* Prevent the lower sections from squeezing, clipping or producing uneven cards. */
+.skills, .people, .country-grid, .value-grid, .gallery-grid, .archive-grid{min-width:0;align-items:stretch}
+.skill,.person,.country,.value,.archive-card{min-width:0;height:100%}
+.skill img{width:100%;height:205px!important;object-fit:cover!important;object-position:center!important;padding:0!important;background:#e8e4dc!important}
+.skill-body{display:flex;flex-direction:column;justify-content:flex-start;gap:5px}
+.skill-body h3{line-height:1.7}
+.skill-body p{line-height:2.15}
+.gallery-item img{object-fit:cover!important;padding:0!important}
+@media(max-width:780px){
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .skill img{height:165px!important}
+  .people{grid-template-columns:1fr!important}
+  .country-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .footer-main{align-items:flex-start!important;flex-direction:column!important}
+}
+@media(max-width:420px){
+  .skills{grid-template-columns:1fr!important}
+  .skill img{height:210px!important}
+  .country-grid,.gallery-grid,.value-grid{grid-template-columns:1fr 1fr!important}
+  .hero-art{width:100%!important}
+}
+
 </style>
 </head>
 <body>
@@ -1322,7 +1370,7 @@ footer{padding:29px 0 18px}
 <article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="آشپزی و آماده‌سازی غذا"><div class="skill-body"><small>آشپزی و خانه</small><h3>هنر خاله روزینا</h3><p>سلیقه، صبر و طعمی که خاطره می‌سازد.</p></div></article>
 <article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="هنر طراحی ناخن"><div class="skill-body"><small>زیبایی و خلاقیت</small><h3>مسیر هنری فرشته</h3><p>طراحی، کاشت ناخن و تولید محتوای خلاقانه.</p></div></article>
 <article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="فضای حرفه آرایشگری"><div class="skill-body"><small>آرایشگری</small><h3>مهارت نعمت</h3><p>دقت دست، سلیقه و تمرین روزانه.</p></div></article>
-<article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=800&q=85" loading="lazy" alt="پارچه و ابزار خیاطی"><div class="skill-body"><small>دوخت و طراحی</small><h3>هنر فرهاد</h3><p>ظرافت در اندازه‌گیری، برش و دوخت.</p></div></article>
+<article class="skill reveal"><img width="1200" height="800" decoding="async" src="https://images.unsplash.com/photo-1752946253753-7cd0b421e081?auto=format&fit=crop&w=1200&q=85" loading="lazy" alt="پارچه و ابزار خیاطی"><div class="skill-body"><small>دوخت و طراحی</small><h3>هنر فرهاد</h3><p>ظرافت در اندازه‌گیری، برش و دوخت.</p></div></article>
 </div></section>
 
 <section class="family-archive section" id="treasury">
