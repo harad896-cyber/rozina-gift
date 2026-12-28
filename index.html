@@ -2181,6 +2181,29 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
   .solar-orbit-track{animation:familyDailyOrbit 28s linear infinite!important;animation-play-state:running!important}
   .planet-body{animation:familyDailyCounter 28s linear infinite!important;animation-play-state:running!important}
 }
+
+/* Clean hero: let the original animated bouquet be the clear focal point. */
+#heroRoseStage{
+  background:linear-gradient(145deg,#fffefa 0%,#f7f1e8 52%,#edf1e8 100%)!important;
+  border:1px solid #e6dfd1!important;
+  box-shadow:0 12px 30px #4c453014!important;
+  overflow:hidden!important;
+}
+#heroRoseStage:before,#heroRoseStage:after,
+#heroRoseStage .hero-art-frame,
+#heroRoseStage .hero-rose-label,
+#heroRoseStage .hero-stamp{display:none!important;content:none!important}
+#particleRose{z-index:1!important;filter:none!important;opacity:1!important}
+@media(max-width:780px){#heroRoseStage{height:470px!important;max-height:none!important}}
+/* Keep the family members visibly separated around Rozina, never stacked. */
+.members .sky.family-solar-system{isolation:isolate!important}
+.family-orbit-ring{border:1.5px solid #e8d39b!important;box-shadow:0 0 0 7px #e8d39b0b!important}
+.solar-orbit-track{width:min(78vw,310px)!important}
+.planet-node.p1{left:50%!important;top:0%!important}
+.planet-node.p2{left:93%!important;top:75%!important}
+.planet-node.p3{left:7%!important;top:75%!important}
+.members .sky .mother-sun{z-index:9!important;box-shadow:0 0 0 7px #f4dc9a22,0 5px 22px #071a1230!important}
+@media(max-width:680px){.solar-orbit-track{width:min(80vw,286px)!important}.planet-node{width:72px!important;min-width:72px!important}}
 </style>
 </head>
 <body>
@@ -2594,7 +2617,7 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
       ctx.restore();
     }
     function rose(cx,cy,r,phase){
-      ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(clock*.00018+phase)*.012);
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(clock*.00042+phase)*.052);
       for(let i=0;i<13;i++){
         const a=i*Math.PI*2/13;
         petal(Math.cos(a)*r*.34,Math.sin(a)*r*.23,r*.48,r*.78,a+Math.PI/2,'#981343','#c52960','#f08aaa');
