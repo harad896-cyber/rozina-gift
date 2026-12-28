@@ -1081,7 +1081,7 @@ a.archive-card:hover{transform:translateY(-5px);border-color:#bca16c;box-shadow:
 .archive-audio{background:linear-gradient(145deg,#edf1e8,#fffdf8)}
 .archive-card[hidden]{display:none!important}
 .site-search{position:fixed;inset:0;z-index:150;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:9vh 16px 30px;background:#091710d9;backdrop-filter:blur(9px)}
-.site-search.open{display:flex}
+.site-search.open{display:flex}body.site-search-open{overflow:hidden}
 .site-search-panel{width:min(100%,650px);padding:clamp(20px,4vw,32px);border:1px solid #d8c69b;border-radius:25px;background:#fffdf7;color:#273d30;box-shadow:0 28px 90px #0005}
 .site-search-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
 .site-search-head h2{margin:4px 0 0;font-size:25px;color:#234331}
@@ -1791,7 +1791,7 @@ a.archive-card:hover{transform:translateY(-5px);border-color:#bca16c;box-shadow:
       const empty=document.createElement('div');empty.className='site-search-empty';empty.textContent='برای این عبارت چیزی در محتوای فعلی سایت پیدا نشد.';searchResults.append(empty);return;
     }
     matches.forEach(item=>{
-      const link=document.createElement('a');link.className='site-search-result';link.href='#'+(item.kind==='person'?item.node.id:item.kind==='archive'?'treasury':item.node.closest('section')?.id||'mainContent');link.setAttribute('role','listitem');
+      const link=document.createElement('a');link.className='site-search-result';link.href='#'+(item.kind==='person'?item.node.id:item.kind==='archive'?'treasury':item.node.closest('section')?.id||'mainContent');
       const body=document.createElement('span'),title=document.createElement('b'),type=document.createElement('small'),arrow=document.createElement('em');
       title.textContent=item.title;type.textContent=item.type;arrow.textContent='مشاهده ←';body.append(title,type);link.append(body,arrow);
       link.addEventListener('click',event=>{
