@@ -500,7 +500,7 @@
     window.AminiFamilyContent = state;
     applyTexts(state.texts || {});
     const heroImage = document.querySelector('#heroRoseImage');
-    if (heroImage && state.heroImage) heroImage.src = state.heroImage;
+    if (heroImage) heroImage.src = state.heroImage || heroImage.dataset.defaultSrc || heroImage.src;
     renderMembers(state.members || []);
     renderPlanets(state.members || []);
     renderPhotos(state.photos || []);
