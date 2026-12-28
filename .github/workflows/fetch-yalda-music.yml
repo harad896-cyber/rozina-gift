@@ -1,4 +1,4 @@
-name: Add licensed Yalda MP3
+name: Prepare the family music library
 on:
   push:
     branches: [main]
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and verify the selected Persian instrumental
+      - name: Download and verify the family instrumentals
         run: |
           set -euo pipefail
           mkdir -p assets
@@ -21,17 +21,27 @@ jobs:
             -A "Mozilla/5.0" \
             "https://cdn.pixabay.com/download/audio/2022/01/09/audio_aa5a36c180.mp3?filename=pony-trek-guitar-ahmad-mousavipour-13869.mp3" \
             -o assets/yalda.mp3
-          test "$(stat -c%s assets/yalda.mp3)" -gt 100000
-          file assets/yalda.mp3 | grep -qiE 'MPEG|MP3|audio'
-          echo "Verified local MP3: $(stat -c%s assets/yalda.mp3) bytes"
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 20 --max-time 180 \
+            -A "Mozilla/5.0" \
+            "https://cdn.pixabay.com/download/audio/2022/12/23/audio_2e6aa5cbcd.mp3?filename=dreamy-mood-130844.mp3" \
+            -o assets/dreamy-mood.mp3
+          curl --fail --location --retry 4 --retry-all-errors --connect-timeout 20 --max-time 180 \
+            -A "Mozilla/5.0" \
+            "https://cdn.pixabay.com/download/audio/2023/04/27/audio_d6ce814591.mp3?filename=reflected-light-147979.mp3" \
+            -o assets/reflected-light.mp3
+          for track in assets/yalda.mp3 assets/dreamy-mood.mp3 assets/reflected-light.mp3; do
+            test "$(stat -c%s "$track")" -gt 100000
+            file "$track" | grep -qiE 'MPEG|MP3|audio'
+            echo "Verified $track: $(stat -c%s "$track") bytes"
+          done
       - name: Commit music asset
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/yalda.mp3
+          git add assets/*.mp3
           if git diff --cached --quiet; then
             echo "Music file already current."
             exit 0
           fi
-          git commit -m "Add playable Persian instrumental music"
+          git commit -m "Add curated music choices for family site"
           git push
