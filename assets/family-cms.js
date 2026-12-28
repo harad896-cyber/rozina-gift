@@ -256,7 +256,7 @@
       ['land', 'طبیعت'], ['craft', 'هنر']
     ];
     wanted.forEach(function (item) {
-      let button = tools.querySelector('[data-cms-filter="' + item[0] + '"]');
+      let button = tools.querySelector('[data-cms-filter="' + item[0] + '"], .filter[data-filter="' + item[0] + '"]');
       if (!button) {
         button = document.createElement('button');
         button.type = 'button';
@@ -264,6 +264,8 @@
         button.dataset.cmsFilter = item[0];
         button.textContent = item[1];
         tools.append(button);
+      } else {
+        button.dataset.cmsFilter = item[0];
       }
     });
   }
@@ -332,19 +334,19 @@
     overlay.append(sheet);
     document.body.append(overlay);
     document.body.classList.add('profile-open');
+    let onKey;
     function dismiss() {
       overlay.remove();
       document.body.classList.remove('profile-open');
+      if (onKey) document.removeEventListener('keydown', onKey);
     }
     close.addEventListener('click', dismiss);
     back.addEventListener('click', dismiss);
     overlay.addEventListener('click', function (event) { if (event.target === overlay) dismiss(); });
-    document.addEventListener('keydown', function onKey(event) {
-      if (event.key === 'Escape' && document.body.contains(overlay)) {
-        dismiss();
-        document.removeEventListener('keydown', onKey);
-      }
-    });
+    onKey = function (event) {
+      if (event.key === 'Escape' && document.body.contains(overlay)) dismiss();
+    };
+    document.addEventListener('keydown', onKey);
     close.focus();
   }
 
