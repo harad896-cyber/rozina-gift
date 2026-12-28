@@ -2419,6 +2419,40 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
 }
 </style>
 
+
+<style id="amini-family-home-theme">
+/* A warmer, lived-in family-home identity across the whole site. */
+body[data-theme="family"]{
+ --cream:#f5eee5;--paper:#fffaf4;--ink:#354238;--muted:#788176;
+ --forest:#355541;--forest2:#55775d;--gold:#c5a36d;--line:#e6d9c9;
+ --surface-alt:#e8eee5;--surface-soft:#f3e8df;--accent:#a87862;
+ --header:#fffaf3;
+ background:radial-gradient(ellipse at 8% 12%,#ead9d022 0,transparent 28%),radial-gradient(ellipse at 92% 38%,#dce8d522 0,transparent 30%),#f5eee5!important;
+ color:#354238!important;
+}
+body[data-theme="family"] header{background:#fffaf2ed!important;border-color:#e6d9c9!important}
+body[data-theme="family"] .topline{background:linear-gradient(90deg,#55775d,#d7b889,#d8aaa0,#55775d)!important}
+body[data-theme="family"] .hero h1,body[data-theme="family"] .section-head h2,body[data-theme="family"] .roots-copy h3,body[data-theme="family"] .person h3,body[data-theme="family"] .skill-body h3,body[data-theme="family"] .value h3{color:#365541!important}
+body[data-theme="family"] .hero-copy>p,body[data-theme="family"] .section-head p,body[data-theme="family"] .roots-copy p,body[data-theme="family"] .person>p,body[data-theme="family"] .skill-body p,body[data-theme="family"] .value p{color:#657368!important}
+body[data-theme="family"] .intro-band{background:linear-gradient(125deg,#294b38,#496b50 58%,#6b8065)!important}
+body[data-theme="family"] .members,body[data-theme="family"] .journey,body[data-theme="family"] .values,body[data-theme="family"] .letter{background:#f1e9df!important}
+body[data-theme="family"] .gallery,body[data-theme="family"] footer{background:#294637!important}
+body[data-theme="family"] .roots-panel,body[data-theme="family"] .person,body[data-theme="family"] .skill,body[data-theme="family"] .value,body[data-theme="family"] .country,body[data-theme="family"] .letter-card{
+ background:linear-gradient(145deg,#fffdf8,#f8f0e7)!important;border-color:#e5d7c6!important;
+ box-shadow:0 12px 30px #4c594512!important;border-radius:23px!important;
+}
+body[data-theme="family"] .person:nth-child(2n),body[data-theme="family"] .value:nth-child(2n){background:linear-gradient(145deg,#fffaf8,#f5e9e7)!important}
+body[data-theme="family"] .mother-letter{background:linear-gradient(145deg,#fffdf8,#f5eee5)!important;border-color:#e5d7c6!important}
+body[data-theme="family"] .daughter-letter{background:linear-gradient(145deg,#fff9f8,#f4e8e9)!important;border-color:#e6d2d2!important}
+body[data-theme="family"] .all-children-letter{background:linear-gradient(120deg,#31533e,#52735a)!important;border-color:#c9ad78!important}
+body[data-theme="family"] .index{background:#fffaf4!important;border-color:#e2d2bd!important;color:#94734d!important}
+body[data-theme="family"] .theme-trigger,body[data-theme="family"] .menu-btn,body[data-theme="family"] .search-trigger{background:#fffaf4!important;border-color:#e4d7c6!important;color:#45634d!important}
+body[data-theme="family"] nav a:hover,body[data-theme="family"] nav a.active{background:#e8eee5!important;color:#355541!important}
+body[data-theme="family"] .constellation{background:radial-gradient(ellipse at 70% 45%,#55775d,#294735 70%,#1d3528)!important;border-color:#c9ad78!important}
+body[data-theme="family"] .hero-art{border-color:#d4bd91!important;box-shadow:0 24px 60px #394d3a24!important}
+@media(max-width:780px){body[data-theme="family"] .person,body[data-theme="family"] .skill,body[data-theme="family"] .value,body[data-theme="family"] .country{border-radius:19px!important}}
+</style>
+
 </head>
 <body>
 <a class="skip-link" href="#home">رفتن به محتوای اصلی</a>
@@ -2428,7 +2462,7 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
 <nav id="mainNav" aria-label="فهرست سایت">
 <a href="#home" class="active">خانه</a><a href="#story">داستان ما</a><a href="#roots">ریشه‌ها</a><a href="#journey">مسیر خانواده</a><a href="#members">اعضا</a><a href="#treasury">گنجینه</a><a href="#gallery">گالری</a><a href="#letter">نامه مهر</a>
 </nav>
-<div class="nav-tools"><button class="search-trigger" id="searchToggle" type="button" aria-label="جست‌وجو در سایت" title="جست‌وجو">⌕</button><div class="theme-wrap" id="themeWrap"><button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="تغییر رنگ و قالب سایت">◈ <span id="themeCurrent" aria-live="polite">سبز زیتونی</span>⌄</button><div class="theme-menu" id="themeMenu" role="group" aria-label="انتخاب یکی از چهار قالب رنگی"><button class="theme-choice" data-theme="classic" aria-pressed="true"><span><b>سبز زیتونی و کتان</b><small>زمینه روشن · طلایی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="royal" aria-pressed="false"><span><b>سنگ و برنز</b><small>خاکی گرم · قهوه‌ای عمیق</small></span><span>✓</span></button><button class="theme-choice" data-theme="bami" aria-pressed="false"><span><b>خاک بامیان</b><small>شن روشن · سنگ آبی · اخرایی</small></span><span>✓</span></button><button class="theme-choice" data-theme="night" aria-pressed="false"><span><b>شب جنگلی</b><small>سبز تیره · نور طلایی</small></span><span>✓</span></button></div></div><button class="menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-controls="mainNav" aria-expanded="false">☰</button></div>
+<div class="nav-tools"><button class="search-trigger" id="searchToggle" type="button" aria-label="جست‌وجو در سایت" title="جست‌وجو">⌕</button><div class="theme-wrap" id="themeWrap"><button class="theme-trigger" id="themeTrigger" type="button" aria-expanded="false" aria-controls="themeMenu" aria-label="تغییر رنگ و قالب سایت">◈ <span id="themeCurrent" aria-live="polite">سبز زیتونی</span>⌄</button><div class="theme-menu" id="themeMenu" role="group" aria-label="انتخاب یکی از چهار قالب رنگی"><button class="theme-choice" data-theme="family" aria-pressed="true"><span><b>خانه‌ی خانوادگی</b><small>کرم گرم · سبز زیتونی · صورتی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="classic" aria-pressed="true"><span><b>سبز زیتونی و کتان</b><small>زمینه روشن · طلایی ملایم</small></span><span>✓</span></button><button class="theme-choice" data-theme="royal" aria-pressed="false"><span><b>سنگ و برنز</b><small>خاکی گرم · قهوه‌ای عمیق</small></span><span>✓</span></button><button class="theme-choice" data-theme="bami" aria-pressed="false"><span><b>خاک بامیان</b><small>شن روشن · سنگ آبی · اخرایی</small></span><span>✓</span></button><button class="theme-choice" data-theme="night" aria-pressed="false"><span><b>شب جنگلی</b><small>سبز تیره · نور طلایی</small></span><span>✓</span></button></div></div><button class="menu-btn" id="menuBtn" type="button" aria-label="باز کردن منو" aria-controls="mainNav" aria-expanded="false">☰</button></div>
 </div></header>
 <a class="skip-link" href="#mainContent">رفتن به محتوای اصلی</a>
 <div class="reading-tools" id="readingTools" aria-label="تنظیمات خواندن">
@@ -2647,7 +2681,7 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
   const themeTrigger = q('#themeTrigger');
   const themeChoices = qa('.theme-choice');
   const themeCurrent = q('#themeCurrent');
-  const themeNames = { classic: 'سبز زیتونی', royal: 'سنگ و برنز', bami: 'خاک بامیان', night: 'شب جنگلی' };
+  const themeNames = { family: 'خانه‌ی خانوادگی', classic: 'سبز زیتونی', royal: 'سنگ و برنز', bami: 'خاک بامیان', night: 'شب جنگلی' };
   const setTheme = theme => {
     const value = Object.prototype.hasOwnProperty.call(themeNames, theme) ? theme : 'classic';
     if (value === 'classic') document.body.removeAttribute('data-theme');
@@ -2656,7 +2690,7 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
     if (themeCurrent) themeCurrent.textContent = themeNames[value];
     try { localStorage.setItem('amini-theme', value); } catch (error) {}
   };
-  try { setTheme(localStorage.getItem('amini-theme') || 'classic'); } catch (error) { setTheme('classic'); }
+  try { setTheme(localStorage.getItem('amini-theme') || 'family'); } catch (error) { setTheme('family'); }
   if (themeTrigger && themeWrap) {
     themeTrigger.addEventListener('click', () => {
       const open = themeWrap.classList.toggle('open');
