@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "خانه‌ی مهر | خانواده امینی",
+  "short_name": "خانواده امینی",
+  "description": "خانه‌ی دیجیتال برای روایت ریشه‌ها، هنرها و یادگارهای خانواده امینی.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f2e8",
+  "theme_color": "#18382a",
+  "categories": ["lifestyle", "family"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
