@@ -3302,7 +3302,7 @@ footer{padding-top:40px}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
   });
 
-  const links = qa('nav a');
+  const links = qa('nav a[href^="#"]');
   const targets = links.map(link => q(link.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
     const activeObserver = new IntersectionObserver(entries => {
