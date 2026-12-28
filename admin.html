@@ -1,387 +1,518 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#19372a">
-<title>مدیریت سایت | خانواده امینی</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18382a">
+<title>پنل مدیریت | خانواده امینی</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--green:#1d3b2d;--green2:#2e5941;--gold:#bd9a5c;--paper:#fbf8f0;--cream:#f0ecdf;--ink:#28382e;--muted:#758075;--line:#e4ddcd;--white:#fffefa;--danger:#a84646;--shadow:0 18px 55px #18352812}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}button,input,textarea,select{font:inherit}button{cursor:pointer}.page{max-width:1180px;width:calc(100% - 32px);margin:26px auto 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#315b43,#132a20);border:1px solid #d5bd82;display:grid;place-items:center;color:#f0d9a8;font-size:23px}.brand h1{font-size:20px;margin:0;color:var(--green)}.brand p{margin:0;color:var(--muted);font-size:11px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:12px;padding:10px 15px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn-primary{background:var(--green);color:white}.btn-soft{background:var(--white);border-color:var(--line);color:var(--green)}.btn-danger{background:#fff3f1;border-color:#efcfca;color:var(--danger)}.btn:disabled{opacity:.55;cursor:not-allowed}.panel{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}.auth{max-width:520px;margin:8vh auto}.auth h2{margin:0 0 7px;font-size:22px;color:var(--green)}.auth p{font-size:12px;color:var(--muted);margin:0 0 19px}.field{display:grid;gap:6px;margin:0 0 14px}.field label{font-size:12px;font-weight:800;color:#526250}.field input,.field textarea,.field select{width:100%;border:1px solid #ddd6c6;background:#fffefa;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none;font-size:13px}.field textarea{min-height:100px;resize:vertical;line-height:2}.field input:focus,.field textarea:focus,.field select:focus{border-color:#b89a64;box-shadow:0 0 0 3px #c5aa6c22}.hint{font-size:10px;color:#8a9185;line-height:1.9}.warning{padding:13px 15px;background:#f7f1df;border:1px solid #e8d8ae;border-radius:13px;color:#77633f;font-size:11px;line-height:2;margin:16px 0}.notice{font-size:12px;min-height:24px;color:var(--green);margin-top:12px}.notice.error{color:var(--danger)}.hidden{display:none!important}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.metric{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px}.metric b{display:block;color:var(--green);font-size:25px;line-height:1.3}.metric span{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;background:#e8e5d9;padding:7px;border-radius:15px;margin-bottom:18px}.tab{border:0;background:transparent;color:#667267;padding:10px 15px;border-radius:11px;font-size:12px;font-weight:800}.tab.active{background:#fffefa;color:var(--green);box-shadow:0 4px 12px #203b2810}.columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px}.section-title{font-size:18px;color:var(--green);margin:0 0 6px}.section-sub{font-size:11px;color:var(--muted);margin:0 0 18px}.list{display:grid;gap:9px}.list-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:11px;background:#fff}.thumb{width:54px;height:54px;flex:0 0 auto;border-radius:14px;overflow:hidden;background:#f0ebdc;display:grid;place-items:center;font-size:24px;color:#8a7046}.thumb img{width:100%;height:100%;object-fit:cover}.item-copy{min-width:0;flex:1}.item-copy b{display:block;font-size:13px;color:#324a39}.item-copy small{display:block;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.item-actions{display:flex;gap:5px;flex-wrap:wrap}.icon-btn{border:1px solid var(--line);background:#fffdf8;border-radius:9px;padding:6px 9px;color:#526250;font-size:10px;font-weight:800}.icon-btn.delete{color:var(--danger);border-color:#efd3ce}.form-box{background:#f9f7ef;border:1px solid #e9e1d1;border-radius:18px;padding:17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.form-grid .wide{grid-column:1/-1}.preview{width:94px;height:94px;border:1px dashed #c9b88f;border-radius:22px;background:#f2edde;display:grid;place-items:center;overflow:hidden;font-size:36px;color:#947746;margin:6px 0 12px}.preview img{width:100%;height:100%;object-fit:cover}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.photo-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px}.photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#eee}.photo-card div{padding:9px}.photo-card b{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo-card small{display:block;color:var(--muted);font-size:9px}.photo-card button{margin-top:7px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.muted{color:var(--muted)}.footer-note{text-align:center;color:#899184;font-size:10px;margin:24px 0 0}.inline-help{font-size:10px;color:#7a8378}
-@media(max-width:760px){.page{width:calc(100% - 20px);margin-top:14px}.top{align-items:flex-start}.brand h1{font-size:16px}.top-actions .btn{padding:8px 10px}.panel{padding:15px;border-radius:18px}.dashboard{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.form-grid,.two-col{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}.item-actions{flex-direction:column}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tab{padding:9px 5px;font-size:11px}}
+:root{--green:#18382a;--green2:#2e5841;--gold:#bd995b;--paper:#fffdf8;--bg:#f1eee5;--ink:#28392e;--muted:#758075;--line:#e4ddcd;--red:#a54343;--shadow:0 18px 50px #17332612}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.85}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.hidden{display:none!important}.layout{min-height:100vh;display:grid;grid-template-columns:255px minmax(0,1fr);direction:ltr}.sidebar{direction:rtl;background:linear-gradient(180deg,#193a2b,#10291f);color:#f7f0df;padding:24px 17px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:20}.side-brand{display:flex;align-items:center;gap:11px;padding:2px 6px 21px;border-bottom:1px solid #ffffff20}.brand-mark{width:45px;height:45px;border:1px solid #d5bd82;border-radius:15px;background:#ffffff0b;display:grid;place-items:center;color:#f0d7a1;font-size:22px}.side-brand b{display:block;font-size:14px}.side-brand small{display:block;color:#b9c9b8;font-size:9px}.side-caption{font-size:9px;letter-spacing:1px;color:#b5c5b4;margin:22px 9px 9px}.side-nav{display:grid;gap:6px}.nav-item{width:100%;display:flex;align-items:center;gap:11px;text-align:right;border:1px solid transparent;background:transparent;color:#dce4d8;border-radius:12px;padding:11px 12px;font-size:12px;font-weight:700;transition:.2s}.nav-item .ico{width:24px;height:24px;display:grid;place-items:center;font-size:17px;color:#e3c787}.nav-item:hover{background:#ffffff0a}.nav-item.active{background:linear-gradient(110deg,#ddc58c26,#ffffff08);border-color:#d6bd8059;color:#fff4d8}.side-spacer{flex:1}.side-hint{border:1px solid #d7c58c3d;background:#ffffff08;border-radius:14px;padding:13px;font-size:10px;color:#d6ddce;line-height:2}.side-hint b{display:block;color:#f2d89e;margin-bottom:3px}.side-bottom{margin-top:13px;display:grid;gap:7px}.side-bottom a,.side-bottom button{width:100%;justify-content:center}.main{direction:rtl;min-width:0;padding:24px clamp(14px,3vw,34px) 48px;max-width:1450px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}.top-title{display:flex;align-items:center;gap:10px}.top-title .mobile-brand{display:none}.top-title h1{font-size:20px;margin:0;color:var(--green)}.top-title p{font-size:11px;color:var(--muted);margin:2px 0 0}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.save-indicator{font-size:10px;color:#6b816e;background:#e6efe4;border:1px solid #d2e0d0;border-radius:30px;padding:6px 11px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:11px;padding:10px 15px;font-size:11px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--green2);color:white;box-shadow:0 7px 18px #204a3224}.btn-soft{background:#fffdf8;border-color:var(--line);color:#425849}.btn-gold{background:#f5ebd2;border-color:#e5d3a7;color:#765a30}.btn-danger{background:#fff2f0;border-color:#ebd0ca;color:var(--red)}.btn:disabled{opacity:.55;cursor:not-allowed}.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px}.view{display:none;animation:rise .35s ease}.view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.view-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.view-head h2{font-size:19px;color:var(--green);margin:0}.view-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0 22px}.metric{background:linear-gradient(150deg,#fffefa,#f8f5ed);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:96px}.metric .symbol{width:29px;height:29px;border-radius:10px;background:#e8eee4;color:var(--green2);display:grid;place-items:center;margin-bottom:8px;font-size:15px}.metric b{display:block;font-size:24px;line-height:1.25;color:var(--green)}.metric small{font-size:10px;color:var(--muted)}.welcome{position:relative;overflow:hidden;background:linear-gradient(115deg,#18382a,#355a43);color:#fff3dc;border-radius:20px;padding:25px 27px;display:flex;justify-content:space-between;align-items:center;gap:15px}.welcome:after{content:"✧";position:absolute;left:34px;top:-35px;font-size:150px;color:#f2d89e12}.welcome h2{font-size:23px;margin:0 0 5px;color:#fff0d2}.welcome p{max-width:600px;font-size:11px;line-height:2;color:#d8e0d3;margin:0}.welcome .btn{position:relative;z-index:2;white-space:nowrap}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}.quick-card{display:flex;align-items:flex-start;gap:12px;text-align:right;background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:17px;transition:.2s}.quick-card:hover{transform:translateY(-3px);border-color:#c8b17a;box-shadow:var(--shadow)}.quick-card .qico{width:38px;height:38px;flex:0 0 auto;border-radius:13px;background:#f3ecdb;color:#886c3f;display:grid;place-items:center;font-size:18px}.quick-card b{display:block;font-size:12px;color:#344d3a}.quick-card small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.guide{margin-top:18px;border:1px solid #e8dfcb;background:#faf7ed;border-radius:16px;padding:16px}.guide h3{margin:0 0 9px;font-size:12px;color:#6b5836}.guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.guide-step{display:flex;align-items:center;gap:9px;color:#667268;font-size:10px}.guide-step b{width:25px;height:25px;border-radius:50%;background:#e8dfc7;color:#7a6236;display:grid;place-items:center;flex:0 0 auto}.content-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.95fr);gap:16px;align-items:start}.subhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.subhead h3{font-size:14px;color:var(--green);margin:0}.subhead small{font-size:10px;color:var(--muted)}.helper{border-right:3px solid #c5a36a;background:#f8f3e7;padding:11px 13px;border-radius:0 11px 11px 0;font-size:10px;color:#70644e;line-height:2;margin-bottom:14px}.list{display:grid;gap:9px}.list-row{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);background:#fff;border-radius:14px;min-width:0}.thumb{width:55px;height:55px;flex:0 0 auto;overflow:hidden;border-radius:13px;background:#eee8d8;display:grid;place-items:center;color:#9b7e4f;font-size:23px}.thumb img{width:100%;height:100%;object-fit:cover}.row-copy{flex:1;min-width:0}.row-copy b{display:block;font-size:12px;color:#304735;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row-copy small{display:block;font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row-actions{display:flex;gap:4px;flex-wrap:wrap}.mini{border:1px solid var(--line);background:#fffdf8;color:#526250;border-radius:8px;padding:6px 8px;font-size:9px;font-weight:800}.mini.del{color:var(--red);border-color:#efd3ce}.mini:disabled{opacity:.3;cursor:not-allowed}.editor{background:#faf8f1;border:1px solid #e8e1d3;border-radius:17px;padding:16px}.editor h3{font-size:15px;color:var(--green);margin:0}.editor>p{font-size:10px;color:var(--muted);margin:3px 0 14px}.step-box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;margin:11px 0}.step-title{display:flex;align-items:center;gap:8px;font-size:11px;color:#6e5a36;font-weight:900;margin-bottom:10px}.step-title b{width:22px;height:22px;border-radius:7px;background:#f2ead8;display:grid;place-items:center}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 11px}.field{display:grid;gap:5px;margin-bottom:11px;min-width:0}.field.wide{grid-column:1/-1}.field label{font-size:10px;font-weight:800;color:#526250}.field input,.field textarea,.field select{width:100%;min-width:0;border:1px solid #ddd6c6;background:#fffefa;border-radius:10px;padding:10px 11px;color:var(--ink);outline:none;font-size:11px}.field textarea{min-height:85px;resize:vertical;line-height:2}.field input:focus,.field textarea:focus,.field select:focus{border-color:#b89a64;box-shadow:0 0 0 3px #c5aa6c22}.hint{font-size:9px;color:#858d82;line-height:1.9}.preview{width:100px;height:100px;border-radius:17px;border:1px dashed #cdbb92;background:#f3eee1;display:grid;place-items:center;overflow:hidden;color:#927748;font-size:30px;margin:5px 0 9px}.preview img{width:100%;height:100%;object-fit:cover}.form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}.notice{font-size:10px;min-height:20px;color:#4f7457;margin:8px 0 0}.notice.error{color:var(--red)}.photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.photo-card{overflow:hidden;background:white;border:1px solid var(--line);border-radius:14px}.photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}.photo-body{padding:9px}.photo-body b{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.photo-body small{display:block;font-size:9px;color:var(--muted);margin-top:2px}.photo-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.text-groups{display:grid;gap:12px}.text-group{border:1px solid var(--line);border-radius:15px;background:#fff;overflow:hidden}.text-group summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 15px;font-size:12px;font-weight:900;color:#38513d;background:#faf8f1}.text-group summary::-webkit-details-marker{display:none}.text-group summary .num{width:26px;height:26px;border-radius:9px;background:#e9efE5;color:#456a4d;display:grid;place-items:center}.text-group summary .desc{font-size:9px;font-weight:400;color:#849084;margin-right:auto}.text-group .group-inner{padding:15px}.repeat-editor{border:1px solid #e9e2d4;border-radius:12px;background:#fbfaf6;padding:12px;margin:10px 0}.repeat-editor h4{font-size:11px;color:#80683e;margin:0 0 8px}.fileline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fileline input{max-width:100%;font-size:10px}.save-row{position:sticky;bottom:10px;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#17382adf;color:white;border:1px solid #d6bd8055;border-radius:15px;padding:11px 14px;margin-top:15px;box-shadow:0 15px 40px #17332624;backdrop-filter:blur(12px)}.save-row small{font-size:10px;color:#e0e9dc}.backup-actions{display:flex;gap:9px;flex-wrap:wrap}.warning{padding:13px 15px;background:#f7f1df;border:1px solid #e8d8ae;border-radius:13px;color:#77633f;font-size:10px;line-height:2;margin:13px 0}.auth-wrap{max-width:500px;margin:8vh auto}.auth-wrap h2{font-size:21px;color:var(--green);margin:0 0 4px}.auth-wrap p{font-size:11px;color:var(--muted);margin:0 0 17px}.mobile-nav-toggle{display:none}.toast{position:fixed;left:22px;bottom:22px;z-index:100;background:#193b2b;color:white;border:1px solid #d4bd80;border-radius:12px;padding:12px 16px;font-size:11px;box-shadow:0 15px 40px #0002;opacity:0;transform:translateY(8px);pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:none}
+@media(max-width:1050px){.layout{grid-template-columns:220px minmax(0,1fr)}.content-grid{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.layout{display:block}.sidebar{position:sticky;top:0;width:100%;height:auto;padding:9px 12px 10px;display:block}.side-brand{padding:0 4px 8px;border:0}.brand-mark{width:37px;height:37px;border-radius:12px}.side-brand b{font-size:12px}.side-brand small{font-size:8px}.side-caption,.side-hint,.side-bottom{display:none}.side-nav{display:flex;overflow-x:auto;gap:5px;padding:4px 0 0;scrollbar-width:none}.side-nav::-webkit-scrollbar{display:none}.nav-item{width:auto;min-width:max-content;justify-content:center;padding:8px 11px;font-size:10px}.nav-item .ico{width:auto;height:auto;font-size:14px}.main{padding:15px 12px 38px}.topbar{margin-bottom:14px}.top-title h1{font-size:17px}.top-title p{font-size:9px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:12px;min-height:85px}.metric b{font-size:22px}.welcome{padding:18px;display:block}.welcome h2{font-size:19px}.welcome .btn{margin-top:12px}.quick-grid{grid-template-columns:1fr;gap:8px}.panel{padding:15px;border-radius:17px}.view-head{display:block}.view-head .btn{margin-top:10px}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-steps{grid-template-columns:1fr}.save-row{bottom:6px}.row-actions{flex-direction:column}.row-actions .mini{padding:5px 7px}.top-actions .save-indicator{display:none}.toast{left:10px;right:10px;bottom:12px;text-align:center}}
+@media(max-width:390px){.nav-item{padding:7px 9px}.nav-item .ico{display:none}.photo-grid{gap:8px}.top-actions .btn{padding:8px 10px}.panel{padding:12px}}
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <div class="brand"><div class="brand-mark">✦</div><div><h1>پنل مدیریت خانواده امینی</h1><p>مدیریت اعضا، پروفایل‌ها، گالری و نوشته‌های سایت</p></div></div>
-    <div class="top-actions"><a class="btn btn-soft" href="./index.html">مشاهده سایت ↗</a><button class="btn btn-soft hidden" id="logoutBtn" type="button">خروج از پنل</button></div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-brand"><div class="brand-mark">✦</div><div><b>مدیریت خانواده امینی</b><small>ویرایش و نگهداری وب‌سایت</small></div></div>
+  <div class="side-caption">بخش‌های پنل</div>
+  <nav class="side-nav" aria-label="منوی مدیریت">
+    <button class="nav-item active" type="button" data-view="dashboard"><span class="ico">⌂</span> پیشخوان</button>
+    <button class="nav-item" type="button" data-view="members"><span class="ico">♙</span> اعضای خانواده</button>
+    <button class="nav-item" type="button" data-view="photos"><span class="ico">▧</span> عکس‌ها و گالری</button>
+    <button class="nav-item" type="button" data-view="texts"><span class="ico">✎</span> نوشته‌های سایت</button>
+    <button class="nav-item" type="button" data-view="backup"><span class="ico">◫</span> پشتیبان و رمز</button>
+  </nav>
+  <div class="side-spacer"></div>
+  <div class="side-hint"><b>راهنمای ساده</b> هر بخش را از این منو باز کن، اطلاعات را ویرایش کن و دکمهٔ ذخیره را بزن. بعد از ذخیره، پیش‌نمایش سایت را ببین.</div>
+  <div class="side-bottom"><a class="btn btn-gold" href="./index.html" target="_blank" rel="noopener">مشاهدهٔ سایت ↗</a></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="top-title"><div class="mobile-brand brand-mark">✦</div><div><h1 id="pageTitle">پیشخوان مدیریت</h1><p id="pageDescription">همه‌چیز برای نگهداری خانهٔ دیجیتال خانواده در یک جا.</p></div></div>
+    <div class="top-actions"><span class="save-indicator">● ذخیره روی همین دستگاه</span><button class="btn btn-soft" id="previewSiteBtn" type="button">پیش‌نمایش سایت ↗</button><button class="btn btn-soft hidden" id="logoutBtn" type="button">خروج</button></div>
   </header>
 
-  <section class="panel auth" id="authPanel">
-    <h2 id="authTitle">ورود به پنل مدیریت</h2>
-    <p id="authDescription">برای ویرایش محتوای سایت، رمز مدیریت را وارد کن.</p>
+  <section class="panel auth-wrap" id="authPanel">
+    <h2 id="authTitle">ساخت رمز مدیریت</h2>
+    <p id="authDescription">برای اولین ورود، یک رمز شخصی بساز. این رمز فقط برای همین مرورگر و دستگاه است.</p>
     <form id="loginForm">
-      <div class="field"><label for="passwordInput">رمز مدیریت</label><input id="passwordInput" type="password" autocomplete="current-password" minlength="8" required placeholder="رمز ورود"></div>
-      <div class="field hidden" id="confirmField"><label for="confirmInput">تکرار رمز</label><input id="confirmInput" type="password" autocomplete="new-password" minlength="8" placeholder="رمز را دوباره وارد کن"></div>
-      <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%">ورود به مدیریت</button>
+      <div class="field"><label for="passwordInput">رمز مدیریت</label><input id="passwordInput" type="password" minlength="8" autocomplete="current-password" required placeholder="حداقل ۸ نویسه"></div>
+      <div class="field hidden" id="confirmField"><label for="confirmInput">تکرار رمز</label><input id="confirmInput" type="password" minlength="8" autocomplete="new-password" placeholder="رمز را دوباره بنویس"></div>
+      <button class="btn btn-primary" id="loginBtn" type="submit" style="width:100%">ساخت رمز و ورود</button>
     </form>
-    <div class="warning">این پنل در نسخه‌ی فعلی روی همین مرورگر و همین دستگاه ذخیره می‌کند. قفل رمز، قفل محلی است و جایگزین ورود امنِ سروری نیست. برای نمایش تغییرات روی گوشی دیگر و برای همه‌ی بازدیدکنندگان، باید بعداً فضای ذخیره‌سازی آنلاین جداگانه راه‌اندازی شود.</div>
+    <div class="warning">این نسخهٔ پنل، اطلاعات و عکس‌ها را در همین مرورگر نگه می‌دارد. برای انتقال خودکار تغییرات به همهٔ گوشی‌ها، بعداً باید ذخیره‌سازی آنلاین و ورود امن سروری اضافه شود.</div>
     <p class="notice" id="authStatus" role="status" aria-live="polite"></p>
   </section>
 
-  <main id="manager" class="hidden">
-    <div class="dashboard">
-      <div class="metric"><b id="memberCount">۰</b><span>اعضای خانواده</span></div>
-      <div class="metric"><b id="photoCount">۰</b><span>عکس‌های گالری</span></div>
-      <div class="metric"><b id="textCount">۰</b><span>بخش‌های قابل ویرایش</span></div>
-      <div class="metric"><b>✓</b><span>ذخیره‌سازی این دستگاه فعال است</span></div>
-    </div>
-    <nav class="tabs" aria-label="بخش‌های مدیریت">
-      <button class="tab active" data-tab="members" type="button">اعضای خانواده</button>
-      <button class="tab" data-tab="photos" type="button">گالری عکس</button>
-      <button class="tab" data-tab="texts" type="button">متن‌های سایت</button>
-      <button class="tab" data-tab="backup" type="button">پشتیبان‌گیری</button>
-    </nav>
+  <div id="manager" class="hidden">
+    <section class="view active" id="view-dashboard" data-view-panel="dashboard">
+      <div class="welcome"><div><h2>به پنل مدیریت خوش آمدی</h2><p>از اینجا می‌توانی افراد خانواده را معرفی کنی، عکس‌ها را مرتب کنی و نوشته‌های صفحه را تغییر بدهی. هر قسمت دکمهٔ مخصوص خودش را دارد.</p></div><button class="btn btn-gold" type="button" data-go="members">شروع ویرایش اعضا ←</button></div>
+      <div class="metrics">
+        <div class="metric"><div class="symbol">♙</div><b id="memberCount">۰</b><small>عضو ثبت‌شده</small></div>
+        <div class="metric"><div class="symbol">▧</div><b id="photoCount">۰</b><small>عکس در گالری</small></div>
+        <div class="metric"><div class="symbol">✎</div><b id="textCount">۰</b><small>بخش قابل ویرایش</small></div>
+        <div class="metric"><div class="symbol">✓</div><b id="storageState">فعال</b><small>فضای ذخیره‌سازی مرورگر</small></div>
+      </div>
+      <div class="quick-grid">
+        <button class="quick-card" type="button" data-go="members"><span class="qico">＋</span><span><b>افزودن عضو خانواده</b><small>نام، شغل، عکس پروفایل و معرفی تازه ثبت کن.</small></span></button>
+        <button class="quick-card" type="button" data-go="photos"><span class="qico">▧</span><span><b>افزودن عکس خانوادگی</b><small>عکس را انتخاب کن، عنوان بده و به گالری بفرست.</small></span></button>
+        <button class="quick-card" type="button" data-go="texts"><span class="qico">✎</span><span><b>ویرایش نوشته‌های سایت</b><small>عنوان‌ها، توضیحات و پیام‌های سایت را تغییر بده.</small></span></button>
+      </div>
+      <div class="guide"><h3>روش کار با پنل در سه قدم</h3><div class="guide-steps"><div class="guide-step"><b>۱</b> بخش موردنظرت را از منو انتخاب کن.</div><div class="guide-step"><b>۲</b> اطلاعات و عکس‌ها را وارد یا ویرایش کن.</div><div class="guide-step"><b>۳</b> ذخیره کن و از پیش‌نمایش نتیجه را ببین.</div></div></div>
+    </section>
 
-    <section class="panel admin-section" data-panel="members">
-      <div class="bar"><div><h2 class="section-title">مدیریت اعضای خانواده</h2><p class="section-sub">برای هر عضو، پروفایل مستقل با عکس، شغل، معرفی و داستان جداگانه بساز.</p></div><button class="btn btn-primary" type="button" id="newMemberBtn">＋ افزودن عضو جدید</button></div>
-      <div class="columns">
-        <div><h3 class="section-title" style="font-size:14px">فهرست اعضا</h3><div class="list" id="memberList"></div></div>
-        <div class="form-box">
-          <h3 class="section-title" id="memberFormTitle" style="font-size:15px">افزودن عضو خانواده</h3>
-          <p class="section-sub">اطلاعاتی که وارد می‌کنی در کارت و صفحه‌ی پروفایل عضو نمایش داده می‌شود.</p>
+    <section class="view" id="view-members" data-view-panel="members">
+      <div class="view-head"><div><h2>اعضای خانواده</h2><p>هر عضو یک کارت و یک صفحهٔ پروفایل جداگانه دارد؛ اطلاعات اعضا را اینجا کنترل کن.</p></div><button class="btn btn-primary" id="newMemberBtn" type="button">＋ افزودن عضو جدید</button></div>
+      <div class="helper">برای تغییر عضو، دکمهٔ «ویرایش» کنار نامش را بزن. برای حذف، دکمهٔ قرمز را انتخاب کن. ترتیب نمایش اعضا در سایت را هم با فلش‌های بالا و پایین مرتب کن.</div>
+      <div class="content-grid">
+        <section class="panel"><div class="subhead"><h3>فهرست اعضا</h3><small id="memberListCount">۰ عضو</small></div><div class="list" id="memberList"></div></section>
+        <section class="editor">
+          <h3 id="memberFormTitle">افزودن عضو تازه</h3><p>فرم را از بالا به پایین کامل کن. اطلاعات فقط بعد از زدن دکمهٔ ذخیره ثبت می‌شود.</p>
           <form id="memberForm">
-            <div class="field"><label for="memberName">نام عضو</label><input id="memberName" maxlength="70" required placeholder="نام و نام خانوادگی"></div>
-            <div class="form-grid">
-              <div class="field"><label for="memberTag">نسبت یا عنوان</label><input id="memberTag" maxlength="90" placeholder="مثلاً مادر خانواده"></div>
-              <div class="field"><label for="memberJob">شغل و محل زندگی</label><input id="memberJob" maxlength="120" placeholder="مثلاً آشپزی · آلمان"></div>
-              <div class="field wide"><label for="memberEmoji">نماد پروفایل در صورت نداشتن عکس</label><input id="memberEmoji" maxlength="8" value="✿" placeholder="🌹"></div>
-              <div class="field wide"><label for="memberAvatar">عکس پروفایل جداگانه</label><input id="memberAvatar" type="file" accept="image/*"><div class="preview" id="avatarPreview">✿</div><span class="hint">تصویر به اندازه‌ی مناسب فشرده می‌شود؛ حداکثر حجم فایل خام ۱۲ مگابایت.</span><button class="icon-btn" type="button" id="clearAvatarBtn">پاک کردن عکس پروفایل</button></div>
-              <div class="field wide"><label for="memberBio">معرفی کوتاه</label><textarea id="memberBio" maxlength="1000" placeholder="متن کوتاه روی کارت عضو"></textarea></div>
-              <div class="field wide"><label for="memberStoryTitle">عنوان داستان و مسیر</label><input id="memberStoryTitle" maxlength="100" placeholder="داستان و مسیر زندگی"></div>
-              <div class="field wide"><label for="memberStory">داستان و توضیحات</label><textarea id="memberStory" maxlength="2500"></textarea></div>
-              <div class="field wide"><label for="memberCraftTitle">عنوان شغل یا مهارت</label><input id="memberCraftTitle" maxlength="100" placeholder="هنر و مهارت"></div>
-              <div class="field wide"><label for="memberCraft">توضیح شغل یا مهارت</label><textarea id="memberCraft" maxlength="2500"></textarea></div>
-              <div class="field wide"><label for="memberNote">یادداشت تکمیلی (اختیاری)</label><textarea id="memberNote" maxlength="1000"></textarea></div>
+            <div class="step-box"><div class="step-title"><b>۱</b> اطلاعات اصلی عضو</div>
+              <div class="fields">
+                <div class="field"><label for="memberName">نام و نام خانوادگی</label><input id="memberName" maxlength="70" required placeholder="نام عضو"></div>
+                <div class="field"><label for="memberTag">نسبت یا عنوان</label><input id="memberTag" maxlength="90" placeholder="مثلاً عضو خانواده"></div>
+                <div class="field wide"><label for="memberJob">شغل و محل زندگی</label><input id="memberJob" maxlength="140" placeholder="مثلاً هنر آشپزی · افغانستان"></div>
+                <div class="field"><label for="memberRole">نوع نمایش کارت</label><select id="memberRole"><option value="member">عضو خانواده</option><option value="mother">مادر خانواده</option><option value="daughter">دختر خانواده</option></select></div>
+                <div class="field"><label for="memberEmoji">نماد جایگزین عکس</label><input id="memberEmoji" maxlength="8" value="✿" placeholder="✿"></div>
+              </div>
             </div>
-            <div class="top-actions"><button class="btn btn-primary" type="submit" id="saveMemberBtn">ذخیره عضو</button><button class="btn btn-soft" type="button" id="cancelMemberBtn">پاک‌کردن فرم</button></div>
+            <div class="step-box"><div class="step-title"><b>۲</b> عکس پروفایل مستقل</div>
+              <div class="field"><label for="memberAvatar">انتخاب عکس از گوشی یا رایانه</label><input id="memberAvatar" type="file" accept="image/*"></div>
+              <div class="preview" id="avatarPreview">✿</div>
+              <div class="form-actions"><button class="btn btn-soft" type="button" id="clearAvatarBtn">پاک کردن عکس انتخاب‌شده</button><span class="hint">تصویر به‌صورت خودکار فشرده می‌شود.</span></div>
+            </div>
+            <div class="step-box"><div class="step-title"><b>۳</b> معرفی و جزئیات پروفایل</div>
+              <div class="field"><label for="memberBio">معرفی کوتاه (روی کارت عضو)</label><textarea id="memberBio" maxlength="1200" placeholder="چند جمله درباره این عضو..."></textarea></div>
+              <div class="field"><label for="memberStoryTitle">عنوان داستان و مسیر</label><input id="memberStoryTitle" maxlength="120" placeholder="داستان و مسیر زندگی"></div>
+              <div class="field"><label for="memberStory">متن داستان و توضیحات</label><textarea id="memberStory" maxlength="2500"></textarea></div>
+              <div class="field"><label for="memberCraftTitle">عنوان شغل یا مهارت</label><input id="memberCraftTitle" maxlength="120" placeholder="هنر و مهارت"></div>
+              <div class="field"><label for="memberCraft">توضیح شغل یا مهارت</label><textarea id="memberCraft" maxlength="2500"></textarea></div>
+              <div class="field"><label for="memberNote">یادداشت تکمیلی (اختیاری)</label><textarea id="memberNote" maxlength="1200"></textarea></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="saveMemberBtn">ذخیره پروفایل عضو</button><button class="btn btn-soft" type="button" id="cancelMemberBtn">پاک‌کردن فرم</button></div>
             <p class="notice" id="memberStatus" role="status"></p>
           </form>
-        </div>
+        </section>
       </div>
     </section>
 
-    <section class="panel admin-section hidden" data-panel="photos">
-      <h2 class="section-title">مدیریت گالری خانوادگی</h2><p class="section-sub">عکس تازه اضافه کن، برایش عنوان و دسته انتخاب کن یا عکس‌های قبلی را حذف کن.</p>
-      <div class="columns">
-        <div><div class="photo-grid" id="photoList"></div></div>
-        <div class="form-box">
-          <h3 class="section-title" style="font-size:15px">افزودن عکس جدید</h3>
+    <section class="view" id="view-photos" data-view-panel="photos">
+      <div class="view-head"><div><h2>عکس‌ها و گالری</h2><p>هر عکسی که اینجا اضافه کنی در گالری صفحهٔ اصلی نمایش داده می‌شود.</p></div></div>
+      <div class="content-grid">
+        <section class="panel"><div class="subhead"><h3>عکس‌های فعلی گالری</h3><small id="photoListCount">۰ عکس</small></div><div class="photo-grid" id="photoList"></div></section>
+        <section class="editor"><h3 id="photoFormTitle">افزودن عکس به گالری</h3><p>عکس را انتخاب کن، عنوان و دسته‌بندی را مشخص کن و ذخیره بزن.</p>
           <form id="photoForm">
-            <div class="field"><label for="photoFile">انتخاب عکس</label><input id="photoFile" type="file" accept="image/*" required></div>
-            <div class="field"><label for="photoCaption">عنوان عکس</label><input id="photoCaption" maxlength="100" required placeholder="مثلاً دورهمی خانوادگی"></div>
-            <div class="field"><label for="photoCategory">دسته‌بندی</label><select id="photoCategory"><option value="family">خانواده</option><option value="heritage">میراث و بامیان</option><option value="mountain">کوهستان</option><option value="land">طبیعت</option><option value="craft">هنر و مهارت</option></select></div>
-            <div class="field"><label for="photoAlt">توضیح عکس برای دسترس‌پذیری</label><input id="photoAlt" maxlength="160" placeholder="توضیح کوتاه تصویر"></div>
-            <button class="btn btn-primary" type="submit">افزودن عکس به گالری</button>
-            <p class="hint">تصویرها فشرده و در حافظه‌ی همین مرورگر نگهداری می‌شوند.</p>
+            <div class="step-box"><div class="step-title"><b>۱</b> انتخاب فایل تصویر</div><div class="field"><label for="photoFile">عکس از گوشی یا رایانه</label><input id="photoFile" type="file" accept="image/*"></div><div class="hint" id="photoFileHint">برای عکس تازه، انتخاب فایل الزامی است. هنگام ویرایش می‌توانی عکس قبلی را نگه داری.</div></div>
+            <div class="step-box"><div class="step-title"><b>۲</b> مشخصات عکس</div>
+              <div class="field"><label for="photoCaption">عنوانی که زیر عکس نمایش داده می‌شود</label><input id="photoCaption" maxlength="100" required placeholder="مثلاً یک روز به‌یادماندنی"></div>
+              <div class="field"><label for="photoCategory">دسته‌بندی عکس</label><select id="photoCategory"><option value="family">خانواده</option><option value="heritage">میراث و بامیان</option><option value="mountain">کوهستان</option><option value="land">طبیعت</option><option value="craft">هنر و مهارت</option></select></div>
+              <div class="field"><label for="photoAlt">توضیح کوتاه تصویر</label><input id="photoAlt" maxlength="160" placeholder="برای توضیح بهتر عکس"></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="savePhotoBtn">افزودن به گالری</button><button class="btn btn-soft hidden" type="button" id="cancelPhotoBtn">لغو ویرایش</button></div>
             <p class="notice" id="photoStatus" role="status"></p>
           </form>
-        </div>
+        </section>
       </div>
     </section>
 
-    <section class="panel admin-section hidden" data-panel="texts">
-      <h2 class="section-title">ویرایش نوشته‌های سایت</h2><p class="section-sub">متن‌ها را تغییر بده و ذخیره کن؛ در بارگذاری بعدی صفحه‌ی اصلی هم همین نوشته‌ها نشان داده می‌شوند.</p>
+    <section class="view" id="view-texts" data-view-panel="texts">
+      <div class="view-head"><div><h2>نوشته‌های سایت</h2><p>هر قسمت را باز کن و متن همان بخش را تغییر بده. آخر صفحه دکمهٔ «ذخیره همه نوشته‌ها» را بزن.</p></div></div>
+      <div class="helper">راهنما: عنوان‌ها کوتاه و روشن باشند. متن معرفی را حدود ۲ تا ۴ جمله بنویس. برای رفتن به بخش بعد، روی عنوان بخش بزن تا باز شود.</div>
       <form id="textForm">
-        <div class="two-col">
-          <div class="field"><label for="txtHeroEyebrow">عبارت کوچک بالای صفحه اول</label><input id="txtHeroEyebrow" maxlength="100"></div>
-          <div class="field"><label for="txtHeroLine1">خط اول تیتر صفحه اول</label><input id="txtHeroLine1" maxlength="100"></div>
-          <div class="field"><label for="txtHeroLine2">خط دوم تیتر صفحه اول</label><input id="txtHeroLine2" maxlength="100"></div>
-          <div class="field"><label for="txtStoryEyebrow">عنوان کوچک بخش داستان</label><input id="txtStoryEyebrow" maxlength="100"></div>
-          <div class="field wide"><label for="txtHeroBody">متن معرفی صفحه اول</label><textarea id="txtHeroBody" maxlength="1600"></textarea></div>
-          <div class="field"><label for="txtStoryHeading">تیتر بخش داستان خانواده</label><input id="txtStoryHeading" maxlength="160"></div>
-          <div class="field"><label for="txtRootsHeading">تیتر بخش ریشه‌ها</label><input id="txtRootsHeading" maxlength="160"></div>
-          <div class="field wide"><label for="txtStoryBody">متن داستان خانواده</label><textarea id="txtStoryBody" maxlength="2200"></textarea></div>
-          <div class="field wide"><label for="txtRootsBody">متن بخش ریشه‌ها</label><textarea id="txtRootsBody" maxlength="2200"></textarea></div>
-          <div class="field"><label for="txtMembersHeading">تیتر اعضای خانواده</label><input id="txtMembersHeading" maxlength="160"></div>
-          <div class="field"><label for="txtArtsHeading">تیتر هنرها و مهارت‌ها</label><input id="txtArtsHeading" maxlength="160"></div>
-          <div class="field wide"><label for="txtMembersBody">توضیح بخش اعضای خانواده</label><textarea id="txtMembersBody" maxlength="1600"></textarea></div>
-          <div class="field wide"><label for="txtArtsBody">توضیح بخش هنرها</label><textarea id="txtArtsBody" maxlength="1600"></textarea></div>
-          <div class="field"><label for="txtGalleryHeading">تیتر گالری</label><input id="txtGalleryHeading" maxlength="160"></div>
-          <div class="field wide"><label for="txtGalleryBody">توضیح گالری</label><textarea id="txtGalleryBody" maxlength="1600"></textarea></div>
-          <div class="field wide"><label for="txtLetterQuote">متن پیام پایانی صفحه</label><textarea id="txtLetterQuote" maxlength="1600"></textarea></div>
-          <div class="field"><label for="txtLetterSign">امضای پیام پایانی</label><input id="txtLetterSign" maxlength="100"></div>
+        <div class="text-groups">
+          <details class="text-group" open><summary><span class="num">۱</span> صفحهٔ اول و تصویر گل <span class="desc">عنوان اصلی و پیام خوش‌آمد</span></summary><div class="group-inner">
+            <div class="fields">
+              <div class="field"><label for="txtHeroEyebrow">عبارت کوچک بالای عنوان</label><input id="txtHeroEyebrow" maxlength="100"></div>
+              <div class="field"><label for="txtHeroLine1">خط اول عنوان</label><input id="txtHeroLine1" maxlength="100"></div>
+              <div class="field"><label for="txtHeroLine2">خط دوم عنوان</label><input id="txtHeroLine2" maxlength="100"></div>
+              <div class="field wide"><label for="txtHeroBody">متن معرفی صفحهٔ اول</label><textarea id="txtHeroBody" maxlength="1800"></textarea></div>
+              <div class="field wide"><label for="heroImageFile">تغییر عکس اصلی گل یا عکس خانوادگی</label><input id="heroImageFile" type="file" accept="image/*"><div class="preview" id="heroImagePreview">🌹</div><div class="form-actions"><button class="btn btn-soft" type="button" id="clearHeroImageBtn">بازگشت به عکس پیش‌فرض گل</button></div><span class="hint">این تصویر بزرگ در صفحهٔ اول نمایش داده می‌شود؛ عکس افقی یا مربعی با کیفیت مناسب انتخاب کن.</span></div>
+            </div>
+          </div></details>
+          <details class="text-group"><summary><span class="num">۲</span> داستان و ریشه‌های خانواده <span class="desc">معرفی، بامیان و مسیر</span></summary><div class="group-inner">
+            <div class="fields">
+              <div class="field"><label for="txtStoryEyebrow">عنوان کوچک داستان</label><input id="txtStoryEyebrow" maxlength="100"></div>
+              <div class="field"><label for="txtStoryHeading">عنوان داستان</label><input id="txtStoryHeading" maxlength="160"></div>
+              <div class="field wide"><label for="txtStoryBody">متن داستان خانواده</label><textarea id="txtStoryBody" maxlength="2400"></textarea></div>
+              <div class="field"><label for="txtRootsHeading">عنوان بخش ریشه‌ها</label><input id="txtRootsHeading" maxlength="160"></div>
+              <div class="field"><label for="txtJourneyHeading">عنوان مسیر خانواده</label><input id="txtJourneyHeading" maxlength="160"></div>
+              <div class="field wide"><label for="txtRootsBody">متن بخش ریشه‌ها</label><textarea id="txtRootsBody" maxlength="2200"></textarea></div>
+              <div class="field wide"><label for="txtJourneyBody">متن مسیر و سرزمین‌ها</label><textarea id="txtJourneyBody" maxlength="2200"></textarea></div>
+            </div>
+          </div></details>
+          <details class="text-group"><summary><span class="num">۳</span> اعضا و هنرها <span class="desc">عنوان و توضیح دو بخش</span></summary><div class="group-inner">
+            <div class="fields">
+              <div class="field"><label for="txtMembersHeading">عنوان اعضای خانواده</label><input id="txtMembersHeading" maxlength="160"></div>
+              <div class="field"><label for="txtArtsHeading">عنوان هنرها و مهارت‌ها</label><input id="txtArtsHeading" maxlength="160"></div>
+              <div class="field wide"><label for="txtMembersBody">توضیح بخش اعضا</label><textarea id="txtMembersBody" maxlength="1800"></textarea></div>
+              <div class="field wide"><label for="txtArtsBody">توضیح بخش هنرها</label><textarea id="txtArtsBody" maxlength="1800"></textarea></div>
+            </div>
+            <div id="skillEditors"></div>
+          </div></details>
+          <details class="text-group"><summary><span class="num">۴</span> گالری و پرسش‌ها <span class="desc">معرفی گالری و پاسخ‌ها</span></summary><div class="group-inner">
+            <div class="fields">
+              <div class="field"><label for="txtGalleryHeading">عنوان گالری</label><input id="txtGalleryHeading" maxlength="160"></div>
+              <div class="field"><label for="txtFaqHeading">عنوان بخش پرسش‌ها</label><input id="txtFaqHeading" maxlength="160"></div>
+              <div class="field wide"><label for="txtGalleryBody">توضیح گالری</label><textarea id="txtGalleryBody" maxlength="1600"></textarea></div>
+              <div class="field wide"><label for="txtFaqBody">توضیح بخش پرسش‌ها</label><textarea id="txtFaqBody" maxlength="1600"></textarea></div>
+            </div>
+            <div id="faqEditors"></div>
+          </div></details>
+          <details class="text-group"><summary><span class="num">۵</span> ارزش‌ها و پیام پایانی <span class="desc">نوشته‌های پایانی صفحه</span></summary><div class="group-inner">
+            <div class="fields">
+              <div class="field"><label for="txtValuesHeading">عنوان ارزش‌های خانواده</label><input id="txtValuesHeading" maxlength="160"></div>
+              <div class="field"><label for="txtLetterHeading">عنوان پیام پایانی</label><input id="txtLetterHeading" maxlength="160"></div>
+              <div class="field wide"><label for="txtValuesBody">توضیح ارزش‌های خانواده</label><textarea id="txtValuesBody" maxlength="1600"></textarea></div>
+              <div class="field wide"><label for="txtLetterBody">متن معرفی پیام پایانی</label><textarea id="txtLetterBody" maxlength="1800"></textarea></div>
+            </div>
+            <div id="letterEditors"></div>
+          </div></details>
         </div>
-        <button class="btn btn-primary" type="submit">ذخیره همه نوشته‌ها</button><p class="notice" id="textStatus" role="status"></p>
+        <div class="save-row"><small>بعد از ذخیره، روی «پیش‌نمایش سایت» بزن تا نوشته‌های جدید را ببینی.</small><button class="btn btn-gold" type="submit" id="saveTextsBtn">ذخیره همه نوشته‌ها</button></div>
+        <p class="notice" id="textStatus" role="status"></p>
       </form>
     </section>
 
-    <section class="panel admin-section hidden" data-panel="backup">
-      <h2 class="section-title">پشتیبان‌گیری و تنظیمات ورود</h2><p class="section-sub">از همه‌ی اعضا، متن‌ها و عکس‌ها یک فایل پشتیبان بگیر تا در همین مرورگر یا مرورگر دیگری بازیابی کنی.</p>
-      <div class="warning">فایل پشتیبان می‌تواند شامل عکس‌های خانوادگی باشد؛ آن را فقط با افراد مورداعتماد به اشتراک بگذار.</div>
-      <div class="top-actions"><button class="btn btn-primary" id="exportBtn" type="button">دریافت نسخه پشتیبان</button><label class="btn btn-soft" for="importFile">بازیابی نسخه پشتیبان</label><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
-      <p class="notice" id="backupStatus" role="status"></p>
-      <hr style="border:0;border-top:1px solid var(--line);margin:25px 0">
-      <h3 class="section-title" style="font-size:15px">تغییر رمز همین دستگاه</h3>
-      <form id="passwordForm" style="max-width:460px">
-        <div class="field"><label for="oldPassword">رمز فعلی</label><input id="oldPassword" type="password" autocomplete="current-password" required></div>
-        <div class="field"><label for="newPassword">رمز جدید (حداقل ۸ نویسه)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
-        <div class="field"><label for="newPasswordConfirm">تکرار رمز جدید</label><input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></div>
-        <button class="btn btn-primary" type="submit">تغییر رمز ورود</button><p class="notice" id="passwordStatus" role="status"></p>
-      </form>
+    <section class="view" id="view-backup" data-view-panel="backup">
+      <div class="view-head"><div><h2>پشتیبان‌گیری و رمز ورود</h2><p>برای اینکه عکس‌ها و نوشته‌هایت از بین نروند، هر چند وقت یک بار پشتیبان بگیر.</p></div></div>
+      <div class="panel">
+        <h3 style="margin:0;color:var(--green);font-size:14px">نسخهٔ پشتیبان کامل</h3><p class="hint">این فایل شامل اعضا، مشخصات پروفایل، عکس‌های گالری، عکس صفحهٔ اول و متن‌های سایت است.</p>
+        <div class="warning">فایل پشتیبان ممکن است عکس‌های شخصی خانواده را داشته باشد؛ آن را فقط در جای امن نگهداری کن.</div>
+        <div class="backup-actions"><button class="btn btn-primary" id="exportBtn" type="button">↓ دریافت نسخهٔ پشتیبان</button><label class="btn btn-soft" for="importFile">↑ بازیابی از فایل پشتیبان</label><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
+        <p class="notice" id="backupStatus" role="status"></p>
+      </div>
+      <div class="panel" style="margin-top:15px;max-width:620px">
+        <h3 style="margin:0;color:var(--green);font-size:14px">تغییر رمز همین دستگاه</h3><p class="hint">برای تغییر رمز ورود فعلی، هر سه خانه را کامل کن.</p>
+        <form id="passwordForm">
+          <div class="field"><label for="oldPassword">رمز فعلی</label><input id="oldPassword" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label for="newPassword">رمز جدید (حداقل ۸ نویسه)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+          <div class="field"><label for="newPasswordConfirm">تکرار رمز جدید</label><input id="newPasswordConfirm" type="password" autocomplete="new-password" minlength="8" required></div>
+          <button class="btn btn-primary" type="submit">ذخیره رمز جدید</button><p class="notice" id="passwordStatus" role="status"></p>
+        </form>
+      </div>
+      <div class="warning">یادآوری مهم: رمز فعلی فقط دسترسی به پنل را در همین مرورگر کنترل می‌کند. چون سایت روی فضای ایستا قرار دارد، رمز سروری و ذخیرهٔ ابری هنوز فعال نیست. نسخهٔ پشتیبان کمک می‌کند داده‌ها را دستی به دستگاه دیگر منتقل کنی.</div>
     </section>
-  </main>
-  <p class="footer-note">خانواده امینی · پنل مدیریت محتوا</p>
+  </div>
+</main>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./assets/family-cms.js"></script>
 <script>
 (function(){
 'use strict';
-const $=function(id){return document.getElementById(id)};
+const $=id=>document.getElementById(id);
 const cms=window.AminiFamilyCMS;
-let state=null,editingId=null,pendingAvatar='',removeAvatar=false,authMode='login';
-const textIds={heroEyebrow:'txtHeroEyebrow',heroLine1:'txtHeroLine1',heroLine2:'txtHeroLine2',heroBody:'txtHeroBody',storyEyebrow:'txtStoryEyebrow',storyHeading:'txtStoryHeading',storyBody:'txtStoryBody',rootsHeading:'txtRootsHeading',rootsBody:'txtRootsBody',membersHeading:'txtMembersHeading',membersBody:'txtMembersBody',artsHeading:'txtArtsHeading',artsBody:'txtArtsBody',galleryHeading:'txtGalleryHeading',galleryBody:'txtGalleryBody',letterQuote:'txtLetterQuote',letterSign:'txtLetterSign'};
-function status(id,message,error){const node=$(id);if(!node)return;node.textContent=message||'';node.classList.toggle('error',!!error)}
-function clone(value){return JSON.parse(JSON.stringify(value))}
-function escapeText(value){return String(value||'')}
+let state=null,editingId=null,pendingAvatar='',removeAvatar=false,editingPhotoId=null,pendingPhotoImage='',pendingHeroImage='',removeHeroImage=false,authMode='setup',textDirty=false;
+const textIds={heroEyebrow:'txtHeroEyebrow',heroLine1:'txtHeroLine1',heroLine2:'txtHeroLine2',heroBody:'txtHeroBody',storyEyebrow:'txtStoryEyebrow',storyHeading:'txtStoryHeading',storyBody:'txtStoryBody',rootsHeading:'txtRootsHeading',rootsBody:'txtRootsBody',journeyHeading:'txtJourneyHeading',journeyBody:'txtJourneyBody',membersHeading:'txtMembersHeading',membersBody:'txtMembersBody',artsHeading:'txtArtsHeading',artsBody:'txtArtsBody',galleryHeading:'txtGalleryHeading',galleryBody:'txtGalleryBody',faqHeading:'txtFaqHeading',faqBody:'txtFaqBody',valuesHeading:'txtValuesHeading',valuesBody:'txtValuesBody',letterHeading:'txtLetterHeading',letterBody:'txtLetterBody',letterQuote:'',letterSign:''};
+const viewNames={dashboard:['پیشخوان مدیریت','خلاصه وضعیت و دسترسی سریع به ویرایش‌های سایت.'],members:['اعضای خانواده','افزودن یا ویرایش پروفایل مستقل اعضای خانواده.'],photos:['عکس‌ها و گالری','مدیریت عکس‌هایی که در سایت نمایش داده می‌شوند.'],texts:['نوشته‌های سایت','ویرایش متن صفحهٔ اول و بخش‌های گوناگون سایت.'],backup:['پشتیبان و رمز','نگهداری نسخهٔ پشتیبان و تغییر رمز مدیریت.']};
 function setHidden(node,hidden){if(node)node.classList.toggle('hidden',!!hidden)}
-function toFa(value){return new Intl.NumberFormat('fa-IR').format(Number(value)||0)}
+function say(id,message,error){const node=$(id);if(!node)return;node.textContent=message||'';node.classList.toggle('error',!!error)}
+function toast(message){const node=$('toast');if(!node)return;node.textContent=message;node.classList.add('show');window.clearTimeout(toast.timer);toast.timer=window.setTimeout(()=>node.classList.remove('show'),2800)}
+function fa(value){return new Intl.NumberFormat('fa-IR').format(Number(value)||0)}
+function slug(value){return cms.slug(value)}
+function setPreview(node,src,fallback){node.replaceChildren();if(src){const img=document.createElement('img');img.src=src;img.alt='پیش‌نمایش';node.append(img)}else node.textContent=fallback||'✿'}
 async function loadSeed(){
-  const response=await fetch('./index.html?cms-seed='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('خواندن اطلاعات اولیه‌ی سایت ممکن نشد.');
-  const html=await response.text();
-  const doc=new DOMParser().parseFromString(html,'text/html');
-  return cms.extractDefaults(doc);
+ const response=await fetch('./index.html?manager-seed='+Date.now(),{cache:'no-store'});
+ if(!response.ok)throw new Error('خواندن اطلاعات اولیهٔ سایت ممکن نشد.');
+ const html=await response.text();
+ return cms.extractDefaults(new DOMParser().parseFromString(html,'text/html'));
 }
 function showAuth(mode){
-  authMode=mode;
-  $('authTitle').textContent=mode==='setup'?'ساخت رمز مدیریت':'ورود به پنل مدیریت';
-  $('authDescription').textContent=mode==='setup'?'برای بار اول یک رمز شخصی بساز؛ این رمز در همین مرورگر نگهداری می‌شود.':'رمز مدیریت را وارد کن تا بتوانی محتوای سایت را ویرایش کنی.';
-  $('loginBtn').textContent=mode==='setup'?'ساخت رمز و ورود':'ورود به مدیریت';
-  setHidden($('confirmField'),mode!=='setup');
-  $('passwordInput').value='';$('confirmInput').value='';
-  status('authStatus','');
+ authMode=mode;
+ $('authTitle').textContent=mode==='setup'?'ساخت رمز مدیریت':'ورود به پنل مدیریت';
+ $('authDescription').textContent=mode==='setup'?'برای بار اول یک رمز بساز. این رمز فقط برای همین مرورگر و دستگاه نگهداری می‌شود.':'رمز مدیریت را وارد کن تا بتوانی محتوای سایت را ویرایش کنی.';
+ $('loginBtn').textContent=mode==='setup'?'ساخت رمز و ورود':'ورود به پنل';
+ setHidden($('confirmField'),mode!=='setup');
+ $('passwordInput').value='';$('confirmInput').value='';say('authStatus','');
 }
 function openManager(){
-  setHidden($('authPanel'),true);setHidden($('manager'),false);setHidden($('logoutBtn'),false);
-  renderAll();
+ setHidden($('authPanel'),true);setHidden($('manager'),false);setHidden($('logoutBtn'),false);
+ renderAll();activateView('dashboard');
 }
 function logout(){
-  sessionStorage.removeItem('amini-family-admin-unlocked');
-  setHidden($('manager'),true);setHidden($('logoutBtn'),true);setHidden($('authPanel'),false);
-  $('passwordInput').value='';showAuth('login');
+ sessionStorage.removeItem('amini-family-admin-unlocked');
+ setHidden($('manager'),true);setHidden($('logoutBtn'),true);setHidden($('authPanel'),false);
+ $('passwordInput').value='';showAuth('login');
 }
-function activateTab(name){
-  document.querySelectorAll('.tab').forEach(function(button){button.classList.toggle('active',button.dataset.tab===name)});
-  document.querySelectorAll('.admin-section').forEach(function(section){section.classList.toggle('hidden',section.dataset.panel!==name)});
+function activateView(name){
+ if(!viewNames[name])return;
+ document.querySelectorAll('.nav-item').forEach(button=>button.classList.toggle('active',button.dataset.view===name));
+ document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.dataset.viewPanel===name));
+ $('pageTitle').textContent=viewNames[name][0];$('pageDescription').textContent=viewNames[name][1];
+ if(name==='members')renderMembers();
+ if(name==='photos')renderPhotos();
 }
 function renderMetrics(){
-  $('memberCount').textContent=toFa(state.members.length);
-  $('photoCount').textContent=toFa(state.photos.length);
-  $('textCount').textContent=toFa(Object.keys(state.texts||{}).length);
+ $('memberCount').textContent=fa(state.members.length);$('photoCount').textContent=fa(state.photos.length);
+ $('textCount').textContent=fa(Object.keys(state.texts||{}).length);
+ $('memberListCount').textContent=fa(state.members.length)+' عضو';$('photoListCount').textContent=fa(state.photos.length)+' عکس';
 }
 function renderMembers(){
-  const list=$('memberList');list.replaceChildren();
-  if(!state.members.length){const p=document.createElement('p');p.className='muted';p.textContent='هنوز عضوی ثبت نشده است.';list.append(p)}
-  state.members.forEach(function(member){
-    const row=document.createElement('div');row.className='list-item';
-    const thumb=document.createElement('div');thumb.className='thumb';
-    if(member.avatarImage){const img=document.createElement('img');img.src=member.avatarImage;img.alt='';thumb.append(img)}else thumb.textContent=member.emoji||'✿';
-    const copy=document.createElement('div');copy.className='item-copy';
-    const name=document.createElement('b');name.textContent=member.name;
-    const sub=document.createElement('small');sub.textContent=(member.tag||'عضو خانواده')+(member.job?' · '+member.job:'');
-    copy.append(name,sub);
-    const actions=document.createElement('div');actions.className='item-actions';
-    const edit=document.createElement('button');edit.type='button';edit.className='icon-btn';edit.dataset.action='edit';edit.dataset.id=member.id;edit.textContent='ویرایش';
-    const remove=document.createElement('button');remove.type='button';remove.className='icon-btn delete';remove.dataset.action='delete';remove.dataset.id=member.id;remove.textContent='حذف';
-    actions.append(edit,remove);row.append(thumb,copy,actions);list.append(row);
-  });
+ const list=$('memberList');list.replaceChildren();
+ if(!state.members.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='هنوز عضوی اضافه نشده است. دکمهٔ «افزودن عضو جدید» را بزن.';list.append(empty)}
+ state.members.forEach((member,index)=>{
+  const row=document.createElement('div');row.className='list-row';
+  const thumb=document.createElement('div');thumb.className='thumb';
+  if(member.avatarImage){const img=document.createElement('img');img.src=member.avatarImage;img.alt='';thumb.append(img)}else thumb.textContent=member.emoji||'✿';
+  const copy=document.createElement('div');copy.className='row-copy';
+  const name=document.createElement('b');name.textContent=member.name||'بدون نام';
+  const meta=document.createElement('small');meta.textContent=(member.tag||'عضو خانواده')+(member.job?' · '+member.job:'');
+  copy.append(name,meta);
+  const actions=document.createElement('div');actions.className='row-actions';
+  const up=document.createElement('button');up.type='button';up.className='mini';up.dataset.move='up';up.dataset.id=member.id;up.textContent='↑';up.title='نمایش بالاتر';up.disabled=index===0;
+  const down=document.createElement('button');down.type='button';down.className='mini';down.dataset.move='down';down.dataset.id=member.id;down.textContent='↓';down.title='نمایش پایین‌تر';down.disabled=index===state.members.length-1;
+  const edit=document.createElement('button');edit.type='button';edit.className='mini';edit.dataset.action='edit';edit.dataset.id=member.id;edit.textContent='ویرایش';
+  const del=document.createElement('button');del.type='button';del.className='mini del';del.dataset.action='delete';del.dataset.id=member.id;del.textContent='حذف';
+  actions.append(up,down,edit,del);row.append(thumb,copy,actions);list.append(row);
+ });
+ renderMetrics();
 }
 function renderPhotos(){
-  const list=$('photoList');list.replaceChildren();
-  if(!state.photos.length){const p=document.createElement('p');p.className='muted';p.textContent='هنوز تصویری در گالری ثبت نشده است.';list.append(p)}
-  state.photos.forEach(function(photo){
-    const card=document.createElement('article');card.className='photo-card';
-    const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt||photo.caption;img.loading='lazy';
-    const body=document.createElement('div');const title=document.createElement('b');title.textContent=photo.caption;
-    const category=document.createElement('small');category.textContent=photo.category||'خانواده';
-    const actions=document.createElement('div');actions.className='item-actions';
-    const edit=document.createElement('button');edit.type='button';edit.className='icon-btn';edit.dataset.photoEdit=photo.id;edit.textContent='ویرایش عنوان';
-    const remove=document.createElement('button');remove.type='button';remove.className='icon-btn delete';remove.dataset.photoDelete=photo.id;remove.textContent='حذف عکس';
-    actions.append(edit,remove);body.append(title,category,actions);card.append(img,body);list.append(card);
+ const list=$('photoList');list.replaceChildren();
+ if(!state.photos.length){const empty=document.createElement('p');empty.className='hint';empty.textContent='هنوز عکسی در گالری نیست. از فرم کناری عکس اضافه کن.';list.append(empty)}
+ state.photos.forEach(photo=>{
+  const card=document.createElement('article');card.className='photo-card';
+  const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt||photo.caption;img.loading='lazy';
+  const body=document.createElement('div');body.className='photo-body';
+  const title=document.createElement('b');title.textContent=photo.caption||'بدون عنوان';
+  const category=document.createElement('small');category.textContent=({family:'خانواده',heritage:'میراث و بامیان',mountain:'کوهستان',land:'طبیعت',craft:'هنر و مهارت'})[photo.category]||photo.category||'خانواده';
+  const actions=document.createElement('div');actions.className='photo-actions';
+  const edit=document.createElement('button');edit.type='button';edit.className='mini';edit.dataset.photoEdit=photo.id;edit.textContent='ویرایش';
+  const remove=document.createElement('button');remove.type='button';remove.className='mini del';remove.dataset.photoDelete=photo.id;remove.textContent='حذف';
+  actions.append(edit,remove);body.append(title,category,actions);card.append(img,body);list.append(card);
+ });
+ renderMetrics();
+}
+function renderTextRepeaters(){
+ const skills=$('skillEditors');skills.replaceChildren();
+ (state.texts.skills||[]).forEach((item,index)=>{
+  const box=document.createElement('div');box.className='repeat-editor';
+  const heading=document.createElement('h4');heading.textContent='هنر شمارهٔ '+fa(index+1);
+  const fields=document.createElement('div');fields.className='fields';
+  [['برچسب کوچک','tag'],['عنوان هنر','heading'],['توضیح هنر','body']].forEach(([label,key])=>{
+    const wrap=document.createElement('div');wrap.className='field'+(key==='body'?' wide':'');
+    const lab=document.createElement('label');lab.textContent=label;
+    const input=key==='body'?document.createElement('textarea'):document.createElement('input');
+    input.id='skill-'+index+'-'+key;input.maxLength=key==='body'?500:120;input.value=item[key]||'';
+    wrap.append(lab,input);fields.append(wrap);
   });
+  box.append(heading,fields);skills.append(box);
+ });
+ const faq=$('faqEditors');faq.replaceChildren();
+ (state.texts.faqs||[]).forEach((item,index)=>{
+  const box=document.createElement('div');box.className='repeat-editor';
+  const heading=document.createElement('h4');heading.textContent='پرسش شمارهٔ '+fa(index+1);
+  const q=document.createElement('div');q.className='field';const ql=document.createElement('label');ql.textContent='سؤال';const qi=document.createElement('input');qi.id='faq-'+index+'-q';qi.maxLength=180;qi.value=item.question||'';q.append(ql,qi);
+  const a=document.createElement('div');a.className='field';const al=document.createElement('label');al.textContent='پاسخ';const ai=document.createElement('textarea');ai.id='faq-'+index+'-a';ai.maxLength=1200;ai.value=item.answer||'';a.append(al,ai);
+  box.append(heading,q,a);faq.append(box);
+ });
+ const letters=$('letterEditors');letters.replaceChildren();
+ (state.texts.letters||[]).forEach((item,index)=>{
+  const box=document.createElement('div');box.className='repeat-editor';
+  const heading=document.createElement('h4');heading.textContent='پیام شمارهٔ '+fa(index+1);
+  const fields=document.createElement('div');fields.className='fields';
+  [['عبارت کوچک','kicker'],['نام یا عنوان','heading'],['متن پیام','body'],['امضا','sign']].forEach(([label,key])=>{
+    const wrap=document.createElement('div');wrap.className='field'+(key==='body'?' wide':'');
+    const lab=document.createElement('label');lab.textContent=label;
+    const input=key==='body'?document.createElement('textarea'):document.createElement('input');
+    input.id='letter-'+index+'-'+key;input.maxLength=key==='body'?1800:140;input.value=item[key]||'';
+    wrap.append(lab,input);fields.append(wrap);
+  });
+  box.append(heading,fields);letters.append(box);
+ });
 }
 function fillTextForm(){
-  Object.keys(textIds).forEach(function(key){$(textIds[key]).value=escapeText(state.texts && state.texts[key])});
+ Object.keys(textIds).forEach(key=>{if(textIds[key])$(textIds[key]).value=(state.texts&&state.texts[key])||''});
+ (state.texts.faqs||[]);renderTextRepeaters();
+ pendingHeroImage=state.heroImage||'';removeHeroImage=false;
+ setPreview($('heroImagePreview'),pendingHeroImage,'🌹');
 }
 function renderAll(){renderMetrics();renderMembers();renderPhotos();fillTextForm()}
 function resetMemberForm(){
-  editingId=null;pendingAvatar='';removeAvatar=false;
-  $('memberForm').reset();$('memberEmoji').value='✿';
-  $('memberFormTitle').textContent='افزودن عضو خانواده';$('saveMemberBtn').textContent='ذخیره عضو';
-  $('avatarPreview').textContent='✿';
-  $('memberAvatar').value='';
+ editingId=null;pendingAvatar='';removeAvatar=false;$('memberForm').reset();$('memberEmoji').value='✿';$('memberRole').value='member';
+ $('memberFormTitle').textContent='افزودن عضو تازه';$('saveMemberBtn').textContent='ذخیره پروفایل عضو';$('memberAvatar').value='';
+ setPreview($('avatarPreview'),'','✿');say('memberStatus','');
 }
 function editMember(id){
-  const member=state.members.find(function(item){return item.id===id});if(!member)return;
-  editingId=id;pendingAvatar=member.avatarImage||'';removeAvatar=false;
-  $('memberName').value=member.name||'';$('memberTag').value=member.tag||'';
-  $('memberJob').value=member.job||'';$('memberEmoji').value=member.emoji||'✿';
-  $('memberBio').value=member.bio||'';$('memberStoryTitle').value=member.storyTitle||'';
-  $('memberStory').value=member.story||'';$('memberCraftTitle').value=member.craftTitle||'';
-  $('memberCraft').value=member.craft||'';$('memberNote').value=member.note||'';
-  $('memberFormTitle').textContent='ویرایش پروفایل '+member.name;$('saveMemberBtn').textContent='ذخیره تغییرات';
-  $('memberAvatar').value='';
-  const preview=$('avatarPreview');preview.replaceChildren();
-  if(pendingAvatar){const img=document.createElement('img');img.src=pendingAvatar;preview.append(img)}else preview.textContent=member.emoji||'✿';
-  $('memberFormTitle').scrollIntoView({behavior:'smooth',block:'center'});
+ const member=state.members.find(item=>item.id===id);if(!member)return;
+ editingId=id;pendingAvatar=member.avatarImage||'';removeAvatar=false;
+ $('memberName').value=member.name||'';$('memberTag').value=member.tag||'';$('memberJob').value=member.job||'';
+ $('memberRole').value=member.role||'member';$('memberEmoji').value=member.emoji||'✿';$('memberBio').value=member.bio||'';
+ $('memberStoryTitle').value=member.storyTitle||'';$('memberStory').value=member.story||'';
+ $('memberCraftTitle').value=member.craftTitle||'';$('memberCraft').value=member.craft||'';$('memberNote').value=member.note||'';
+ $('memberFormTitle').textContent='ویرایش پروفایل «'+member.name+'»';$('saveMemberBtn').textContent='ذخیره تغییرات پروفایل';$('memberAvatar').value='';
+ setPreview($('avatarPreview'),pendingAvatar,member.emoji||'✿');
+ $('memberFormTitle').scrollIntoView({behavior:'smooth',block:'center'});
 }
-async function persist(message,target){
-  await cms.saveContent(state);
-  renderMetrics();
-  status(target||'memberStatus',message||'تغییرات ذخیره شد.');
+async function saveState(message,id){
+ await cms.saveContent(state);
+ renderMetrics();if(id)say(id,message);toast(message||'تغییرات ذخیره شد.');
 }
-async function start(){
-  if(!cms){status('authStatus','ماژول مدیریت بارگذاری نشد؛ صفحه را تازه‌سازی کن.',true);return}
-  try{
-    const saved=await cms.loadContent();
-    state=saved||await loadSeed();
-    renderAll();
-    const has=await cms.hasPassword();
-    if(sessionStorage.getItem('amini-family-admin-unlocked')==='yes')openManager();
-    else showAuth(has?'login':'setup');
-  }catch(error){status('authStatus',error.message||'راه‌اندازی پنل ناموفق بود.',true)}
-}
-$('loginForm').addEventListener('submit',async function(event){
-  event.preventDefault();
-  const password=$('passwordInput').value;
-  try{
-    if(authMode==='setup'){
-      if(password.length<8){status('authStatus','رمز باید دست‌کم ۸ نویسه باشد.',true);return}
-      if(password!==$('confirmInput').value){status('authStatus','دو رمز یکسان نیستند.',true);return}
-      await cms.setPassword(password);
-    }else{
-      const valid=await cms.verifyPassword(password);
-      if(!valid){status('authStatus','رمز واردشده درست نیست.',true);return}
-    }
-    sessionStorage.setItem('amini-family-admin-unlocked','yes');openManager();
-  }catch(error){status('authStatus',error.message||'ورود انجام نشد.',true)}
+function goTo(view){activateView(view);window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>goTo(button.dataset.view)));
+document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>goTo(button.dataset.go)));
+$('previewSiteBtn').addEventListener('click',()=>{
+ if(textDirty){say('textStatus','اول نوشته‌ها را ذخیره کن، سپس پیش‌نمایش بگیر.',true);goTo('texts');return}
+ window.open('./index.html?preview='+Date.now(),'_blank','noopener');
 });
 $('logoutBtn').addEventListener('click',logout);
-document.querySelectorAll('.tab').forEach(function(button){button.addEventListener('click',function(){activateTab(button.dataset.tab)})});
-$('newMemberBtn').addEventListener('click',function(){resetMemberForm();$('memberName').focus()});
+$('loginForm').addEventListener('submit',async event=>{
+ event.preventDefault();const password=$('passwordInput').value;
+ try{
+  if(authMode==='setup'){
+   if(password.length<8){say('authStatus','رمز باید دست‌کم ۸ نویسه باشد.',true);return}
+   if(password!==$('confirmInput').value){say('authStatus','دو رمز یکسان نیستند.',true);return}
+   await cms.setPassword(password);
+  }else if(!await cms.verifyPassword(password)){say('authStatus','رمز واردشده درست نیست.',true);return}
+  sessionStorage.setItem('amini-family-admin-unlocked','yes');openManager();
+ }catch(error){say('authStatus',error.message||'ورود انجام نشد.',true)}
+});
+$('newMemberBtn').addEventListener('click',()=>{resetMemberForm();$('memberName').focus()});
 $('cancelMemberBtn').addEventListener('click',resetMemberForm);
 $('memberAvatar').addEventListener('change',async function(){
-  const file=this.files&&this.files[0];if(!file)return;
-  try{
-    pendingAvatar=await cms.fileToImage(file,700,.86);removeAvatar=false;
-    const preview=$('avatarPreview');const img=document.createElement('img');img.src=pendingAvatar;preview.replaceChildren(img);
-    status('memberStatus','عکس پروفایل آماده شد؛ با ذخیره عضو ثبت می‌شود.');
-  }catch(error){status('memberStatus',error.message,true);this.value=''}
+ const file=this.files&&this.files[0];if(!file)return;
+ try{pendingAvatar=await cms.fileToImage(file,700,.84);removeAvatar=false;setPreview($('avatarPreview'),pendingAvatar);say('memberStatus','عکس آماده شد؛ بعد از ذخیرهٔ پروفایل ثبت می‌شود.')}
+ catch(error){say('memberStatus',error.message,true);this.value=''}
 });
-$('clearAvatarBtn').addEventListener('click',function(){pendingAvatar='';removeAvatar=true;$('memberAvatar').value='';$('avatarPreview').textContent=$('memberEmoji').value||'✿'});
-$('memberEmoji').addEventListener('input',function(){if(!pendingAvatar)$('avatarPreview').textContent=this.value||'✿'});
-$('memberForm').addEventListener('submit',async function(event){
-  event.preventDefault();
-  const name=$('memberName').value.trim();if(!name){status('memberStatus','نام عضو را وارد کن.',true);return}
-  const previous=state.members.find(function(item){return item.id===editingId})||{};
-  const id=editingId||cms.slug(name)+'-'+Date.now().toString(36);
-  const member={
-    id:id,name:name,tag:$('memberTag').value.trim()||'عضو خانواده',
-    job:$('memberJob').value.trim(),bio:$('memberBio').value.trim(),
-    storyTitle:$('memberStoryTitle').value.trim(),story:$('memberStory').value.trim(),
-    craftTitle:$('memberCraftTitle').value.trim(),craft:$('memberCraft').value.trim(),
-    note:$('memberNote').value.trim(),emoji:$('memberEmoji').value.trim()||'✿',
-    avatarImage:pendingAvatar||(removeAvatar?'':(previous.avatarImage||'')),role:previous.role||'member'
-  };
-  if(editingId)state.members=state.members.map(function(item){return item.id===editingId?member:item});
-  else state.members.push(member);
-  try{await persist('پروفایل '+name+' ذخیره شد.');renderMembers();resetMemberForm()}
-  catch(error){status('memberStatus',error.message||'ذخیره انجام نشد.',true)}
+$('clearAvatarBtn').addEventListener('click',()=>{pendingAvatar='';removeAvatar=true;$('memberAvatar').value='';setPreview($('avatarPreview'),'',$('memberEmoji').value||'✿')});
+$('memberEmoji').addEventListener('input',()=>{if(!pendingAvatar&&!editingId)setPreview($('avatarPreview'),'',$('memberEmoji').value||'✿')});
+$('memberForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const name=$('memberName').value.trim();if(!name){say('memberStatus','نام عضو را وارد کن.',true);return}
+ const previous=state.members.find(item=>item.id===editingId)||{};
+ const member={
+  id:editingId||slug(name)+'-'+Date.now().toString(36),name:name,tag:$('memberTag').value.trim()||'عضو خانواده',
+  job:$('memberJob').value.trim(),role:$('memberRole').value,emoji:$('memberEmoji').value.trim()||'✿',
+  bio:$('memberBio').value.trim(),storyTitle:$('memberStoryTitle').value.trim(),story:$('memberStory').value.trim(),
+  craftTitle:$('memberCraftTitle').value.trim(),craft:$('memberCraft').value.trim(),note:$('memberNote').value.trim(),
+  avatarImage:pendingAvatar||(removeAvatar?'':(previous.avatarImage||''))
+ };
+ if(editingId)state.members=state.members.map(item=>item.id===editingId?member:item);else state.members.push(member);
+ try{await saveState('پروفایل «'+name+'» ذخیره شد.','memberStatus');renderMembers();resetMemberForm()}
+ catch(error){say('memberStatus',error.message||'ذخیره انجام نشد.',true)}
 });
-$('memberList').addEventListener('click',async function(event){
-  const button=event.target.closest('button[data-action]');if(!button)return;
-  const id=button.dataset.id;
-  if(button.dataset.action==='edit'){editMember(id);return}
-  if(button.dataset.action==='delete'){
-    const member=state.members.find(function(item){return item.id===id});if(!member)return;
-    if(!confirm('پروفایل «'+member.name+'» حذف شود؟'))return;
-    state.members=state.members.filter(function(item){return item.id!==id});
-    try{await persist('عضو حذف شد.');renderMembers();if(editingId===id)resetMemberForm()}
-    catch(error){status('memberStatus',error.message,true)}
-  }
+$('memberList').addEventListener('click',async event=>{
+ const button=event.target.closest('button');if(!button)return;const id=button.dataset.id;if(!id)return;
+ if(button.dataset.action==='edit'){editMember(id);return}
+ if(button.dataset.action==='delete'){
+  const member=state.members.find(item=>item.id===id);if(!member||!confirm('پروفایل «'+member.name+'» حذف شود؟'))return;
+  state.members=state.members.filter(item=>item.id!==id);
+  try{await saveState('عضو از فهرست حذف شد.','memberStatus');renderMembers();if(editingId===id)resetMemberForm()}catch(error){say('memberStatus',error.message,true)}
+  return;
+ }
+ if(button.dataset.move){
+  const index=state.members.findIndex(item=>item.id===id),next=index+(button.dataset.move==='up'?-1:1);
+  if(index<0||next<0||next>=state.members.length)return;
+  [state.members[index],state.members[next]]=[state.members[next],state.members[index]];
+  try{await saveState('ترتیب اعضا تغییر کرد.','memberStatus');renderMembers()}catch(error){say('memberStatus',error.message,true)}
+ }
 });
-$('photoForm').addEventListener('submit',async function(event){
-  event.preventDefault();
-  const file=$('photoFile').files&&$('photoFile').files[0];
-  if(!file){status('photoStatus','یک عکس انتخاب کن.',true);return}
-  try{
-    const src=await cms.fileToImage(file,1800,.84);
-    state.photos.push({id:cms.uniqueId('photo'),caption:$('photoCaption').value.trim(),category:$('photoCategory').value,src:src,alt:$('photoAlt').value.trim()});
-    await cms.saveContent(state);renderPhotos();renderMetrics();$('photoForm').reset();
-    status('photoStatus','عکس به گالری اضافه و ذخیره شد.');
-  }catch(error){status('photoStatus',error.message||'افزودن عکس ناموفق بود.',true)}
+function resetPhotoForm(){
+ editingPhotoId=null;pendingPhotoImage='';$('photoForm').reset();$('photoFormTitle').textContent='افزودن عکس به گالری';
+ $('savePhotoBtn').textContent='افزودن به گالری';setHidden($('cancelPhotoBtn'),true);$('photoFileHint').textContent='برای عکس تازه، انتخاب فایل الزامی است.';
+}
+function editPhoto(id){
+ const photo=state.photos.find(item=>item.id===id);if(!photo)return;
+ editingPhotoId=id;pendingPhotoImage='';$('photoFormTitle').textContent='ویرایش عکس «'+photo.caption+'»';
+ $('photoCaption').value=photo.caption||'';$('photoCategory').value=photo.category||'family';$('photoAlt').value=photo.alt||'';
+ $('photoFile').value='';$('photoFileHint').textContent='فایل تازه اختیاری است؛ اگر انتخاب نکنی عکس فعلی باقی می‌ماند.';
+ $('savePhotoBtn').textContent='ذخیره تغییرات عکس';setHidden($('cancelPhotoBtn'),false);
+}
+$('cancelPhotoBtn').addEventListener('click',resetPhotoForm);
+$('photoFile').addEventListener('change',async function(){
+ const file=this.files&&this.files[0];if(!file)return;
+ try{pendingPhotoImage=await cms.fileToImage(file,1800,.84);say('photoStatus','عکس آماده شد. بعد از ذخیره در گالری نمایش داده می‌شود.')}
+ catch(error){say('photoStatus',error.message,true);this.value=''}
 });
-$('photoList').addEventListener('click',async function(event){
-  const edit=event.target.closest('[data-photo-edit]');
-  if(edit){
-    const photo=state.photos.find(function(item){return item.id===edit.dataset.photoEdit});if(!photo)return;
-    const caption=prompt('عنوان تازه برای این عکس:',photo.caption);
-    if(caption===null)return;
-    if(!caption.trim()){status('photoStatus','عنوان عکس نمی‌تواند خالی باشد.',true);return}
-    photo.caption=caption.trim().slice(0,100);
-    try{await cms.saveContent(state);renderPhotos();status('photoStatus','عنوان عکس ویرایش شد.')}
-    catch(error){status('photoStatus',error.message,true)}
-    return;
-  }
-  const button=event.target.closest('[data-photo-delete]');if(!button)return;
-  const photo=state.photos.find(function(item){return item.id===button.dataset.photoDelete});if(!photo)return;
-  if(!confirm('عکس «'+photo.caption+'» از گالری حذف شود؟'))return;
-  state.photos=state.photos.filter(function(item){return item.id!==photo.id});
-  try{await cms.saveContent(state);renderPhotos();renderMetrics();status('photoStatus','عکس حذف شد.')}
-  catch(error){status('photoStatus',error.message,true)}
+$('photoForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const old=state.photos.find(item=>item.id===editingPhotoId);
+ if(!editingPhotoId&&!pendingPhotoImage&&!($('photoFile').files&&$('photoFile').files[0])){say('photoStatus','برای عکس تازه یک فایل تصویر انتخاب کن.',true);return}
+ const photo={
+  id:editingPhotoId||(old&&old.id)||cms.uniqueId('photo'),
+  caption:$('photoCaption').value.trim(),category:$('photoCategory').value,
+  src:pendingPhotoImage||(old&&old.src)||'',
+  alt:$('photoAlt').value.trim()
+ };
+ if(!photo.src){say('photoStatus','فایل تصویر خوانده نشد؛ دوباره انتخابش کن.',true);return}
+ if(editingPhotoId)state.photos=state.photos.map(item=>item.id===editingPhotoId?photo:item);else state.photos.push(photo);
+ try{await saveState(editingPhotoId?'تغییرات عکس ذخیره شد.':'عکس به گالری اضافه شد.','photoStatus');renderPhotos();resetPhotoForm()}
+ catch(error){say('photoStatus',error.message||'ذخیره عکس انجام نشد.',true)}
 });
-$('textForm').addEventListener('submit',async function(event){
-  event.preventDefault();
-  Object.keys(textIds).forEach(function(key){state.texts[key]=$(textIds[key]).value.trim()});
-  try{await cms.saveContent(state);status('textStatus','همه‌ی نوشته‌ها ذخیره شد. صفحه‌ی اصلی را دوباره باز کن تا تغییرات را ببینی.')}
-  catch(error){status('textStatus',error.message||'ذخیره نوشته‌ها ناموفق بود.',true)}
+$('photoList').addEventListener('click',async event=>{
+ const edit=event.target.closest('[data-photo-edit]');
+ if(edit){editPhoto(edit.dataset.photoEdit);return}
+ const del=event.target.closest('[data-photo-delete]');if(!del)return;
+ const photo=state.photos.find(item=>item.id===del.dataset.photoDelete);if(!photo||!confirm('عکس «'+photo.caption+'» از گالری حذف شود؟'))return;
+ state.photos=state.photos.filter(item=>item.id!==photo.id);
+ try{await saveState('عکس از گالری حذف شد.','photoStatus');renderPhotos();if(editingPhotoId===photo.id)resetPhotoForm()}
+ catch(error){say('photoStatus',error.message,true)}
 });
-$('exportBtn').addEventListener('click',function(){
-  const payload={format:'amini-family-site-backup',version:1,exportedAt:new Date().toISOString(),content:state};
-  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
-  const url=URL.createObjectURL(blob);const link=document.createElement('a');
-  link.href=url;link.download='amini-family-site-backup.json';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
-  status('backupStatus','فایل پشتیبان آماده شد؛ آن را در جای امن نگه دار.');
+$('heroImageFile').addEventListener('change',async function(){
+ const file=this.files&&this.files[0];if(!file)return;
+ try{pendingHeroImage=await cms.fileToImage(file,1800,.88);removeHeroImage=false;setPreview($('heroImagePreview'),pendingHeroImage);say('textStatus','عکس صفحهٔ اول آماده است؛ برای ثبت، ذخیرهٔ همه نوشته‌ها را بزن.')}
+ catch(error){say('textStatus',error.message,true);this.value=''}
+});
+$('clearHeroImageBtn').addEventListener('click',()=>{pendingHeroImage='';removeHeroImage=true;$('heroImageFile').value='';setPreview($('heroImagePreview'),'','🌹');say('textStatus','عکس پیش‌فرض انتخاب شد؛ ذخیرهٔ همه نوشته‌ها را بزن.')});
+Object.values(textIds).filter(Boolean).forEach(id=>$(id).addEventListener('input',()=>{textDirty=true;say('textStatus','تغییرات ذخیره نشده‌اند؛ بعد از پایان ویرایش، دکمهٔ ذخیره را بزن.')}));
+
+$('textForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ Object.keys(textIds).forEach(key=>{const id=textIds[key];if(id)state.texts[key]=$(id).value.trim()});
+ state.texts.faqs=(state.texts.faqs||[]).map((item,index)=>({question:$('faq-'+index+'-q')?$('faq-'+index+'-q').value.trim():item.question,answer:$('faq-'+index+'-a')?$('faq-'+index+'-a').value.trim():item.answer}));
+ state.texts.skills=(state.texts.skills||[]).map((item,index)=>({tag:$('skill-'+index+'-tag')?$('skill-'+index+'-tag').value.trim():item.tag,heading:$('skill-'+index+'-heading')?$('skill-'+index+'-heading').value.trim():item.heading,body:$('skill-'+index+'-body')?$('skill-'+index+'-body').value.trim():item.body}));
+ state.texts.letters=(state.texts.letters||[]).map((item,index)=>({kicker:$('letter-'+index+'-kicker')?$('letter-'+index+'-kicker').value.trim():item.kicker,heading:$('letter-'+index+'-heading')?$('letter-'+index+'-heading').value.trim():item.heading,body:$('letter-'+index+'-body')?$('letter-'+index+'-body').value.trim():item.body,sign:$('letter-'+index+'-sign')?$('letter-'+index+'-sign').value.trim():item.sign}));
+ state.heroImage=removeHeroImage?'':(pendingHeroImage||state.heroImage||'');
+ try{await cms.saveContent(state);textDirty=false;say('textStatus','همهٔ نوشته‌ها و تصویر صفحهٔ اول ذخیره شد. اکنون پیش‌نمایش سایت را باز کن.');toast('نوشته‌ها ذخیره شدند.')}
+ catch(error){say('textStatus',error.message||'ذخیره نوشته‌ها ناموفق بود.',true)}
+});
+$('exportBtn').addEventListener('click',()=>{
+ const payload={format:'amini-family-site-backup',version:1,exportedAt:new Date().toISOString(),content:state};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='amini-family-site-backup.json';document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+ say('backupStatus','نسخهٔ پشتیبان کامل آماده شد؛ فایل را در جای امن نگه دار.');toast('نسخهٔ پشتیبان ساخته شد.');
 });
 $('importFile').addEventListener('change',async function(){
-  const file=this.files&&this.files[0];if(!file)return;
-  if(file.size>80*1024*1024){status('backupStatus','حجم فایل پشتیبان بیش از ۸۰ مگابایت است.',true);this.value='';return}
-  try{
-    const payload=JSON.parse(await file.text());const incoming=payload.content||payload;
-    if(!incoming||incoming.version!==1||!Array.isArray(incoming.members)||!Array.isArray(incoming.photos)||!incoming.texts)throw new Error('ساختار نسخه پشتیبان معتبر نیست.');
-    if(!confirm('اطلاعات فعلی با اطلاعات داخل نسخه پشتیبان جایگزین شود؟')){this.value='';return}
-    state=incoming;await cms.saveContent(state);renderAll();status('backupStatus','نسخه پشتیبان با موفقیت بازیابی شد.');
-  }catch(error){status('backupStatus',error.message||'خواندن فایل پشتیبان ناموفق بود.',true)}
-  this.value='';
+ const file=this.files&&this.files[0];if(!file)return;
+ if(file.size>100*1024*1024){say('backupStatus','حجم فایل پشتیبان بیشتر از ۱۰۰ مگابایت است.',true);this.value='';return}
+ try{
+  const payload=JSON.parse(await file.text()),incoming=payload.content||payload;
+  if(incoming.version!==1||!Array.isArray(incoming.members)||!Array.isArray(incoming.photos)||!incoming.texts)throw new Error('ساختار نسخه پشتیبان معتبر نیست.');
+  if(!confirm('اطلاعات فعلی با اطلاعات داخل نسخه پشتیبان جایگزین شود؟')){this.value='';return}
+  state={...state,...incoming,texts:{...state.texts,...incoming.texts}};
+  await cms.saveContent(state);renderAll();textDirty=false;say('backupStatus','نسخهٔ پشتیبان با موفقیت بازیابی شد.');toast('اطلاعات بازیابی شد.');
+ }catch(error){say('backupStatus',error.message||'خواندن فایل پشتیبان ناموفق بود.',true)}
+ this.value='';
 });
-$('passwordForm').addEventListener('submit',async function(event){
-  event.preventDefault();
-  const old=$('oldPassword').value,next=$('newPassword').value;
-  if(next.length<8){status('passwordStatus','رمز جدید باید دست‌کم ۸ نویسه باشد.',true);return}
-  if(next!==$('newPasswordConfirm').value){status('passwordStatus','رمز جدید و تکرارش یکسان نیستند.',true);return}
-  try{
-    if(!await cms.verifyPassword(old)){status('passwordStatus','رمز فعلی درست نیست.',true);return}
-    await cms.setPassword(next);$('passwordForm').reset();status('passwordStatus','رمز مدیریت این دستگاه تغییر کرد.');
-  }catch(error){status('passwordStatus',error.message||'تغییر رمز انجام نشد.',true)}
+$('passwordForm').addEventListener('submit',async event=>{
+ event.preventDefault();const old=$('oldPassword').value,next=$('newPassword').value;
+ if(next.length<8){say('passwordStatus','رمز جدید باید دست‌کم ۸ نویسه باشد.',true);return}
+ if(next!==$('newPasswordConfirm').value){say('passwordStatus','رمز جدید و تکرار آن یکسان نیستند.',true);return}
+ try{
+  if(!await cms.verifyPassword(old)){say('passwordStatus','رمز فعلی درست نیست.',true);return}
+  await cms.setPassword(next);$('passwordForm').reset();say('passwordStatus','رمز مدیریت این دستگاه تغییر کرد.');toast('رمز جدید ذخیره شد.');
+ }catch(error){say('passwordStatus',error.message||'تغییر رمز انجام نشد.',true)}
 });
+async function start(){
+ try{
+  const seed=await loadSeed(),saved=await cms.loadContent();
+  if(saved&&saved.version===1){
+   state={...seed,...saved,members:Array.isArray(saved.members)?saved.members:seed.members,photos:Array.isArray(saved.photos)?saved.photos:seed.photos,texts:{...seed.texts,...(saved.texts||{})}};
+  }else state=seed;
+  renderAll();
+  const has=await cms.hasPassword();
+  if(sessionStorage.getItem('amini-family-admin-unlocked')==='yes')openManager();else showAuth(has?'login':'setup');
+ }catch(error){say('authStatus',error.message||'آماده‌سازی پنل ناموفق بود.',true)}
+}
 start();
 })();
 </script>
