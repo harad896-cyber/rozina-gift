@@ -2170,6 +2170,17 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
 @media(prefers-reduced-motion:reduce){
   .solar-orbit-track,.planet-body{animation:none!important}
 }
+
+/* Restore the original motion on touch screens: the earlier blanket mobile rule
+   accidentally stopped every animation, including the family solar system. */
+@media screen and (max-width:780px){
+  .solar-orbit-track{animation:familyDailyOrbit 28s linear infinite!important;animation-play-state:running!important}
+  .planet-body{animation:familyDailyCounter 28s linear infinite!important;animation-play-state:running!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .solar-orbit-track{animation:familyDailyOrbit 28s linear infinite!important;animation-play-state:running!important}
+  .planet-body{animation:familyDailyCounter 28s linear infinite!important;animation-play-state:running!important}
+}
 </style>
 </head>
 <body>
@@ -2565,7 +2576,7 @@ body[data-theme="night"] .hero h1 span{color:#efc879!important}
   const roseCanvas=q('#particleRose'), roseStage=q('#heroRoseStage');
   if(roseCanvas&&roseStage){
     const ctx=roseCanvas.getContext('2d',{alpha:true});
-    const reduceRoseMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceRoseMotion=false; // The bouquet's signature animation remains active, including on phones.
     let w=0,h=0,dpr=1,frame=0,clock=0,lastFrame=0;
     const glints=[];
     function petal(x,y,rx,ry,angle,outer,inner,edge){
