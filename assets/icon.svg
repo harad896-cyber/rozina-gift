@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#315b43"/>
+      <stop offset="1" stop-color="#10291e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0bd"/>
+      <stop offset=".55" stop-color="#d8b46b"/>
+      <stop offset="1" stop-color="#9a7138"/>
+    </linearGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4e8"/>
+      <stop offset="1" stop-color="#e7a3a9"/>
+    </linearGradient>
+  </defs>
+  <rect x="22" y="22" width="468" height="468" rx="116" fill="url(#bg)"/>
+  <rect x="42" y="42" width="428" height="428" rx="100" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <circle cx="256" cy="213" r="128" fill="none" stroke="#d7bb7f" stroke-opacity=".35" stroke-width="3"/>
+  <g transform="translate(256 205)" fill="url(#petal)" stroke="#fff0d6" stroke-width="4">
+    <ellipse cx="0" cy="-57" rx="35" ry="64"/>
+    <ellipse cx="0" cy="-57" rx="35" ry="64" transform="rotate(60)"/>
+    <ellipse cx="0" cy="-57" rx="35" ry="64" transform="rotate(120)"/>
+    <ellipse cx="0" cy="-57" rx="35" ry="64" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-57" rx="35" ry="64" transform="rotate(240)"/>
+    <ellipse cx="0" cy="-57" rx="35" ry="64" transform="rotate(300)"/>
+  </g>
+  <circle cx="256" cy="205" r="34" fill="url(#gold)" stroke="#fff2cb" stroke-width="5"/>
+  <path d="M256 255 C250 314 245 344 247 387" fill="none" stroke="#b8d09a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M247 341 C184 306 153 319 159 354 C188 384 222 365 247 341Z" fill="#6d9a64" stroke="#d8e6bb" stroke-width="4"/>
+  <path d="M250 363 C311 326 350 339 349 374 C320 403 280 386 250 363Z" fill="#4d7e55" stroke="#c7dca8" stroke-width="4"/>
+  <path d="M179 429 Q256 399 333 429" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M256 74 L266 96 L290 100 L272 117 L276 141 L256 129 L236 141 L240 117 L222 100 L246 96Z" fill="url(#gold)"/>
+</svg>
