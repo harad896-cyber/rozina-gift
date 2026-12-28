@@ -1766,6 +1766,127 @@ header.is-scrolled{box-shadow:0 12px 34px #142c2214;background:#faf7eff2}
   .country-grid, .skills, .value-grid, .gallery-grid { gap: 9px !important; }
 }
 
+
+/* Final phone-width and native vertical-scroll correction. */
+@media screen and (max-width: 780px) {
+  html {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: clip !important;
+    overflow-y: auto !important;
+    position: static !important;
+    zoom: 1 !important;
+    transform: none !important;
+  }
+  body {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    position: static !important;
+    zoom: 1 !important;
+    transform: none !important;
+    -webkit-text-size-adjust: 100% !important;
+  }
+  body > main {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    float: none !important;
+    clear: both !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+  body > header, body > footer, body > .topline {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+  }
+  body > header { position: sticky !important; top: 0 !important; }
+  main > section {
+    display: block !important;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+  main > section > .wrap, .wrap, header .nav, footer .wrap {
+    width: calc(100% - 32px) !important;
+    min-width: 0 !important;
+    max-width: 560px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    transform: none !important;
+  }
+  .hero {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    gap: 28px !important;
+    padding: 38px 0 56px !important;
+  }
+  .hero-copy, .hero-art, .intro-grid > *, .roots-panel > *, .constellation > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .hero-art { width: 100% !important; height: min(86vw,390px) !important; }
+  .intro-grid, .roots-panel, .constellation {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    width: 100% !important;
+    gap: 20px !important;
+  }
+  .people, .skills, .country-grid, .gallery-grid, .value-grid {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .person, .skill, .country, .value, .gallery-item, .letter-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  /* Avoid sticky/animated transforms changing the layout viewport while scrolling. */
+  .progress { position: fixed !important; }
+  header, header.is-scrolled { transform: none !important; }
+}
+@media screen and (max-width: 480px) {
+  .wrap, main > section > .wrap, header .nav, footer .wrap {
+    width: calc(100% - 28px) !important;
+  }
+  .section { padding-top: 52px !important; padding-bottom: 52px !important; }
+  .nav { height: 66px !important; gap: 6px !important; }
+  .brand { gap: 7px !important; }
+  .brand-mark { width: 38px !important; height: 38px !important; }
+  .nav-tools { gap: 5px !important; }
+  .hero h1 { font-size: clamp(32px, 9vw, 44px) !important; letter-spacing: -1px !important; }
+  .hero-art { height: min(92vw, 350px) !important; }
+  .person-socials { grid-template-columns: minmax(0,1fr) !important; }
+}
+
 </style>
 </head>
 <body>
