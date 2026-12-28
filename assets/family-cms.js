@@ -94,24 +94,43 @@
     const heroHeading = hero && hero.querySelector('h1');
     const texts = {
       heroEyebrow: textOf(hero && hero.querySelector('.eyebrow')),
-      heroLine1: heroHeading && heroHeading.childNodes[0] ? textOf(heroHeading.childNodes[0]) : 'فرزندانم،',
-      heroLine2: textOf(heroHeading && heroHeading.querySelector('span')) || 'جانِ دلم',
+      heroLine1: heroHeading && heroHeading.childNodes[0] ? textOf(heroHeading.childNodes[0]) : 'خانواده',
+      heroLine2: textOf(heroHeading && heroHeading.querySelector('span')) || 'امینی',
       heroBody: textOf(hero && hero.querySelector(':scope > p')),
       storyEyebrow: textOf(doc.querySelector('.intro-copy .eyebrow')),
       storyHeading: textOf(doc.querySelector('.intro-copy h2')),
       storyBody: textOf(doc.querySelector('.intro-copy > p')),
       rootsHeading: textOf(doc.querySelector('#roots .section-head h2')),
       rootsBody: textOf(doc.querySelector('#roots .section-head > p')),
+      journeyHeading: textOf(doc.querySelector('#journey .section-head h2')),
+      journeyBody: textOf(doc.querySelector('#journey .section-head > p')),
       membersHeading: textOf(doc.querySelector('#members .section-head h2')),
       membersBody: textOf(doc.querySelector('#members .section-head > p')),
       artsHeading: textOf(doc.querySelector('#arts .section-head h2')),
       artsBody: textOf(doc.querySelector('#arts .section-head > p')),
       galleryHeading: textOf(doc.querySelector('#gallery .section-head h2')),
       galleryBody: textOf(doc.querySelector('#gallery .section-head > p')),
+      faqHeading: textOf(doc.querySelector('#faq .faq-intro h2')),
+      faqBody: textOf(doc.querySelector('#faq .faq-intro > p')),
+      valuesHeading: textOf(doc.querySelector('#values .section-head h2')),
+      valuesBody: textOf(doc.querySelector('#values .section-head > p')),
+      letterHeading: textOf(doc.querySelector('#letter .section-head h2')),
+      letterBody: textOf(doc.querySelector('#letter .section-head > p')),
       letterQuote: textOf(doc.querySelector('.letter-card blockquote')),
-      letterSign: textOf(doc.querySelector('.letter-sign'))
+      letterSign: textOf(doc.querySelector('.letter-sign')),
+      faqs: Array.from(doc.querySelectorAll('#faq .faq-item')).map(function (item) {
+        const spans = item.querySelectorAll('summary span');
+        return { question: textOf(spans[1] || spans[0]), answer: textOf(item.querySelector('.faq-answer')) };
+      }),
+      letters: Array.from(doc.querySelectorAll('#letter .mother-letter')).map(function (item) {
+        return { kicker: textOf(item.querySelector('small')), heading: textOf(item.querySelector('h3')), body: textOf(item.querySelector('p')), sign: textOf(item.querySelector('b')) };
+      }),
+      skills: Array.from(doc.querySelectorAll('#arts .skill')).map(function (item) {
+        return { tag: textOf(item.querySelector('.skill-body small')), heading: textOf(item.querySelector('.skill-body h3')), body: textOf(item.querySelector('.skill-body p')) };
+      })
     };
-    return { version: 1, members: members, photos: photos, texts: texts };
+    const heroImage = doc.querySelector('#heroRoseImage');
+    return { version: 1, members: members, photos: photos, texts: texts, heroImage: heroImage ? heroImage.getAttribute('src') || '' : '' };
   }
 
   function applyTexts(texts) {
@@ -133,16 +152,44 @@
     set('.intro-copy .eyebrow', texts.storyEyebrow);
     set('.intro-copy h2', texts.storyHeading);
     set('.intro-copy > p', texts.storyBody);
-    set('#roots .section-head h2', texts.rootsHeading);
-    set('#roots .section-head > p', texts.rootsBody);
-    set('#members .section-head h2', texts.membersHeading);
-    set('#members .section-head > p', texts.membersBody);
-    set('#arts .section-head h2', texts.artsHeading);
-    set('#arts .section-head > p', texts.artsBody);
-    set('#gallery .section-head h2', texts.galleryHeading);
-    set('#gallery .section-head > p', texts.galleryBody);
+    [['#roots', 'roots'], ['#journey', 'journey'], ['#members', 'members'], ['#arts', 'arts'], ['#gallery', 'gallery'], ['#values', 'values']].forEach(function (pair) {
+      set(pair[0] + ' .section-head h2', texts[pair[1] + 'Heading']);
+      set(pair[0] + ' .section-head > p', texts[pair[1] + 'Body']);
+    });
+    set('#faq .faq-intro h2', texts.faqHeading);
+    set('#faq .faq-intro > p', texts.faqBody);
+    set('#letter .section-head h2', texts.letterHeading);
+    set('#letter .section-head > p', texts.letterBody);
     set('.letter-card blockquote', texts.letterQuote);
     set('.letter-sign', texts.letterSign);
+    if (Array.isArray(texts.faqs)) {
+      document.querySelectorAll('#faq .faq-item').forEach(function (item, index) {
+        const data = texts.faqs[index]; if (!data) return;
+        const spans = item.querySelectorAll('summary span');
+        if (spans[1]) spans[1].textContent = clean(data.question, 180);
+        const answer = item.querySelector('.faq-answer'); if (answer) answer.textContent = clean(data.answer, 1200);
+      });
+    }
+    if (Array.isArray(texts.letters)) {
+      document.querySelectorAll('#letter .mother-letter').forEach(function (item, index) {
+        const data = texts.letters[index]; if (!data) return;
+        setNode(item.querySelector('small'), data.kicker);
+        setNode(item.querySelector('h3'), data.heading);
+        setNode(item.querySelector('p'), data.body);
+        setNode(item.querySelector('b'), data.sign);
+      });
+    }
+    if (Array.isArray(texts.skills)) {
+      document.querySelectorAll('#arts .skill').forEach(function (item, index) {
+        const data = texts.skills[index]; if (!data) return;
+        setNode(item.querySelector('.skill-body small'), data.tag);
+        setNode(item.querySelector('.skill-body h3'), data.heading);
+        setNode(item.querySelector('.skill-body p'), data.body);
+      });
+    }
+  }
+  function setNode(node, value) {
+    if (node && value !== undefined && value !== null) node.textContent = clean(value, 2000);
   }
 
   function createTextElement(tag, className, value) {
@@ -452,6 +499,8 @@
     liveState = state;
     window.AminiFamilyContent = state;
     applyTexts(state.texts || {});
+    const heroImage = document.querySelector('#heroRoseImage');
+    if (heroImage && state.heroImage) heroImage.src = state.heroImage;
     renderMembers(state.members || []);
     renderPlanets(state.members || []);
     renderPhotos(state.photos || []);
