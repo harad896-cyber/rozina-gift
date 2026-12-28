@@ -506,6 +506,7 @@
         farhad.story = farhad.bio;
         farhad.craftTitle = 'برق‌کاری؛ دانش فنی و ایمنی';
         farhad.craft = 'برق‌کاری شامل شناخت مدارها، سیم‌کشی، نصب و بررسی تجهیزات برقی است. دقت فنی و رعایت استانداردهای ایمنی در این رشته اهمیت اساسی دارد.';
+        farhad.note = 'برای کامل‌تر شدن معرفی، می‌توان با اجازه‌ی فرهاد عکس‌های واقعی از پروژه‌های برق‌کاری، تجهیزات برقی و توضیح کوتاهی از تخصص موردعلاقه‌اش اضافه کرد.';
       }
       if (state.texts && Array.isArray(state.texts.skills) && state.texts.skills.length >= 4) {
         const skill = state.texts.skills[state.texts.skills.length - 1];
