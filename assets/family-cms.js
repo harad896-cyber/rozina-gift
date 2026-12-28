@@ -411,10 +411,18 @@
     }, true);
 
     document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') closeCmsLightbox();
-      if (event.key === 'ArrowRight' && document.querySelector('#lightbox.open')) showCmsPhoto(photoIndex - 1);
-      if (event.key === 'ArrowLeft' && document.querySelector('#lightbox.open')) showCmsPhoto(photoIndex + 1);
-    });
+      const isOpen = !!document.querySelector('#lightbox.open');
+      if (!isOpen) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeCmsLightbox();
+      } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showCmsPhoto(photoIndex + (event.key === 'ArrowLeft' ? 1 : -1));
+      }
+    }, true);
   }
 
   let photoIndex = 0;
