@@ -1588,6 +1588,42 @@ nav a:hover:after,nav a.active:after{transform:scaleX(1)}
  .reveal{filter:none;transition-duration:.55s}
  .people .person.reveal:nth-child(n),.skills .skill.reveal:nth-child(n),.value-grid .value.reveal:nth-child(n){transition-delay:0s}
 }
+
+/* Refined interaction layer: depth, focus, section transitions and responsive polish. */
+header.is-scrolled{box-shadow:0 12px 34px #142c2214;background:#faf7eff2}
+.progress{box-shadow:0 0 12px #d9c18c88;transform-origin:right;transition:width .08s linear}
+.hero-art,.constellation,.roots-panel,.letter-card{transform-style:preserve-3d}
+.person,.skill,.value,.country{--lift:0px;--tilt-x:0deg;--tilt-y:0deg;transform:perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(var(--lift));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.person:hover,.skill:hover,.value:hover,.country:hover{--lift:-6px}
+.person:focus-within,.skill:focus-within,.value:focus-within,.country:focus-within{outline:2px solid #b99a65;outline-offset:3px}
+.person-socials a:focus-visible,.gallery-item:focus-visible,nav a:focus-visible,.btn:focus-visible{outline:3px solid #c5a36a;outline-offset:4px}
+.gallery-item{isolation:isolate}
+.gallery-item:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(125deg,#fff3 0%,transparent 34%,transparent 68%,#fff2 100%);opacity:0;transition:opacity .45s;pointer-events:none}
+.gallery-item:hover:before{opacity:1}
+.gallery-item figcaption{transform:translateY(7px);opacity:.88;transition:transform .35s ease,opacity .35s ease}
+.gallery-item:hover figcaption{transform:none;opacity:1}
+.person:after,.skill:after,.value:after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 20%,#fff5 48%,transparent 72%);transform:translateX(120%);transition:transform .8s ease}
+.person:hover:after,.skill:hover:after,.value:hover:after{transform:translateX(-120%)}
+.section:not(.gallery):not(.intro-band){position:relative}
+.section:not(.gallery):not(.intro-band) .section-head{position:relative}
+.section:not(.gallery):not(.intro-band) .section-head:before{content:"";position:absolute;top:-23px;right:50%;width:7px;height:7px;border:1px solid #c5a36a;border-radius:50%;box-shadow:0 0 0 5px #c5a36a18}
+.person-socials{margin-top:13px}
+.person-socials a{box-shadow:0 5px 16px #203b2a0a}
+.theme-menu{transform-origin:top left}
+.theme-wrap.open .theme-menu{animation:menuEnter .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes menuEnter{from{opacity:0;transform:translateY(-7px) scale(.98)}to{opacity:1;transform:none}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .person,.skill,.value,.country{will-change:transform}
+}
+@media(max-width:700px){
+ .person:hover,.skill:hover,.value:hover,.country:hover{--lift:-2px}
+ .gallery-item figcaption{transform:none;opacity:1}
+ .section:not(.gallery):not(.intro-band) .section-head:before{top:-16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .person,.skill,.value,.country{transform:none!important;will-change:auto!important}
+ .gallery-item:before,.person:after,.skill:after,.value:after{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -2076,6 +2112,30 @@ nav a:hover:after,nav a.active:after{transform:scaleX(1)}
   }, { passive: true });
   updateScrollUI();
   if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }));
+
+
+  // Lightweight pointer depth on desktop cards; no work on touch or reduced-motion devices.
+  if(!reducedMotion&&window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const tiltCards=qa('.person,.skill,.value,.country');
+    tiltCards.forEach(card=>{
+      card.addEventListener('pointermove',event=>{
+        const rect=card.getBoundingClientRect();
+        const px=(event.clientX-rect.left)/rect.width-.5;
+        const py=(event.clientY-rect.top)/rect.height-.5;
+        card.style.setProperty('--tilt-y',(px*2.8).toFixed(2)+'deg');
+        card.style.setProperty('--tilt-x',(-py*2.2).toFixed(2)+'deg');
+      },{passive:true});
+      card.addEventListener('pointerleave',()=>{
+        card.style.setProperty('--tilt-x','0deg');
+        card.style.setProperty('--tilt-y','0deg');
+      },{passive:true});
+    });
+  }
+  // Compact sticky-header feedback, batched with the existing scroll frame.
+  const stickyHeader=q('header');
+  const syncHeaderDepth=()=>{if(stickyHeader)stickyHeader.classList.toggle('is-scrolled',window.scrollY>18)};
+  window.addEventListener('scroll',syncHeaderDepth,{passive:true});
+  syncHeaderDepth();
 
   const filters = qa('.filter');
   const galleryItems = qa('.gallery-item');
