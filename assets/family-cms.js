@@ -500,7 +500,24 @@
     window.AminiFamilyContent = state;
     applyTexts(state.texts || {});
     const heroImage = document.querySelector('#heroRoseImage');
-    if (heroImage) heroImage.src = state.heroImage || heroImage.dataset.defaultSrc || heroImage.src;
+    if (heroImage) {
+      if (!heroImage.dataset.fallbackBound) {
+        heroImage.dataset.fallbackBound = 'yes';
+        heroImage.addEventListener('error', function () {
+          const candidates = [heroImage.dataset.defaultSrc, heroImage.dataset.backupSrc].filter(Boolean);
+          const attempted = (heroImage.dataset.failedSources || '').split('|');
+          attempted.push(heroImage.currentSrc || heroImage.src);
+          heroImage.dataset.failedSources = attempted.join('|');
+          const fallback = candidates.find(function (url) { return !attempted.some(function (failed) { return failed === url || failed === new URL(url, location.href).href; }); });
+          if (fallback) heroImage.src = fallback;
+          else {
+            const stage = document.querySelector('#heroRoseStage');
+            if (stage) stage.classList.add('image-unavailable');
+          }
+        });
+      }
+      heroImage.src = state.heroImage || heroImage.dataset.defaultSrc || heroImage.src;
+    }
     renderMembers(state.members || []);
     renderPlanets(state.members || []);
     renderPhotos(state.photos || []);
