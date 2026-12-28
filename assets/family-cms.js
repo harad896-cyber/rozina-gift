@@ -204,7 +204,7 @@
     const sky = document.querySelector('#members .sky');
     if (!sky) return;
     const planets = Array.from(sky.querySelectorAll('.planet-node')).sort(function (a, b) {
-      return Number((a.className.match(/\\bp(\\d)\\b/) || [0, 0])[1]) - Number((b.className.match(/\\bp(\\d)\\b/) || [0, 0])[1]);
+      return Number((a.className.match(/\bp(\d)\b/) || [0, 0])[1]) - Number((b.className.match(/\\bp(\\d)\\b/) || [0, 0])[1]);
     });
     const preferred = ['fereshteh', 'nemat', 'farhad', 'rozina'];
     const ordered = preferred.map(function (id) {
