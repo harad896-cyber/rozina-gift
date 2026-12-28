@@ -2005,6 +2005,50 @@ header{top:38px!important}
  .members .sky .orbit,.members .sky .planet,.members .sky .planet i,.members .sky .sun-core,.constellation:before{animation:none!important}
 }
 
+
+/* Clear hero flower, a true 24-hour family orbit and stronger readable type. */
+#heroRoseStage{height:640px!important;min-height:0!important;max-width:790px!important;background:linear-gradient(145deg,#24121e 0%,#3b1a2c 52%,#1a1520 100%)!important;border:1px solid #d9a8b8!important;border-radius:28px!important;box-shadow:0 24px 58px #1c0c1833!important;overflow:hidden!important}
+#heroRoseStage:before,#heroRoseStage:after,.hero-art:before,.hero-art:after{display:none!important;content:none!important;animation:none!important}
+#particleRose{filter:none!important;opacity:1!important;z-index:1!important}
+#heroRoseStage .hero-art-frame{inset:12px!important;border:1px solid #e8c6d15e!important;box-shadow:none!important;border-radius:20px!important}
+#heroRoseStage .hero-rose-label,#heroRoseStage .hero-stamp{display:none!important}
+@media(max-width:780px){#heroRoseStage{height:min(138vw,570px)!important;max-height:570px!important;width:100%!important}}
+@media(max-width:480px){#heroRoseStage{height:470px!important;max-height:none!important}}
+.members .constellation{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;padding:34px 26px!important;min-height:0!important;background:radial-gradient(ellipse at 50% 42%,#234b39 0%,#183728 62%,#10271e 100%)!important}
+.members .constellation-copy{text-align:center!important;max-width:650px;margin:0 auto}
+.members .constellation-copy h3{color:#fff3d9!important;font-size:clamp(23px,3vw,32px)!important}
+.members .constellation-copy p{color:#e0e9dc!important;font-size:14px!important;line-height:2.2!important}
+.members .sky.family-solar-system{position:relative!important;display:block!important;width:min(100%,410px)!important;height:370px!important;max-width:410px!important;margin:0 auto!important;overflow:visible!important;transform:none!important}
+.family-orbit-ring{position:absolute;left:50%;top:50%;width:min(78vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #e4ce9875;border-radius:50%;box-shadow:0 0 0 10px #e4ce9808,0 0 26px #e4ce9812;pointer-events:none}
+.family-orbit-glow{position:absolute;left:50%;top:50%;width:min(56vw,214px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed #c6d7b644;border-radius:50%;pointer-events:none}
+.members .sky .mother-sun{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:116px!important;height:116px!important;min-width:116px!important;min-height:116px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;transform:translate(-50%,-50%)!important;z-index:8!important;border:2px solid #f0d799!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#fff5cf 0%,#e0c17f 50%,#a77b45 100%)!important;color:#3e2d18!important;box-shadow:0 0 0 8px #f4dc9a18,0 0 36px #f2d18c77!important;animation:none!important;text-align:center!important}
+.mother-sun .mother-sun-flower{font-size:24px;line-height:1.15}
+.mother-sun b{font-size:20px!important;line-height:1.3!important;color:#3e2d18!important}
+.mother-sun small{font-size:10px!important;color:#513d24!important;letter-spacing:0!important}
+.solar-orbit-track{position:absolute!important;left:50%!important;top:50%!important;width:min(78vw,300px)!important;aspect-ratio:1!important;transform:translate(-50%,-50%) rotate(0deg);transform-origin:center center!important;animation:familyDailyOrbit 86400s linear infinite!important;z-index:6!important;pointer-events:none}
+@keyframes familyDailyOrbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.planet-node{position:absolute!important;display:block!important;width:78px!important;min-width:78px!important;height:72px!important;margin:0!important;padding:0!important;color:#fff5d9!important;text-decoration:none!important;text-align:center!important;transform:translate(-50%,-50%)!important;pointer-events:auto!important;filter:drop-shadow(0 3px 8px #071a12aa)!important}
+.planet-node.p1{left:50%!important;top:0%!important}.planet-node.p2{left:93%!important;top:75%!important}.planet-node.p3{left:7%!important;top:75%!important}
+.planet-body{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;background:linear-gradient(145deg,#315942f2,#183b2af2);border:1px solid #e2cb8c;color:#fff4d5;box-shadow:0 7px 20px #06190f88;animation:familyDailyCounter 86400s linear infinite!important}
+@keyframes familyDailyCounter{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+.planet-body i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e9d39b;color:#25412f;font-style:normal;font-size:20px;text-shadow:none!important}
+.planet-body b{font-size:13px!important;line-height:1.4!important;color:#fff4d8!important}
+@media(max-width:680px){.members .constellation{padding:27px 14px!important}.members .sky.family-solar-system{height:330px!important}.family-orbit-ring,.solar-orbit-track{width:min(80vw,280px)!important}.family-orbit-glow{width:min(57vw,196px)!important}.members .sky .mother-sun{width:102px!important;height:102px!important;min-width:102px!important;min-height:102px!important}.planet-node{width:70px!important;min-width:70px!important;height:66px!important}}
+/* Appreciation is the theme of Rozina's messages, not advice or farewell notes. */
+.mother-letters{gap:20px!important}.mother-letter{padding:28px!important}.mother-letter h3{font-size:22px!important}.mother-letter p{font-size:14px!important;line-height:2.35!important;color:#3e5144!important}.mother-letter small{font-size:11px!important;color:#805d32!important}.mother-letter>b{font-size:12px!important;color:#77552e!important}.all-children-letter p,.all-children-letter small,.all-children-letter h3,.all-children-letter>b{color:#fff3d9!important}.all-children-letter p{font-size:14px!important}
+@media(max-width:680px){.mother-letter{padding:22px 19px!important}.mother-letter p{font-size:13.5px!important}}
+body:not([data-theme="night"]) .section-head p,body:not([data-theme="night"]) .hero-copy>p,body:not([data-theme="night"]) .roots-copy p,body:not([data-theme="night"]) .person>p,body:not([data-theme="night"]) .details-body,body:not([data-theme="night"]) .skill-body p,body:not([data-theme="night"]) .value p,body:not([data-theme="night"]) .country small,body:not([data-theme="night"]) .faq-answer,body:not([data-theme="night"]) .mother-letter p{color:#405347!important}
+body:not([data-theme="night"]) .person-sub,body:not([data-theme="night"]) .person-tag,body:not([data-theme="night"]) .skill-body small,body:not([data-theme="night"]) .country b,body:not([data-theme="night"]) .person-details summary{color:#72542c!important}
+body[data-theme="night"] .hero h1,body[data-theme="night"] .section-head h2,body[data-theme="night"] .roots-copy h3,body[data-theme="night"] .person h3,body[data-theme="night"] .skill-body h3,body[data-theme="night"] .value h3,body[data-theme="night"] .mother-letter h3{color:#fff3de!important}
+body[data-theme="night"] .section-head p,body[data-theme="night"] .hero-copy>p,body[data-theme="night"] .roots-copy p,body[data-theme="night"] .person>p,body[data-theme="night"] .skill-body p,body[data-theme="night"] .value p,body[data-theme="night"] .country small,body[data-theme="night"] .mother-letter p{color:#e0e8df!important}
+body[data-theme="night"] .person,body[data-theme="night"] .skill,body[data-theme="night"] .value,body[data-theme="night"] .country,body[data-theme="night"] .roots-panel,body[data-theme="night"] .letter-card,body[data-theme="night"] .mother-letter:not(.all-children-letter),body[data-theme="night"] .archive-card,body[data-theme="night"] .faq-item{background:linear-gradient(145deg,#1d3025,#17271f)!important;border-color:#536b58!important;color:#f7f1e5!important}
+body[data-theme="night"] .details-body{background:#263b2d!important;color:#e3e9df!important}
+body[data-theme="night"] .mother-letter small,body[data-theme="night"] .mother-letter>b,body[data-theme="night"] .person-tag,body[data-theme="night"] .person-details summary{color:#efcf91!important}
+body[data-theme="night"] .family-music{background:#1d3025!important;border-color:#536b58!important}
+body[data-theme="night"] .family-music-heading b,body[data-theme="night"] .music-label,body[data-theme="night"] .music-status,body[data-theme="night"] .music-daily{color:#eceddf!important}
+body[data-theme="night"] .family-music select{background:#102118!important;color:#fff4d8!important;border-color:#647a68!important}
+body[data-theme="night"] .hero h1 span{color:#efc879!important}
+
 </style>
 </head>
 <body>
@@ -2046,7 +2090,7 @@ header{top:38px!important}
 <article class="country"><span class="flag">🇦🇫</span><b>افغانستان</b><small>خانه و محل زندگی بیشتر اعضای خانواده</small></article><article class="country"><span class="flag">🇵🇰</span><b>پاکستان</b><small>یکی از ایستگاه‌های مسیر زندگی</small></article><article class="country"><span class="flag">🇮🇳</span><b>هندوستان</b><small>بخشی از خاطره‌ی سفرها</small></article><article class="country"><span class="flag">🇮🇷</span><b>ایران</b><small>یکی از سرزمین‌های تجربه‌شده</small></article><article class="country"><span class="flag">🇹🇷</span><b>ترکیه</b><small>در مسیر خاطره‌ها و جابه‌جایی‌ها</small></article><article class="country"><span class="flag">🇨🇭</span><b>سوئیس</b><small>خانه‌ی امروز فرهاد</small></article>
 </div></div></section>
 <section class="section members" id="members"><div class="wrap"><div class="section-head"><div class="eyebrow">آسمانِ خانه‌ی من</div><span class="index">من و فرزندانم</span><h2>چهار ستاره، یک آسمان</h2><p>من روزینا هستم؛ این چهار ستاره، من و سه فرزندم هستیم. فرشته، نعمت و فرهاد هر کدام راه و هنر خودشان را دارند؛ اما در دل من همیشه جایی نزدیک به هم دارند.</p></div>
-<div class="constellation"><div class="constellation-copy"><small>منظومه‌ی مهرِ مادر</small><h3>هر کدام در مدار امید</h3><p>فرزندانم، هر کدام در مسیر خودتان بدرخشید؛ دلِ من همیشه آسمانی‌ست که شما را کنار هم نگه می‌دارد.</p></div><div class="sky" aria-label="منظومه متحرک خانواده؛ ستاره درخشان روزینا و ستاره‌های فرشته، نعمت و فرهاد"><i class="orbit"></i><i class="orbit two"></i><i class="orbit three"></i><div class="sun-core"><div><b>امینی</b><small>یک خانواده</small></div></div><a class="planet p1" href="#person-rozina" aria-label="رفتن به روایت  روزینا"><i>✦</i><b>روزینا</b></a><a class="planet p2" href="#person-fereshteh" aria-label="رفتن به روایت فرشته"><i>✧</i>فرشته</a><a class="planet p3" href="#person-nemat" aria-label="رفتن به روایت نعمت"><i>☼</i>نعمت</a><a class="planet p4" href="#person-farhad" aria-label="رفتن به روایت فرهاد"><i>☾</i>فرهاد</a></div></div>
+<div class="constellation"><div class="constellation-copy"><small>منظومه‌ی خانواده از نگاه مادر</small><h3>روزینا در مرکزِ مهر خانواده</h3><p>من روزینا هستم؛ مادر خانواده. فرشته، نعمت و فرهاد سه ستاره‌ی زندگی من‌اند. هر کدام در مدار خودشان می‌درخشند و دلِ من همیشه در مرکز این پیوند می‌تپد.</p></div><div class="sky family-solar-system" aria-label="منظومه‌ی خانواده؛ روزینا مادر خانواده در مرکز و فرشته، نعمت و فرهاد در مدار دایره‌ای آرام"><i class="family-orbit-ring"></i><i class="family-orbit-glow"></i><div class="sun-core mother-sun"><span class="mother-sun-flower" aria-hidden="true">🌹</span><b>روزینا</b><small>مادر خانواده</small></div><div class="solar-orbit-track"><a class="planet-node p1" href="#person-fereshteh" aria-label="رفتن به روایت فرشته"><span class="planet-body"><i>✿</i><b>فرشته</b></span></a><a class="planet-node p2" href="#person-nemat" aria-label="رفتن به روایت نعمت"><span class="planet-body"><i>✦</i><b>نعمت</b></span></a><a class="planet-node p3" href="#person-farhad" aria-label="رفتن به روایت فرهاد"><span class="planet-body"><i>✧</i><b>فرهاد</b></span></a></div></div></div>
 <div class="people">
 <article class="person mother reveal" id="person-rozina"><div class="person-head"><div class="avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#f4e3d1"/><g fill="#c85e7c"><ellipse cx="32" cy="18" rx="7" ry="12"/><ellipse cx="32" cy="46" rx="7" ry="12"/><ellipse cx="18" cy="32" rx="12" ry="7"/><ellipse cx="46" cy="32" rx="12" ry="7"/><ellipse cx="22" cy="22" rx="7" ry="11" transform="rotate(-45 22 22)"/><ellipse cx="42" cy="22" rx="7" ry="11" transform="rotate(45 42 22)"/><ellipse cx="22" cy="42" rx="7" ry="11" transform="rotate(45 22 42)"/><ellipse cx="42" cy="42" rx="7" ry="11" transform="rotate(-45 42 42)"/></g><circle cx="32" cy="32" r="6" fill="#e8bd65"/></svg></div><div><div class="person-tag">مادر خانواده · ستاره‌ی خانه</div><h3> روزینا</h3><div class="person-sub">افغانستان · هنر آشپزی</div></div></div><p>من روزینا هستم؛ مادر این خانه. آشپزی برای من هنری از سلیقه، صبر و مهر است. این صفحه را ساخته‌ام تا بخشی از ریشه‌ها، هنرها و یادگارهای عزیزانم را با عشق نگه دارم.</p><details class="person-details"><summary>روایت من <span>＋</span></summary><div class="details-body">برای من، آشپزی فقط آماده‌کردن غذا نیست؛ فرصتی‌ست برای بخشیدن گرما و محبت. دوست دارم در این خانه، عکس‌ها، دستورهای محبوب و خاطره‌هایی را که خودم تعریف می‌کنم، کنار نام عزیزانم نگه دارم.</div></details>
 <div class="person-socials" aria-label="شبکه‌های اجتماعی روزینا"><b>شبکه‌های اجتماعی</b><a class="social-link social-instagram" href="https://www.instagram.com/rozinanoor404/" target="_blank" rel="noopener noreferrer" aria-label="باز کردن اینستاگرام rozinanoor404"><span class="social-platform">اینستاگرام</span><strong dir="ltr"><span class="social-handle">rozinanoor404</span><svg class="social-brand-icon instagram" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.25" fill="currentColor"/></svg></strong></a><a class="social-link social-facebook" href="https://www.facebook.com/Rozinanoor40" target="_blank" rel="noopener noreferrer" aria-label="باز کردن فیسبوک @Rozinanoor40"><span class="social-platform">فیسبوک</span><strong dir="ltr"><span class="social-handle">@Rozinanoor40</span><svg class="social-brand-icon facebook" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.8-.1-1.7-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v1.9H7V13h2.8v8z"/></svg></strong></a><a class="social-link social-youtube" href="https://www.youtube.com/@RozinaNoor-e8s" target="_blank" rel="noopener noreferrer" aria-label="باز کردن یوتیوب @RozinaNoor-e8s"><span class="social-platform">یوتیوب</span><strong dir="ltr"><span class="social-handle">@RozinaNoor-e8s</span><svg class="social-brand-icon youtube" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.2 7a3 3 0 0 0-2.1-2.1C19.2 4.4 12 4.4 12 4.4s-7.2 0-9.1.5A3 3 0 0 0 .8 7 31 31 0 0 0 .3 12a31 31 0 0 0 .5 5 3 3 0 0 0 2.1 2.1c1.9.5 9.1.5 9.1.5s7.2 0 9.1-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-5 31 31 0 0 0-.5-5ZM9.6 15.7V8.3l6.3 3.7z"/></svg></strong></a></div></article>
@@ -2128,7 +2172,7 @@ header{top:38px!important}
 <section class="values section" id="values"><div class="wrap"><div class="section-head"><div class="eyebrow">پیوندهای ماندگار</div><span class="index">ارزش‌های خانوادگی</span><h2>چیزهایی که از فاصله‌ها قوی‌ترند</h2><p>این ارزش‌ها یادآور چیزهایی‌اند که یک خانواده را کنار هم نگه می‌دارند: مهربانی، احترام، حفظ ریشه‌ها و پشتیبانی از تلاش یکدیگر.</p></div><div class="value-grid">
 <article class="value"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S5 28 5 16c0-10 13-14 19-4 6-10 19-6 19 4 0 12-19 24-19 24Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="m15 24 6 6 13-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><h3>مهر و محبت</h3><p>حضور در دل یکدیگر، حتی از راه دور.</p></article><article class="value"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 5.2 13.8L43 24l-13.8 5.2L24 43l-5.2-13.8L5 24l13.8-6.2Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg></div><h3>احترام</h3><p>دیدن ارزش و تفاوت‌های هر عضو خانواده.</p></article><article class="value"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m5 22 19-16 19 16M11 20v22h26V20M20 42V28h8v14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>ریشه‌ها</h3><p>زنده نگه‌داشتن فرهنگ، زبان و خاطره‌ها.</p></article><article class="value"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24c-9-13-19-9-19 0s10 13 19 0 19-13 19 0-10 13-19 0Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></div><h3>همراهی</h3><p>پشتیبانی از تلاش‌ها و روزهای دشوار.</p></article>
 </div></div></section>
-<section class="letter" id="letter"><div class="wrap"><div class="section-head"><div class="eyebrow">حرف‌های من برای شما</div><span class="index">از دلِ مادر</span><h2>چند جمله برای روزهای دور و نزدیک</h2><p>این حرف‌ها را من، روزینا، برای فرزندانم نوشته‌ام؛ تا هر وقت دلتنگ شدند، بدانند مهر مادر همیشه همراهشان است.</p></div><div class="mother-letters"><article class="mother-letter daughter-letter"><span class="letter-symbol">✿</span><small>برای دخترم</small><h3>فرشته جان</h3><p>دختر نازنینم، هر بار که با ذوق چیزی می‌آموزی و با دستان هنرمندت زیبایی می‌سازی، دلم روشن می‌شود. در راهی که برای هنر و آرزوهایت انتخاب کرده‌ای، با آرامش و اعتمادبه‌نفس پیش برو. لازم نیست شبیه کسی باشی؛ با سلیقه و نور خودت بدرخش. دعای من همیشه پشت قدم‌هایت است.</p><b>دوستت دارم، دخترم.</b></article><article class="mother-letter son-letter"><span class="letter-symbol">✦</span><small>برای پسرم</small><h3>نعمت جان</h3><p>پسرم، مهارتی که امروز با تمرین می‌سازی، فردا می‌تواند به افتخار تو تبدیل شود. در آرایشگری، دقت، پاکیزگی و احترام به آدم‌ها را همیشه کنار هنر دستت نگه دار. آرام‌آرام یاد بگیر، از اشتباه نترس و هر روز یک قدم بهتر شو. من به تلاش و آینده‌ی روشن تو امید دارم.</p><b>با مهر، مادر.</b></article><article class="mother-letter son-letter"><span class="letter-symbol">🧵</span><small>برای پسرم</small><h3>فرهاد جان</h3><p>پسر عزیزم، فاصله‌ی راه‌ها نمی‌تواند از نزدیکی دل‌ها کم کند. در سوئیس، هر جا که هستی، با همان صبر و ظرافتی که در خیاطی به کار می‌بری، برای آرزوهایت هم قدم بردار. هر دوخت زیبا از حوصله آغاز می‌شود و هر آینده‌ی خوب از امید. سلامت و دل‌آرام باش؛ دعای مادر همیشه همراه توست.</p><b>دلتنگت هستم و به یادت.</b></article><article class="mother-letter all-children-letter"><span class="letter-symbol">♡</span><small>برای هر سه فرزندم</small><h3>فرشته، نعمت و فرهاد عزیزم</h3><p>فرزندانم، شاید هر کدام در شهری یا سرزمینی باشید و هر کدام راه خودتان را بسازید؛ اما در دل من هیچ‌وقت از هم دور نیستید. با هم مهربان بمانید، قدر سلامتی و روزهای ساده را بدانید و امیدتان را از دست ندهید. خانه برای من جایی‌ست که نام شما در آن زنده است؛ هر جا باشید، بخشی از قلب من همان‌جاست.</p><b>از طرف مادرتان، روزینا.</b></article></div></div></section>
+<section class="letter" id="letter"><div class="wrap"><div class="section-head"><div class="eyebrow">قدردانی از عزیزترین‌های زندگی‌ام</div><span class="index">سپاس از خانواده</span><h2>برای فرزندانم؛ با عشق و قدردانی</h2><p>من روزینا هستم. این چند خط را برای سپاس از فرشته، نعمت و فرهاد نوشته‌ام؛ برای هنر، تلاش، تفاوت‌های دوست‌داشتنی و سهم ارزشمند هر کدامشان در زندگی و خانواده‌مان.</p></div><div class="mother-letters"><article class="mother-letter daughter-letter"><span class="letter-symbol">✿</span><small>قدردانی از دخترم</small><h3>فرشته جان</h3><p>دخترم، از ذوق و دقتی که در هنر کاشت ناخن به کار می‌بری و از شوقی که برای آموختن و ساختن داری، سپاسگزارم. دیدن اینکه سلیقه و خلاقیت خودت را در کارت نشان می‌دهی برایم شادی‌آور است. ممنونم که با حضور و تلاش‌هایت بخشی از زیبایی خانواده‌ای. به راهت ادامه بده؛ من به تو افتخار می‌کنم.</p><b>با افتخار و مهر، مادرت روزینا.</b></article><article class="mother-letter son-letter"><span class="letter-symbol">✦</span><small>قدردانی از پسرم</small><h3>نعمت جان</h3><p>پسرم، از علاقه و هنری که در آرایشگری دنبال می‌کنی و از وقتی که برای یادگیری و بهتر شدن می‌گذاری، قدردانی می‌کنم. تلاش تو برای ساختن مهارت خودت ارزشمند است. ممنونم که با حضور و کوشش‌هایت به زندگی خانواده‌مان رنگ امید می‌دهی. امیدوارم همیشه با دقت، پاکیزگی و مهربانی کارت را پیش ببری.</p><b>سپاسگزارم که پسر منی، نعمت جان.</b></article><article class="mother-letter son-letter"><span class="letter-symbol">🧵</span><small>قدردانی از پسرم</small><h3>فرهاد جان</h3><p>پسر عزیزم، از صبر، دقت و هنری که در خیاطی داری سپاسگزارم. هر بار که از هنر دستت یاد می‌کنم، به ظرافت و حوصله‌ای فکر می‌کنم که در این کار لازم است. دوری جغرافیایی از ارزش پیوند ما کم نمی‌کند؛ تو همیشه جای خودت را در دل و خانواده‌ات داری. سلامت و سربلند باشی.</p><b>با مهر و قدردانی، مادرت روزینا.</b></article><article class="mother-letter all-children-letter"><span class="letter-symbol">♡</span><small>سپاس از هر سه فرزندم</small><h3>فرشته، نعمت و فرهاد عزیزم</h3><p>فرزندانم، از هر سه‌ی شما برای آنچه هستید، برای هنر و تلاش‌هایتان و برای سهمی که در زندگی من دارید، سپاسگزارم. لازم نیست شبیه هم باشید؛ تفاوت‌ها و توانایی‌های هر کدامتان خانواده‌ی ما را زیباتر می‌کند. از لحظه‌های کنار هم بودن، از مهربانی‌ها و از خاطره‌هایی که می‌سازیم قدردانم. شما بخش ارزشمند زندگی من هستید و به داشتن‌تان افتخار می‌کنم.</p><b>با عشق و سپاس؛ مادرتان، روزینا.</b></article></div></div></section>
 </main>
 <footer><div class="wrap"><div class="footer-main"><div class="footer-brand">خانواده امینی<small>روایت ریشه‌ها، آدم‌ها و هنرهای خانواده</small></div><div class="footer-links"><a href="#home">خانه</a><a href="#roots">ریشه‌ها</a><a href="#members">اعضا</a><a href="#faq">پرسش‌ها</a><a href="#gallery">گالری</a><a href="#letter">یادداشت مهر</a></div></div><div class="footer-bottom"><span>خانواده امینی · روایت ریشه‌ها و مهر</span><span>با مهر © <span id="year"></span></span><span>تصویر بامیان: <a href="https://commons.wikimedia.org/wiki/File:Bamiyan_Valley_from_the_Buddha_niches.jpg" target="_blank" rel="noopener noreferrer">Wendy Tanner</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">مجوز CC BY 2.0</a></span></div></div></footer>
 <div class="site-search" id="siteSearch" aria-hidden="true">
@@ -2396,83 +2440,124 @@ header{top:38px!important}
 
 
   // Clearly recognizable animated bouquet: three layered roses, foliage, stems and ribbon.
+  // Crisp, high-contrast animated rose bouquet — no bloom haze or sweeping glare.
   const roseCanvas=q('#particleRose'), roseStage=q('#heroRoseStage');
   if(roseCanvas&&roseStage){
-    const ctx=roseCanvas.getContext('2d');
-    const reduced=false;
-    let w=0,h=0,dpr=1,frame=0,visible=true,clock=0,lastFrame=0;
-    const sparkle=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:.5+Math.random()*1.5,p:Math.random()*6.28}));
-    function pathPetal(x,y,rx,ry,rotation,fill,stroke){
-      ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.beginPath();
-      ctx.moveTo(0,ry*.72);ctx.bezierCurveTo(-rx*1.35,ry*.12,-rx*.88,-ry*1.1,0,-ry);
-      ctx.bezierCurveTo(rx*.9,-ry*1.05,rx*1.35,ry*.1,0,ry*.72);
-      ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();ctx.restore();
+    const ctx=roseCanvas.getContext('2d',{alpha:true});
+    const reduceRoseMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let w=0,h=0,dpr=1,frame=0,clock=0,lastFrame=0;
+    const glints=Array.from({length:42},(_,i)=>({x:((i*37)%101)/101,y:((i*61)%97)/97,r:.45+(i%4)*.22,phase:i*.71}));
+    function petal(x,y,rx,ry,angle,outer,inner,edge){
+      ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+      ctx.beginPath();ctx.moveTo(0,ry*.72);
+      ctx.bezierCurveTo(-rx*1.35,ry*.18,-rx*.88,-ry*1.04,0,-ry);
+      ctx.bezierCurveTo(rx*.88,-ry*1.04,rx*1.35,ry*.18,0,ry*.72);
+      ctx.closePath();
+      const fill=ctx.createLinearGradient(-rx*.25,-ry,rx*.45,ry);
+      fill.addColorStop(0,outer);fill.addColorStop(.52,inner);fill.addColorStop(1,outer);
+      ctx.fillStyle=fill;ctx.fill();
+      ctx.strokeStyle=edge;ctx.lineWidth=Math.max(1.25,rx*.045);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,-ry*.72);ctx.quadraticCurveTo(rx*.12,0,0,ry*.55);
+      ctx.strokeStyle='#ffd2df88';ctx.lineWidth=Math.max(.65,rx*.014);ctx.stroke();
+      ctx.restore();
     }
     function rose(cx,cy,r,phase){
-      ctx.save();ctx.translate(cx,cy);ctx.rotate(clock*.00010+Math.sin(clock*.0005+phase)*.018);
-      const glow=ctx.createRadialGradient(0,0,r*.08,0,0,r*1.8);
-      glow.addColorStop(0,'#ff7ebc55');glow.addColorStop(1,'#ed2b8700');
-      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,r*1.8,0,Math.PI*2);ctx.fill();
-      // Outer cupped petals.
-      for(let i=0;i<11;i++){const a=i*Math.PI*2/11;pathPetal(Math.cos(a)*r*.34,Math.sin(a)*r*.25,r*.49,r*.82,a+Math.PI/2,'#9f174e','#f36b9d')}
-      // Middle petals overlap into a natural spiral.
-      for(let i=0;i<9;i++){const a=i*Math.PI*2/9+.28;pathPetal(Math.cos(a)*r*.2,Math.sin(a)*r*.16,r*.37,r*.62,a+Math.PI/2,'#d72c70','#ff8eb6')}
-      for(let i=0;i<7;i++){const a=i*Math.PI*2/7+.55;pathPetal(Math.cos(a)*r*.11,Math.sin(a)*r*.09,r*.27,r*.43,a+Math.PI/2,'#f34c91','#ffb0ca')}
-      // Tight curled center.
-      ctx.beginPath();ctx.arc(0,0,r*.25,0,Math.PI*2);ctx.fillStyle='#ff78ad';ctx.fill();
-      ctx.beginPath();ctx.strokeStyle='#ffd0df';ctx.lineWidth=Math.max(1,r*.025);
-      for(let t=0;t<Math.PI*4;t+=.08){const rr=r*.018+t*r*.018;const x=Math.cos(t)*rr,y=Math.sin(t)*rr*.75;if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke();
-      // Fine luminous grains around the petal edges.
-      for(let i=0;i<58;i++){const a=i*2.399,rr=r*(.72+(i%13)/48);ctx.beginPath();ctx.fillStyle=i%3?'#ffc2d8aa':'#fff0f7';ctx.arc(Math.cos(a)*rr,Math.sin(a)*rr*.68,.7+(i%3)*.35,0,Math.PI*2);ctx.fill()}
-      ctx.restore();
+      ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(clock*.00018+phase)*.012);
+      for(let i=0;i<13;i++){
+        const a=i*Math.PI*2/13;
+        petal(Math.cos(a)*r*.34,Math.sin(a)*r*.23,r*.48,r*.78,a+Math.PI/2,'#981343','#c52960','#f08aaa');
+      }
+      for(let i=0;i<10;i++){
+        const a=i*Math.PI*2/10+.25;
+        petal(Math.cos(a)*r*.22,Math.sin(a)*r*.15,r*.36,r*.59,a+Math.PI/2,'#c71d5d','#ec477e','#ff9fbb');
+      }
+      for(let i=0;i<7;i++){
+        const a=i*Math.PI*2/7+.48;
+        petal(Math.cos(a)*r*.11,Math.sin(a)*r*.08,r*.245,r*.405,a+Math.PI/2,'#ed4c83','#ff80a8','#ffd1df');
+      }
+      ctx.beginPath();ctx.arc(0,0,r*.205,0,Math.PI*2);
+      const center=ctx.createRadialGradient(-r*.06,-r*.08,1,0,0,r*.25);
+      center.addColorStop(0,'#ffd0dc');center.addColorStop(.42,'#e9437b');center.addColorStop(1,'#8e1645');
+      ctx.fillStyle=center;ctx.fill();ctx.strokeStyle='#7d163e';ctx.lineWidth=Math.max(1,r*.018);ctx.stroke();
+      ctx.beginPath();ctx.strokeStyle='#ffe0e8';ctx.lineWidth=Math.max(1,r*.018);
+      for(let t=0;t<Math.PI*3.2;t+=.07){
+        const rr=r*.012+t*r*.014,x=Math.cos(t)*rr,y=Math.sin(t)*rr*.78;
+        if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();ctx.restore();
     }
     function leaf(x,y,angle,len){
       ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.beginPath();ctx.moveTo(0,0);
-      ctx.quadraticCurveTo(len*.5,-len*.55,len,0);ctx.quadraticCurveTo(len*.48,len*.52,0,0);
-      const g=ctx.createLinearGradient(0,-len*.4,len,len*.3);g.addColorStop(0,'#9ad18b');g.addColorStop(.45,'#287d50');g.addColorStop(1,'#0c382c');
-      ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#a5d69a88';ctx.lineWidth=1.2;ctx.stroke();
-      ctx.beginPath();ctx.moveTo(2,0);ctx.quadraticCurveTo(len*.48,0,len,0);ctx.strokeStyle='#c2e2a688';ctx.stroke();ctx.restore();
+      ctx.quadraticCurveTo(len*.5,-len*.62,len,0);ctx.quadraticCurveTo(len*.48,len*.58,0,0);
+      const fill=ctx.createLinearGradient(0,-len*.35,len,len*.3);
+      fill.addColorStop(0,'#c0e69a');fill.addColorStop(.42,'#4e9a55');fill.addColorStop(1,'#174d36');
+      ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#d3edb4';ctx.lineWidth=1.5;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(2,0);ctx.quadraticCurveTo(len*.5,0,len,0);
+      ctx.strokeStyle='#e2f1bd';ctx.lineWidth=1;ctx.stroke();ctx.restore();
     }
     function draw(t){
       ctx.clearRect(0,0,w,h);
-      const unit=Math.min(w/560,h/700),cx=w*.5,top=h*.10;
-      const back=ctx.createRadialGradient(cx,h*.34,5,cx,h*.4,h*.58);back.addColorStop(0,'#51132f88');back.addColorStop(.58,'#21102066');back.addColorStop(1,'#08090d00');ctx.fillStyle=back;ctx.fillRect(0,0,w,h);
-      // A tied fan of silver-green stems, clearly converging at the knot.
-      const knotY=top+unit*365;
-      for(let i=0;i<23;i++){
-        const spread=(i-11)*unit*5.2,topX=cx+(i-11)*unit*12;
-        ctx.beginPath();ctx.moveTo(topX,top+unit*190);ctx.quadraticCurveTo(cx+spread*.55,knotY-unit*75,cx+spread*.38,knotY+unit*145);
-        ctx.strokeStyle=i%3?'#a6b8a788':'#e6d9d4bb';ctx.lineWidth=1.3*unit;ctx.shadowColor='#d7d0d6';ctx.shadowBlur=5;ctx.stroke();
-      }ctx.shadowBlur=0;
-      // Leaves frame the flower heads and fan out around the stems.
-      for(let i=0;i<12;i++){
-        const side=i%2?1:-1, yy=top+unit*(205+Math.floor(i/2)*19),xx=cx+side*unit*(45+Math.floor(i/2)*9);
-        leaf(xx,yy,side*(.35+i%4*.18),unit*(52+(i%3)*12));
+      glints.forEach(p=>{
+        const alpha=.18+.28*(.5+.5*Math.sin(t*.00035+p.phase));
+        ctx.beginPath();ctx.fillStyle='rgba(255,224,235,'+alpha+')';
+        ctx.arc(p.x*w,p.y*h,p.r,0,Math.PI*2);ctx.fill();
+      });
+      const unit=Math.min(w/560,h/680),cx=w*.5,top=h*.085;
+      const knotY=top+unit*375;
+      for(let i=0;i<21;i++){
+        const spread=(i-10)*unit*5.5,topX=cx+(i-10)*unit*12;
+        ctx.beginPath();ctx.moveTo(topX,top+unit*195);
+        ctx.quadraticCurveTo(cx+spread*.55,knotY-unit*68,cx+spread*.38,knotY+unit*145);
+        ctx.strokeStyle=i%3?'#a9c5a1':'#d7e6bd';ctx.lineWidth=Math.max(1,1.45*unit);ctx.stroke();
       }
-      // Three distinct rose heads make the bouquet immediately readable.
-      rose(cx,top+unit*112,unit*122,0);
-      rose(cx-unit*150,top+unit*178,unit*82,1.8);
-      rose(cx+unit*150,top+unit*178,unit*82,3.4);
-      // A broad satin bow with two loops and two long ribbon tails.
-      const by=knotY+unit*3;
+      for(let i=0;i<14;i++){
+        const side=i%2?1:-1,step=Math.floor(i/2);
+        const yy=top+unit*(205+step*18),xx=cx+side*unit*(43+step*9);
+        leaf(xx,yy,side*(.35+(i%4)*.16),unit*(52+(i%3)*12));
+      }
+      rose(cx,top+unit*125,unit*134,0);
+      rose(cx-unit*155,top+unit*205,unit*91,1.7);
+      rose(cx+unit*155,top+unit*205,unit*91,3.2);
+      const by=knotY+unit*4;
       ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
-      ctx.beginPath();ctx.moveTo(cx,by);ctx.bezierCurveTo(cx-unit*75,by-unit*68,cx-unit*126,by-unit*35,cx-unit*99,by+unit*8);ctx.bezierCurveTo(cx-unit*72,by+unit*47,cx-unit*34,by+unit*14,cx,by);
-      ctx.moveTo(cx,by);ctx.bezierCurveTo(cx+unit*75,by-unit*68,cx+unit*126,by-unit*35,cx+unit*99,by+unit*8);ctx.bezierCurveTo(cx+unit*72,by+unit*47,cx+unit*34,by+unit*14,cx,by);
-      ctx.strokeStyle='#e7d8e5';ctx.lineWidth=unit*10;ctx.shadowColor='#fff';ctx.shadowBlur=14;ctx.stroke();
-      ctx.beginPath();ctx.moveTo(cx-unit*4,by+unit*9);ctx.quadraticCurveTo(cx-unit*53,by+unit*105,cx-unit*55,by+unit*190);ctx.moveTo(cx+unit*4,by+unit*9);ctx.quadraticCurveTo(cx+unit*53,by+unit*105,cx+unit*55,by+unit*190);
-      ctx.strokeStyle='#c9b9cd';ctx.lineWidth=unit*12;ctx.stroke();ctx.shadowBlur=0;
-      ctx.fillStyle='#f6dce9';ctx.beginPath();ctx.ellipse(cx,by,unit*15,unit*20,.15,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
-      // Tiny floating lights drift around the whole bouquet.
-      sparkle.forEach(p=>{const x=p.x*w+Math.sin(t*.00035+p.p)*10,y=((p.y*h-t*.012*(.3+p.r))%(h+10)+h+10)%(h+10);ctx.beginPath();ctx.fillStyle='rgba(255,194,221,'+(.25+.55*(.5+.5*Math.sin(t*.002+p.p)))+')';ctx.shadowColor='#ff6ca8';ctx.shadowBlur=7;ctx.arc(x,y,p.r,0,Math.PI*2);ctx.fill()});ctx.shadowBlur=0;
+      ctx.beginPath();ctx.moveTo(cx,by);
+      ctx.bezierCurveTo(cx-unit*75,by-unit*68,cx-unit*126,by-unit*35,cx-unit*99,by+unit*8);
+      ctx.bezierCurveTo(cx-unit*72,by+unit*47,cx-unit*34,by+unit*14,cx,by);
+      ctx.moveTo(cx,by);
+      ctx.bezierCurveTo(cx+unit*75,by-unit*68,cx+unit*126,by-unit*35,cx+unit*99,by+unit*8);
+      ctx.bezierCurveTo(cx+unit*72,by+unit*47,cx+unit*34,by+unit*14,cx,by);
+      ctx.strokeStyle='#f0d7e4';ctx.lineWidth=unit*11;ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx-unit*4,by+unit*9);ctx.quadraticCurveTo(cx-unit*53,by+unit*105,cx-unit*55,by+unit*190);
+      ctx.moveTo(cx+unit*4,by+unit*9);ctx.quadraticCurveTo(cx+unit*53,by+unit*105,cx+unit*55,by+unit*190);
+      ctx.strokeStyle='#c8abc2';ctx.lineWidth=unit*12;ctx.stroke();
+      ctx.fillStyle='#ffe8ef';ctx.beginPath();ctx.ellipse(cx,by,unit*15,unit*20,.15,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='#8c4a70';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
     }
-    function resize(){const r=roseStage.getBoundingClientRect();w=Math.max(1,r.width);h=Math.max(1,r.height);dpr=Math.min(devicePixelRatio||1,1.5);roseCanvas.width=Math.round(w*dpr);roseCanvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw(clock)}
-    function tick(t){frame=0;if(t-lastFrame<33){frame=requestAnimationFrame(tick);return}lastFrame=t;clock=t;draw(t);frame=requestAnimationFrame(tick)}
-    function start(){if(!frame)frame=requestAnimationFrame(tick)}
-    visible=true;
-    if('ResizeObserver'in window)new ResizeObserver(resize).observe(roseStage);else addEventListener('resize',resize,{passive:true});
+    function resize(){
+      const rect=roseStage.getBoundingClientRect();w=Math.max(1,rect.width);h=Math.max(1,rect.height);
+      dpr=Math.min(window.devicePixelRatio||1,2);
+      roseCanvas.width=Math.round(w*dpr);roseCanvas.height=Math.round(h*dpr);
+      ctx.setTransform(dpr,0,0,dpr,0,0);draw(clock);
+    }
+    function tick(t){
+      frame=0;if(!reduceRoseMotion&&t-lastFrame<33){frame=requestAnimationFrame(tick);return}
+      lastFrame=t;clock=t;draw(t);
+      if(!reduceRoseMotion)frame=requestAnimationFrame(tick);
+    }
+    function start(){if(!frame&&!reduceRoseMotion)frame=requestAnimationFrame(tick)}
+    if('ResizeObserver'in window)new ResizeObserver(resize).observe(roseStage);
+    else window.addEventListener('resize',resize,{passive:true});
     resize();start();
   }
 
+  // Synchronize the family orbit to local midnight; one gentle revolution lasts exactly 24 hours.
+  const solarOrbit=q('.solar-orbit-track');
+  if(solarOrbit){
+    const now=new Date();
+    const secondsSinceMidnight=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+    solarOrbit.style.animationDelay='-'+secondsSinceMidnight+'s';
+  }
 
   // Live Persian calendar date and the visitor's local clock.
   const siteClockDate=q('#siteClockDate'),siteClockTime=q('#siteClockTime');
