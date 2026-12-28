@@ -1305,6 +1305,73 @@ body .letter-card blockquote{color:#453044!important}
   .hero-art{width:100%!important}
 }
 
+
+/* Final quality pass: clearer hierarchy, touch targets, responsive spacing and accessible focus. */
+:root{--focus-ring:0 0 0 3px #c5a36a66}
+:where(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #b78c4d;outline-offset:3px;box-shadow:var(--focus-ring)}
+.person{position:relative;isolation:isolate;overflow:hidden}
+.person:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.75}
+.person-details{margin-top:18px;border:1px solid #dcd3c0;border-radius:17px;background:linear-gradient(145deg,#fffdf8,#f5f0e5);overflow:hidden}
+.person-details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;min-height:50px;color:#31543d;font-weight:800;font-size:12px;cursor:pointer;transition:background .2s,color .2s}
+.person-details>summary::-webkit-details-marker{display:none}
+.person-details>summary:hover,.person-details[open]>summary{background:#e9eee5;color:#1d432e}
+.person-details>summary span{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#e5dcc8;color:#765c32;font-size:16px;transition:transform .25s,background .25s}
+.person-details[open]>summary span{transform:rotate(45deg);background:#d7e2d4}
+.person-details .details-body{padding:15px 16px 17px;border-top:1px solid #e6dece;color:#58665b;font-size:12px;line-height:2.35}
+.person-socials{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:9px;margin-top:16px;padding-top:16px}
+.person-socials>b{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.2px}
+.person-socials>b:before{content:"";width:20px;height:1px;background:var(--gold)}
+.person-socials a{min-width:0;min-height:46px;padding:10px 13px;border-radius:13px;background:#fffefa;box-shadow:0 3px 12px #243d2b08}
+.person-socials a:after{content:"↗";flex:0 0 auto;color:#a17d45;font-size:14px;transition:transform .2s}
+.person-socials a:hover{transform:translateY(-2px);box-shadow:0 8px 18px #243d2b12}
+.person-socials a:hover:after{transform:translate(2px,-2px)}
+.person-socials a span{color:#788176;font-size:10px;font-weight:700}
+.person-socials a strong{max-width:65%;text-align:left;font-size:10px}
+.person-head{gap:15px}
+.person-head .avatar{flex:0 0 auto}
+.person>p{color:#626f64;line-height:2.35}
+.skill,.country,.archive-card,.value,.gallery-item{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.skill:hover,.archive-card:hover,.value:hover{transform:translateY(-5px)}
+.skill img,.gallery-item img{background:linear-gradient(135deg,#e7e2d4,#d6ddcf);object-fit:cover}
+.section-head h2{letter-spacing:-.45px}
+.section-head p{max-width:650px}
+.archive-card{min-height:220px}
+.archive-card:focus-visible,.person-details>summary:focus-visible{outline-offset:4px}
+.route-stop{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.route-stop:hover{transform:translateY(-3px);box-shadow:0 12px 30px #172d2512;border-color:#c5a36a}
+.gallery-item{overflow:hidden}
+.gallery-item img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .3s}
+.gallery-item:hover img{transform:scale(1.035);filter:saturate(1.06)}
+.btn,.theme-trigger,.menu-btn,.search-trigger,.filter,.archive-filter{min-height:42px}
+footer a{text-underline-offset:4px}
+@media(max-width:760px){
+  .wrap{width:min(100% - 30px,1160px)}
+  .nav{height:68px;gap:10px}
+  .brand-mark{width:39px;height:39px}
+  .brand b{font-size:13px}
+  .brand small{font-size:8px}
+  .nav-tools{gap:5px}
+  .theme-trigger{padding:8px 9px;font-size:10px}
+  .person-details>summary{padding:12px 13px}
+  .person-socials{grid-template-columns:1fr}
+  .person-socials a{min-height:48px}
+  .section{padding:68px 0}
+  .section-head{margin-bottom:30px}
+  .archive-card{min-height:unset}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 26px)}
+  .theme-trigger #themeCurrent{display:none}
+  .person-head h3{font-size:22px}
+  .person-socials a strong{max-width:58%}
+  .country-grid,.gallery-grid,.value-grid{grid-template-columns:1fr 1fr!important}
+  .country{padding:13px 10px;grid-template-columns:42px 1fr;gap:0 9px}
+  .country .flag{width:40px;height:40px;font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+  .person-details>summary span,.person-socials a,.skill,.country,.archive-card,.value,.gallery-item img{transition:none!important}
+}
+
 </style>
 </head>
 <body>
