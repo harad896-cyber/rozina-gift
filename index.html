@@ -1624,6 +1624,53 @@ header.is-scrolled{box-shadow:0 12px 34px #142c2214;background:#faf7eff2}
  .person,.skill,.value,.country{transform:none!important;will-change:auto!important}
  .gallery-item:before,.person:after,.skill:after,.value:after{display:none!important}
 }
+
+/* Mobile viewport repair: keep every section centered and inside the phone width. */
+@media (max-width: 780px) {
+  html, body { width:100% !important; min-width:0 !important; max-width:100% !important; overflow-x:clip !important; }
+  body { margin:0 !important; }
+  header, main, footer, .topline { width:100% !important; max-width:100% !important; }
+  .wrap, main > section > .wrap, header .nav, footer .wrap {
+    width:calc(100% - 32px) !important;
+    max-width:560px !important;
+    min-width:0 !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+  .nav { box-sizing:border-box !important; }
+  .hero { width:100% !important; max-width:100% !important; margin:0 !important; }
+  .section, .intro-band, .gallery, .journey, .members, .values, .letter {
+    width:100% !important; max-width:100% !important;
+  }
+  .people, .skills, .country-grid, .gallery-grid, .value-grid,
+  .roots-panel, .intro-grid, .faq-layout {
+    width:100% !important; max-width:100% !important; min-width:0 !important;
+    margin-left:auto !important; margin-right:auto !important;
+  }
+  .person, .skill, .country, .value, .roots-panel, .letter-card {
+    min-width:0 !important; max-width:100% !important;
+  }
+  header { position:sticky !important; top:0 !important; z-index:100 !important; }
+  header.is-scrolled { transform:none !important; }
+  .reveal, .reveal.visible {
+    opacity:1 !important; filter:none !important; transform:none !important;
+  }
+  .person, .skill, .value, .country {
+    transform:none !important; will-change:auto !important;
+  }
+}
+@media (max-width: 520px) {
+  .wrap, main > section > .wrap, header .nav, footer .wrap {
+    width:calc(100% - 28px) !important;
+  }
+  .nav { gap:8px !important; }
+  .brand { min-width:0 !important; }
+  .brand b { white-space:nowrap !important; }
+  .nav-tools { margin-right:auto !important; }
+  .hero-art { max-width:100% !important; }
+  .person-socials { grid-template-columns:1fr !important; }
+}
+
 </style>
 </head>
 <body>
