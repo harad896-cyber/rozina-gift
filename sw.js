@@ -1,9 +1,11 @@
-const CACHE_NAME = "amini-family-shell-v1";
+const CACHE_NAME = "amini-family-shell-v2";
 const SHELL_URLS = [
   new URL("./", self.location).href,
   new URL("./index.html", self.location).href,
   new URL("./manifest.webmanifest", self.location).href,
-  new URL("./assets/icon.svg", self.location).href
+  new URL("./assets/icon.svg", self.location).href,
+  new URL("./admin.html", self.location).href,
+  new URL("./assets/family-cms.js", self.location).href
 ];
 
 self.addEventListener("install", event => {
